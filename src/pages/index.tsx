@@ -1,4 +1,4 @@
-import TopBar from "@/ui/organisms/TopBar"
+import TopBar from "@/features/TopBar"
 import HomeContainer from "@containers/home"
 import { fetchTranslations } from "@modules/translations/fetch"
 import type { NextPage } from "next"
@@ -17,7 +17,7 @@ export default Home
 export async function getStaticProps({ locale }: any) {
   return {
     props: {
-      ...(await fetchTranslations(locale, ["common", "home", "onboarding"])),
+      ...(await fetchTranslations(locale, ["common", "home"])),
     },
   }
 }
