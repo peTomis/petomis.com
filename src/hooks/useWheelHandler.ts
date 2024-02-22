@@ -22,6 +22,7 @@ const useWheelHandler = (
   React.useEffect(() => {
     // Defines a global event handler for wheel events.
     const handleWheelGlobal = (e: WheelEvent): void => {
+      console.log(e.target)
       // Checks if the wheel event occurred within the carousel component.
       if (
         carouselRef.current &&
