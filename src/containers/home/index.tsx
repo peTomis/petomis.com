@@ -11,7 +11,6 @@ import Sidebar from "@/components/sidebar"
 import TopBar from "@/components/topbar"
 import Hero from "@/components/hero"
 import Contact from "@/components/contact"
-import Experience from "@/components/experience"
 import Footer from "@/components/footer"
 import Projects from "@/components/projects"
 import Certifications from "@/components/certifications"
@@ -35,7 +34,6 @@ const HomeContainer = () => {
       <Hero onRedirect={scrollToSection} />
       <Certifications />
       <Projects />
-      <Experience />
       <Contact />
       <Footer />
       {isMailShortcutVisible && (
