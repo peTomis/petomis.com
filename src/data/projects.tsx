@@ -195,6 +195,9 @@ const pienissimo: ProjectStatic = {
         className="object-cover -z-10"
         alt="Pienissimo Logo"
         width={160}
+        // Explicit height: from the image ratio Next would write 25, but the
+        // logo renders just over 24px, and Next warns about the mismatch.
+        height={24}
       />
     </div>
   ),

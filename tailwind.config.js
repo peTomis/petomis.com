@@ -29,6 +29,10 @@ module.exports = {
         reveal: "reveal 0.8s cubic-bezier(.2,.7,.2,1) both",
         "window-in": "window-in 0.35s cubic-bezier(.2,.9,.3,1.1) both",
         "fade-in": "fade-in 0.25s ease-out both",
+        "toast-in": "toast-in 0.5s cubic-bezier(.2,.9,.3,1.1) both",
+        "toast-out": "toast-out 0.4s ease-in both",
+        "toast-drop": "toast-drop 0.5s cubic-bezier(.2,.9,.3,1.1) both",
+        "toast-lift": "toast-lift 0.4s ease-in both",
       },
       keyframes: {
         fade: {
@@ -65,6 +69,22 @@ module.exports = {
         "fade-in": {
           "0%": { opacity: 0 },
           "100%": { opacity: 1 },
+        },
+        "toast-in": {
+          "0%": { opacity: 0, transform: "translateX(24px) scale(.96)" },
+          "100%": { opacity: 1, transform: "translateX(0) scale(1)" },
+        },
+        "toast-out": {
+          "0%": { opacity: 1, transform: "translateX(0)" },
+          "100%": { opacity: 0, transform: "translateX(24px)" },
+        },
+        "toast-drop": {
+          "0%": { opacity: 0, transform: "translateY(-120%)" },
+          "100%": { opacity: 1, transform: "translateY(0)" },
+        },
+        "toast-lift": {
+          "0%": { opacity: 1, transform: "translateY(0)" },
+          "100%": { opacity: 0, transform: "translateY(-120%)" },
         },
       },
       colors: {

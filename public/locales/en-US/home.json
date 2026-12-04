@@ -86,7 +86,10 @@
   "welcome": {
     "job": "Software Engineer",
     "name": "Giuseppe Tomis",
-    "status": "available for new projects",
+    "notification": {
+      "body": "I'm available for new projects.",
+      "time": "now"
+    },
     "bio": "I design and build reliable, cloud-native systems, from infrastructure and APIs to the interfaces people actually use. I focus on shipping software that scales.",
     "viewWork": "View my work",
     "getInTouch": "Get in touch",
