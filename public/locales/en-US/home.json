@@ -90,7 +90,9 @@
     "bio": "I design and build reliable, cloud-native systems, from infrastructure and APIs to the interfaces people actually use. I focus on shipping software that scales.",
     "viewWork": "View my work",
     "getInTouch": "Get in touch",
-    "scroll": "SCROLL"
+    "scroll": "SCROLL",
+    "visual": "A business banking dashboard. A glass lens moves over it and shows the code, queries and infrastructure running underneath.",
+    "visualMobile": "A mobile banking app. A glass lens moves over it and shows the code and infrastructure running underneath."
   },
   "work": {
     "close": "Close",

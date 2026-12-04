@@ -90,7 +90,9 @@
     "bio": "Progetto e sviluppo sistemi cloud-native affidabili — dall'infrastruttura e le API fino alle interfacce che le persone usano davvero. Mi concentro sul rilascio di software che scala.",
     "viewWork": "Guarda i miei lavori",
     "getInTouch": "Contattami",
-    "scroll": "SCORRI"
+    "scroll": "SCORRI",
+    "visual": "Una dashboard bancaria aziendale. Una lente di vetro ci scorre sopra e mostra il codice, le query e l'infrastruttura che girano sotto.",
+    "visualMobile": "Un'app bancaria mobile. Una lente di vetro ci scorre sopra e mostra il codice e l'infrastruttura che girano sotto."
   },
   "work": {
     "close": "Chiudi",
