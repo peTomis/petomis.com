@@ -53,7 +53,6 @@ const Projects = () => {
             <Reveal delay={(index % 3) * 0.08} className="h-full">
               <ProjectCard
                 project={project}
-                index={index + 1}
                 onOpenDetails={() => setSelectedProjectId(project.id)}
               />
             </Reveal>
