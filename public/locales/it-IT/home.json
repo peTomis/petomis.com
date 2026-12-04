@@ -86,7 +86,10 @@
   "welcome": {
     "job": "Software Engineer",
     "name": "Giuseppe Tomis",
-    "status": "disponibile per nuovi progetti",
+    "notification": {
+      "body": "Sono disponibile per nuovi progetti.",
+      "time": "adesso"
+    },
     "bio": "Progetto e sviluppo sistemi cloud-native affidabili — dall'infrastruttura e le API fino alle interfacce che le persone usano davvero. Mi concentro sul rilascio di software che scala.",
     "viewWork": "Guarda i miei lavori",
     "getInTouch": "Contattami",

@@ -1,5 +1,6 @@
 // Components
 import LensStage from "./components/lens-stage"
+import StatusToast from "./components/status-toast"
 
 // Atoms
 import Button from "@/ui/atoms/button"
@@ -53,22 +54,6 @@ const Hero = ({ onRedirect }: Props) => {
         </div>
 
         <div className="text-center min-[901px]:text-left">
-          <div
-            className={cn(
-              reveal,
-              "inline-flex items-center gap-[10px] px-[14px] py-[7px] mb-10 min-[561px]:mb-[26px] border border-electric/25 rounded-full bg-electric/5"
-            )}
-            style={revealDelay(0.05)}
-          >
-            <span
-              aria-hidden="true"
-              className="w-[7px] h-[7px] rounded-full bg-electric shadow-[0_0_10px_#1ea7ff] animate-pulse-glow"
-            />
-            <span className="font-mono text-[12px] text-ink-label tracking-[.5px]">
-              {t("welcome.status")}
-            </span>
-          </div>
-
           <h1
             className={cn(
               reveal,
@@ -133,6 +118,12 @@ const Hero = ({ onRedirect }: Props) => {
           </div>
         </div>
       </div>
+
+      <StatusToast
+        title={t("welcome.name")}
+        body={t("welcome.notification.body")}
+        time={t("welcome.notification.time")}
+      />
 
       <div
         aria-hidden="true"
