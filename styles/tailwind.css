@@ -131,3 +131,111 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Hero lens: the code layer is clipped to a circle that follows the glass. */
+@keyframes lens-clip {
+  0%,
+  100% {
+    clip-path: circle(150px at 230px 200px);
+  }
+  25% {
+    clip-path: circle(150px at 610px 180px);
+  }
+  50% {
+    clip-path: circle(150px at 560px 430px);
+  }
+  75% {
+    clip-path: circle(150px at 250px 410px);
+  }
+}
+
+@keyframes lens-move {
+  0%,
+  100% {
+    transform: translate(80px, 50px);
+  }
+  25% {
+    transform: translate(460px, 30px);
+  }
+  50% {
+    transform: translate(410px, 280px);
+  }
+  75% {
+    transform: translate(100px, 260px);
+  }
+}
+
+.lens-reveal {
+  clip-path: circle(150px at 230px 200px);
+  animation: lens-clip 16s ease-in-out infinite;
+}
+
+.lens-glass {
+  transform: translate(80px, 50px);
+  animation: lens-move 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lens-reveal {
+    animation: none !important;
+    clip-path: circle(150px at 610px 180px);
+  }
+  .lens-glass {
+    animation: none !important;
+    transform: translate(460px, 30px);
+  }
+}
+
+/* Mobile stage (phone screen 300×600): smaller lens, vertical path. */
+@keyframes lens-clip-m {
+  0%,
+  100% {
+    clip-path: circle(88px at 110px 170px);
+  }
+  25% {
+    clip-path: circle(88px at 200px 290px);
+  }
+  50% {
+    clip-path: circle(88px at 110px 420px);
+  }
+  75% {
+    clip-path: circle(88px at 190px 520px);
+  }
+}
+
+@keyframes lens-move-m {
+  0%,
+  100% {
+    transform: translate(22px, 82px);
+  }
+  25% {
+    transform: translate(112px, 202px);
+  }
+  50% {
+    transform: translate(22px, 332px);
+  }
+  75% {
+    transform: translate(102px, 432px);
+  }
+}
+
+.lens-reveal-m {
+  clip-path: circle(88px at 110px 170px);
+  animation: lens-clip-m 14s ease-in-out infinite;
+}
+
+.lens-glass-m {
+  transform: translate(22px, 82px);
+  animation: lens-move-m 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lens-reveal-m {
+    animation: none !important;
+    clip-path: circle(88px at 200px 290px);
+  }
+  .lens-glass-m {
+    animation: none !important;
+    transform: translate(112px, 202px);
+  }
+}

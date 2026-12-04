@@ -1,5 +1,5 @@
 // Components
-import Terminal from "./components/terminal"
+import LensStage from "./components/lens-stage"
 
 // Atoms
 import Button from "@/ui/atoms/button"
@@ -39,14 +39,17 @@ const Hero = ({ onRedirect }: Props) => {
       id="welcome-container"
       className="relative flex items-center w-full max-w-[1200px] mx-auto min-h-screen px-[22px] pt-[118px] pb-16 font-manrope min-[561px]:px-6 min-[561px]:pt-[150px] min-[561px]:pb-[90px] min-[901px]:px-8"
     >
-      <div className="grid items-center w-full grid-cols-1 gap-[72px] min-[561px]:gap-12 min-[901px]:grid-cols-[0.9fr_1.1fr] min-[901px]:gap-[60px]">
+      <div className="grid items-center w-full grid-cols-1 gap-[72px] min-[561px]:gap-12 min-[901px]:grid-cols-[1.1fr_0.9fr] min-[901px]:gap-[60px]">
         <div
           className={cn(
             reveal,
             "flex justify-center order-2 min-[901px]:order-none"
           )}
         >
-          <Terminal />
+          <LensStage
+            label={t("welcome.visual")}
+            mobileLabel={t("welcome.visualMobile")}
+          />
         </div>
 
         <div className="text-center min-[901px]:text-left">

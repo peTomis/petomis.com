@@ -23,7 +23,7 @@ const Eyebrow = ({ children }: { children: React.ReactNode }) => (
 )
 
 /**
- * Job details as a macOS-style glass window (like the hero terminal): the
+ * Job details as a macOS-style glass window: the
  * traffic-light group closes it on mobile; the red light closes it on desktop. Modal dialog: focus is trapped inside and
  * restored on close; Escape or a click on the backdrop closes it; the page
  * behind doesn't scroll.
