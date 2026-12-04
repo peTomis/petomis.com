@@ -60,7 +60,10 @@ test("parent updates do not reset focus in the open dialog", async ({ page }) =>
   // Moving the background programmatically updates HomeContainer's contact
   // observer and rerenders Projects with a new inline onClose callback.
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }))
-  const shortcut = page.locator("button.glass-bubble")
+  // aria-hidden (with inert) sits on the shortcut's root wrapper, not on the button.
+  const shortcut = page
+    .locator("[aria-hidden]")
+    .filter({ has: page.locator("button.glass-bubble") })
   await expect(shortcut).toHaveAttribute("aria-hidden", "false")
   const link = dialog.getByRole("link").last()
   await link.focus()
