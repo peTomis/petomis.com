@@ -1,7 +1,4 @@
 {
-  "tools": "STRUMENTI",
-  "title": "CARRIERA",
-  "details": "Dettagli",
   "pienissimo": {
     "tasks": {
       "booking": {
@@ -28,19 +25,6 @@
     "sentences": {
       "first": "SaaS per la ristorazione, al servizio di migliaia di ristoratori, del gruppo Zucchetti.",
       "second": "Sono l'unico backend developer interno in un team tecnico di otto, e mi occupo dei sistemi dietro prenotazioni, ordini e promozioni."
-    },
-    "tools": {
-      "other": {
-        "list": "Typescript, Swift, AWS"
-      },
-      "backend": {
-        "title": "Backend",
-        "list": "Node.js, PostgreSQL, AWS, Socket.io"
-      },
-      "frontend-mobile": {
-        "title": "Frontend e Mobile",
-        "list": "Angular, Swift, Flutter"
-      }
     },
     "role": "Full-Stack Developer",
     "period": "aprile 2024 – oggi"
@@ -72,59 +56,8 @@
       "first": "Pionieri italiani del settore web3, nati come custodia istituzionale di asset digitali e poi specializzati in software B2B per il fintech.",
       "second": "Sono entrato nelle fasi iniziali di costruzione dell'infrastruttura IT e poi passato alla divisione R&D."
     },
-    "tools": {
-      "other": {
-        "list": "Typescript, Javascript, Jest, AWS, Gitlab, Jira"
-      },
-      "backend": {
-        "title": "Backend",
-        "list": "Node.js, PostgreSQL, MongoDB, Docker, Ether.js, Python, pandas"
-      },
-      "frontend": {
-        "title": "Frontend",
-        "list": "React, Next.js, TailwindCSS, Redux Toolkit"
-      }
-    },
     "role": "Full-Stack Developer",
     "period": "marzo 2022 – marzo 2024"
-  },
-  "mobile": {
-    "title": "Mobile Developer",
-    "tasks": {
-      "management": {
-        "title": "Gestione",
-        "description": "Gestione completa del ciclo di sviluppo di applicazioni mobili, inclusa l'interfaccia cliente e l'analisi dei requisiti"
-      },
-      "design": {
-        "title": "Progettazione",
-        "description": "Progettazione autonoma dell'architettura e delle interfacce delle app, applicando design patterns e aderendo a standard UX/UI e Material Design"
-      },
-      "integration": {
-        "title": "Integrazione",
-        "description": "Integrazione di funzionalità avanzate: mappature, pubblicità, supporto Firebase e persistenza dati"
-      },
-      "implementation": {
-        "title": "Implementazione",
-        "description": "Implementazione dell'accesso alle funzioni hardware dei dispositivi (fotocamera, bluetooth, giroscopio)"
-      }
-    },
-    "sentences": {
-      "first": "Come freelance mobile developer, ho orchestrato l'intero ciclo di vita delle applicazioni, dalla concezione alla consegna, garantendo soluzioni intuitive ed efficienti.",
-      "second": "La gestione autonoma di ogni progetto mi ha permesso di affinare una comprensione olistica del processo di sviluppo, assicurando applicazioni che brillano per usabilità e soddisfazione dell'utente."
-    },
-    "tools": {
-      "cross": {
-        "list": "Flutter, Github, Jira, Firebase, Material Design, Design Patterns"
-      },
-      "android": {
-        "title": "Android",
-        "list": "Kotlin, Android Studio"
-      },
-      "ios": {
-        "title": "iOS",
-        "list": "Swift, Xcode"
-      }
-    }
   },
   "projects": {
     "employeeTag": "Impiegato",

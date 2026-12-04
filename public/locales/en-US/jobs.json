@@ -1,7 +1,4 @@
 {
-  "title": "CAREER",
-  "tools": "TOOLS",
-  "details": "Details",
   "pienissimo": {
     "tasks": {
       "booking": {
@@ -28,19 +25,6 @@
     "sentences": {
       "first": "Restaurant SaaS for thousands of restaurateurs, part of the Zucchetti group.",
       "second": "In-house backend developer on a technical team of eight, and I own the systems behind booking, ordering and promotions."
-    },
-    "tools": {
-      "other": {
-        "list": "Typescript, Swift, AWS"
-      },
-      "backend": {
-        "title": "Backend",
-        "list": "Node.js, PostgreSQL, AWS, Socket.io"
-      },
-      "frontend-mobile": {
-        "title": "Frontend and Mobile",
-        "list": "Angular, Swift, Flutter"
-      }
     },
     "role": "Full-Stack Developer",
     "period": "April 2024 – present"
@@ -71,19 +55,6 @@
     "sentences": {
       "first": "Italian pioneers of the web3 sector, born as institutional custody of digital assets and later specialised in B2B software for fintech.",
       "second": "I joined during the early build-out of the IT infrastructure and later moved to the R&D division."
-    },
-    "tools": {
-      "other": {
-        "list": "Typescript, Javascript, Jest, AWS, Gitlab, Jira"
-      },
-      "backend": {
-        "title": "Backend",
-        "list": "Node.js, PostgreSQL, MongoDB, Docker, Ether.js, Python, pandas"
-      },
-      "frontend": {
-        "title": "Frontend",
-        "list": "React, Next.js, TailwindCSS, Redux Toolkit"
-      }
     },
     "role": "Full-Stack Developer",
     "period": "March 2022 – March 2024"

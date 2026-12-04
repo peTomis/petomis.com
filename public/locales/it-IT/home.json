@@ -50,26 +50,6 @@
     },
     "linksLabel": "Altri modi per contattarmi"
   },
-  "experience": {
-    "tag": {
-      "fullstack": "Fullstack",
-      "mobile": "Mobile",
-      "backend": "Backend",
-      "frontend": "Frontend",
-      "framework": "Framework",
-      "database": "Database",
-      "programmingLanguage": "Linguaggio",
-      "ide": "IDE",
-      "other": "Altro"
-    },
-    "title": "Competenze",
-    "jobs": "Mansione",
-    "filters": "Filtri",
-    "months": "mesi",
-    "month": "mese",
-    "years": "anni",
-    "year": "anno"
-  },
   "projects": {
     "title": "Lavori selezionati",
     "description": "I migliori progetti su cui lavoro/ho lavorato.",
