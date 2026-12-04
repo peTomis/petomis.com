@@ -115,6 +115,12 @@ body {
 }
 
 @layer base {
+  /* Mobile browsers flash a grey rectangle on every tapped link/button,
+     ignoring rounded shapes. Pressed/hover states already give feedback. */
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   :focus-visible {
     outline: 2px solid #00b8ff;
     outline-offset: 2px;
