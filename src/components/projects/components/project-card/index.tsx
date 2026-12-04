@@ -16,12 +16,10 @@ const MAX_TOOLS = 5
 
 interface Props {
   project: Project
-  /** 1-based position, shown as "01" in the media corner. */
-  index: number
   onOpenDetails: () => void
 }
 
-// Small frosted label over the media area (index, "Employee").
+// Small frosted label over the media area ("Employee").
 const mediaLabel =
   "absolute top-3.5 px-2.5 py-1 rounded-full font-mono text-[11px] text-white bg-night/40 border border-white/20 backdrop-blur-md"
 
@@ -32,7 +30,7 @@ const mediaLabel =
  * links readable. Jobs (`employee`) also get a "Details" button that opens
  * the details modal.
  */
-const ProjectCard = ({ project, index, onOpenDetails }: Props) => {
+const ProjectCard = ({ project, onOpenDetails }: Props) => {
   const { t } = useTranslations("home")
   const { t: tJobs } = useTranslations("jobs")
   const {
@@ -78,9 +76,6 @@ const ProjectCard = ({ project, index, onOpenDetails }: Props) => {
         <div className="absolute inset-0 flex items-center justify-center px-8">
           {logo ?? title}
         </div>
-        <span aria-hidden="true" className={cn(mediaLabel, "left-3.5")}>
-          {String(index).padStart(2, "0")}
-        </span>
         {employee && (
           <span className={cn(mediaLabel, "right-3.5")}>
             {tJobs("projects.employeeTag")}
