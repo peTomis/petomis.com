@@ -1,6 +1,6 @@
 {
-  "title": "Giuseppe Tomis - Ingegnere del software",
-  "description": "Giuseppe Tomis, software architect e software engineer specializzato in cloud AWS e Kubernetes (K8s). Contattami per consulenze e nuovi progetti software.",
+  "title": "Giuseppe Tomis - Software Engineer",
+  "description": "Giuseppe Tomis, software engineer specializzato in sistemi backend, architettura software, AWS e Kubernetes (K8s). Aperto al ruolo, al progetto o alla collaborazione giusti.",
   "sections": {
     "about": "chi sono",
     "projects": "progetti",
@@ -10,14 +10,27 @@
   "about": {
     "titleStart": "Ingegneria che trasforma la complessità in qualcosa di",
     "titleAccent": "affidabile",
-    "p1": "Sono un software engineer che lavora end to end: progetto l'infrastruttura cloud, sviluppo i servizi che ci girano sopra e realizzo i front-end che li completano. Tengo a sistemi che restano stabili sotto carico e a codice che il prossimo sviluppatore riesce davvero a leggere.",
-    "p2": "Il mio lavoro ruota attorno ad AWS, Kubernetes e agli stack web moderni. Che si tratti di un prodotto nuovo o di sbrogliare un'infrastruttura legacy, porto chiarezza, responsabilità e una forte spinta a rilasciare.",
+    "p1": "Sono un software engineer con un forte focus sul backend ed esperienza lungo tutto il ciclo di vita del prodotto. Ho lavorato su piattaforme SaaS multi-tenant, sistemi di elaborazione in tempo reale e software finanziario in contesti regolamentati.",
+    "p2": "Mi occupo soprattutto di architettura dei sistemi, design di API, ottimizzazione delle performance e modernizzazione di applicazioni esistenti. Mi piacciono i problemi tecnici difficili, ma senza perdere di vista gli obiettivi di business e scrivendo codice che il prossimo sviluppatore riesce davvero a leggere.",
+    "p3": "Lavoro principalmente con TypeScript, Node.js, NestJS, PostgreSQL, AWS e Kubernetes, con React e Next.js sul front-end. Ultimamente mi interessano in particolare i sistemi distribuiti, le architetture cloud-native e l'uso concreto dell'AI nei prodotti software.",
     "soon": "Presto",
     "stats": {
-      "years": "Anni di sviluppo software",
-      "projects": "Progetti rilasciati",
-      "certifications": "Certificazioni",
-      "uptime": "Mentalità da uptime"
+      "years": {
+        "label": "Anni di sviluppo software",
+        "context": "Lavoro professionale e indipendente"
+      },
+      "bookings": {
+        "label": "Prenotazioni in una settimana",
+        "context": "Primo rollout, 10% dei tenant migrati"
+      },
+      "latency": {
+        "label": "Latenza ridotta",
+        "context": "Nella nuova app per ristoratori"
+      },
+      "apiRequests": {
+        "label": "Richieste API",
+        "context": "Dopo un redesign delle API"
+      }
     }
   },
   "certifications": {
@@ -42,7 +55,7 @@
     "thankMailText": "Grazie per avermi scritto: ti risponderò a breve.",
     "title": "Costruiamo qualcosa di",
     "titleAccent": "solido",
-    "subtitle": "Hai un progetto, un ruolo o un'idea da realizzare? Scrivimi: leggo tutto e rispondo in fretta.",
+    "subtitle": "Non sto cercando attivamente, ma sono aperto al ruolo, al progetto o alla collaborazione giusti. Raccontami cosa stai costruendo e dove potrei dare una mano.",
     "errors": {
       "name": "Inserisci il tuo nome.",
       "email": "Inserisci un indirizzo email valido.",
@@ -90,10 +103,10 @@
     "job": "Software Engineer",
     "name": "Giuseppe Tomis",
     "notification": {
-      "body": "Sono disponibile per nuovi progetti.",
+      "body": "Aperto all'opportunità giusta.",
       "time": "adesso"
     },
-    "bio": "Progetto e sviluppo sistemi cloud-native affidabili — dall'infrastruttura e le API fino alle interfacce che le persone usano davvero. Mi concentro sul rilascio di software che scala.",
+    "bio": "Progetto e sviluppo sistemi e architetture backend pensati per performance e scalabilità. Seguo ogni progetto dall'inizio alla fine: dai requisiti di business più complessi a prodotti affidabili in produzione.",
     "viewWork": "Guarda i miei lavori",
     "getInTouch": "Contattami",
     "scroll": "SCORRI",

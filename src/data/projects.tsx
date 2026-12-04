@@ -14,6 +14,7 @@ import Aws from "@/ui/icons/programming/Aws"
 import Flutter from "@/ui/icons/programming/Flutter"
 import Docker from "@/ui/icons/programming/Docker"
 import GitHub from "@/ui/icons/programming/GitHub"
+import Go from "@/ui/icons/programming/Go"
 import Javascript from "@/ui/icons/programming/Javascript"
 import Jest from "@/ui/icons/programming/Jest"
 import Jira from "@/ui/icons/programming/Jira"
@@ -117,6 +118,7 @@ const tools = {
   aws: { name: "AWS", icon: <Aws />, url: "https://aws.amazon.com/" },
   docker: { name: "Docker", icon: <Docker />, url: "https://www.docker.com/" },
   github: { name: "GitHub", icon: <GitHub />, url: "https://github.com" },
+  go: { name: "Go", icon: <Go />, url: "https://go.dev/" },
   javascript: {
     name: "Javascript",
     icon: <Javascript />,
@@ -180,7 +182,7 @@ const binderly: ProjectStatic = {
   descriptionKey: "projects.binderly.description",
   sentenceKeys: [],
   taskKeys: [],
-  tools: [tools.nextjs, tools.mongodb],
+  tools: [tools.nextjs, tools.nestjs, tools.mongodb],
 }
 
 const pienissimo: ProjectStatic = {
@@ -192,11 +194,12 @@ const pienissimo: ProjectStatic = {
       <span className="sr-only">Pienissimo</span>
       <Image
         src={pienissimoLogo}
-        className="object-cover -z-10"
+        // Fixed CSS size matching the attributes: the image ratio gives
+        // 24.6px at 160px wide, and Next warns when the rendered height
+        // drifts from the height attribute.
+        className="object-cover -z-10 w-[160px] h-6"
         alt="Pienissimo Logo"
         width={160}
-        // Explicit height: from the image ratio Next would write 25, but the
-        // logo renders just over 24px, and Next warns about the mismatch.
         height={24}
       />
     </div>
@@ -211,6 +214,7 @@ const pienissimo: ProjectStatic = {
   sentenceKeys: ["pienissimo.sentences.first", "pienissimo.sentences.second"],
   taskKeys: [
     "pienissimo.tasks.booking",
+    "pienissimo.tasks.promotions",
     "pienissimo.tasks.api",
     "pienissimo.tasks.cache",
     "pienissimo.tasks.validation",
@@ -239,11 +243,17 @@ const metch: ProjectStatic = {
   ),
   color: ProjectColor.RED,
   website: projectWebsites.metch,
-  collaborators: [{ name: "D4NNN", url: "https://github.com/D4NNN" }],
+  collaborators: [
+    {
+      name: "Tommaso Oglino",
+      url: "https://it.linkedin.com/in/tommaso-oglino",
+    },
+    { name: "D4NNN", url: "https://github.com/D4NNN" },
+  ],
   descriptionKey: "projects.metch.description",
   sentenceKeys: [],
   taskKeys: [],
-  tools: [tools.nextjs, tools.react],
+  tools: [tools.nextjs, tools.react, tools.go],
 }
 
 const anubidigital: ProjectStatic = {
@@ -284,13 +294,14 @@ const anubidigital: ProjectStatic = {
   sentenceKeys: [
     "anubidigital.sentences.first",
     "anubidigital.sentences.second",
+    "anubidigital.sentences.third",
   ],
   taskKeys: [
-    "anubidigital.tasks.architecture",
-    "anubidigital.tasks.frontend",
-    "anubidigital.tasks.api",
+    "anubidigital.tasks.platform",
+    "anubidigital.tasks.onboarding",
     "anubidigital.tasks.datawarehouse",
     "anubidigital.tasks.rnd",
+    "anubidigital.tasks.cloud",
   ],
   tools: [
     tools.nextjs,

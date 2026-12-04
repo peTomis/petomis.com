@@ -3,58 +3,63 @@
     "tasks": {
       "booking": {
         "title": "Motore di prenotazione multi-tenant",
-        "description": "Owner del motore di prenotazione multi-tenant usato da tutti i tenant: form configurabili per singolo ristorante, regole automatiche di chiusura, assegnazione di sala e tavolo con vincoli di capienza."
+        "description": "Owner del motore di prenotazione multi-tenant usato da tutti i tenant: form configurabili per singolo ristorante, regole automatiche di chiusura, assegnazione di sala e tavolo con vincoli di capienza. Già nelle prime fasi del rollout ha gestito oltre 58.000 prenotazioni in una sola settimana, con appena il 10% dei tenant migrati."
+      },
+      "promotions": {
+        "title": "Motore promozioni",
+        "description": "Riprogettato e riscritto da zero il motore delle promozioni, in sostituzione dell'implementazione precedente."
       },
       "api": {
-        "title": "API app ristoratori",
-        "description": "Riscritta da zero l'API dell'app ristoratori invece di adattare quella esistente, riprogettando query, struttura di progetto e contratto."
+        "title": "API di Pienissimo Mobile",
+        "description": "Sviluppata da zero l'API di Pienissimo Mobile, la nuova app Flutter per ristoratori che sostituisce quella nativa iOS a parità di funzionalità e la porta su Android. Nuove query, struttura di progetto e contratto hanno ridotto del 30% le chiamate API per tenant migrato a parità di funzionalità, ed eliminando le query N+1 la latenza della messaggistica è scesa da circa 3 s a circa 100 ms per i tenant più grandi. Sviluppate anche le componenti Flutter più complesse dell'app."
       },
       "cache": {
         "title": "Cache su due livelli",
         "description": "Progettato un sistema di cache su due livelli (S3 per i menù, grandi e annidati; DynamoDB per le impostazioni di prenotazione, piccole e da leggere in fretta) con invalidazione su evento, per togliere al database le letture delle ore di punta."
       },
       "validation": {
-        "title": "Tipi e validazione",
-        "description": "Introdotto un livello di tipi TypeScript e la validazione al bordo delle API su configurazioni JSONB profondamente annidate, prima non tipizzate."
+        "title": "Tipi, validazione e isolamento",
+        "description": "Introdotto un livello di tipi TypeScript e la validazione al bordo delle API su configurazioni JSONB profondamente annidate, prima non tipizzate. Aggiunti rate limiting e isolamento dei dati tra tenant."
       },
       "infrastructure": {
-        "title": "Infrastruttura e monitoraggio",
-        "description": "Gestisco i servizi su AWS ECS e Kubernetes, con monitoraggio su Grafana e log su CloudWatch."
+        "title": "Infrastruttura e standard",
+        "description": "Gestisco i servizi su AWS ECS e Kubernetes, con monitoraggio su Grafana e log su CloudWatch. Ho scritto le prime specifiche tecniche dell'azienda e introdotto Conventional Commits e un modello di branching, verificati in code review."
       }
     },
     "sentences": {
-      "first": "SaaS per la ristorazione, al servizio di migliaia di ristoratori, del gruppo Zucchetti.",
-      "second": "Sono l'unico backend developer interno in un team tecnico di otto, e mi occupo dei sistemi dietro prenotazioni, ordini e promozioni."
+      "first": "SaaS per la ristorazione del gruppo Zucchetti, usato da oltre 5.000 ristoranti.",
+      "second": "Backend developer interno in un team tecnico di otto persone. Ho sviluppato le API di tutti i nuovi servizi, dalle prenotazioni ai form d'ordine e alle promozioni fino all'app per ristoratori, e nel frattempo ho stabilizzato le app esistenti."
     },
     "role": "Full-Stack Developer",
     "period": "aprile 2024 – oggi"
   },
   "anubidigital": {
     "tasks": {
-      "architecture": {
-        "title": "Architettura full-stack",
-        "description": "Progettata e realizzata l'architettura full-stack dei portali clienti e del backoffice."
+      "platform": {
+        "title": "Piattaforma da zero",
+        "description": "Costruiti da zero il portale clienti, il portale interno e gli strumenti di back office: Next.js e React sul front-end, API REST con NestJS e TypeORM su PostgreSQL e MongoDB, con log di ogni operazione."
       },
-      "frontend": {
-        "title": "Frontend",
-        "description": "Costruito il frontend con Next.js, React, Redux Toolkit e Tailwind CSS, dai flussi di onboarding all'interfaccia utente."
-      },
-      "api": {
-        "title": "API REST",
-        "description": "Progettate le API REST dietro quei portali con NestJS e TypeORM, su PostgreSQL e MongoDB."
+      "onboarding": {
+        "title": "Onboarding e KYC",
+        "description": "Sviluppati i flussi di onboarding dei clienti, incluso il processo interno di KYC e verifica dell'identità richiesto in un contesto regolamentato."
       },
       "datawarehouse": {
-        "title": "Data warehouse",
-        "description": "Realizzato il data warehouse aziendale: processi ETL, modellazione dei dati e allineamento alle normative di settore."
+        "title": "Data warehouse antiriciclaggio",
+        "description": "Costruito da zero il data warehouse aziendale seguendo le indicazioni di un senior consultant antiriciclaggio: pipeline ETL da dati blockchain, database interni e provider esterni, e modelli dati a supporto dei controlli AML e delle ispezioni."
       },
       "rnd": {
-        "title": "R&D e performance",
-        "description": "In R&D, ottimizzato un servizio di calcolo in tempo reale spostando il lavoro CPU-bound su worker thread, eliminando il blocco dell'event loop di Node.js."
+        "title": "R&D: analisi di mercato e simulazione di trading",
+        "description": "Ho lavorato su analisi di mercato e su simulazione e gestione di operazioni di trading. Ho profilato le singole fasi di elaborazione per trovare i colli di bottiglia, poi spostato il lavoro CPU-bound su worker thread per non bloccare l'event loop di Node.js in un servizio real-time."
+      },
+      "cloud": {
+        "title": "Cloud e test",
+        "description": "Gestiti microservizi e automazioni su AWS EC2 e Lambda, scrivendo e mantenendo i template YAML dell'infrastruttura per entrambi. Impostati fin dall'inizio i test unitari e di integrazione con Jest."
       }
     },
     "sentences": {
-      "first": "Pionieri italiani del settore web3, nati come custodia istituzionale di asset digitali e poi specializzati in software B2B per il fintech.",
-      "second": "Sono entrato nelle fasi iniziali di costruzione dell'infrastruttura IT e poi passato alla divisione R&D."
+      "first": "Società di custodia di cripto-asset che opera in un contesto regolamentato, con requisiti antiriciclaggio e ispezioni della Banca d'Italia, mentre le regole europee sui cripto-asset (MiCA) erano ancora in via di definizione.",
+      "second": "Sono entrato subito dopo la raccolta fondi, quando esisteva solo l'MVP, e ho costruito la piattaforma sotto il CTO, guidato da un senior software architect a cui devo moltissimo.",
+      "third": "Una volta completata la piattaforma di base, sono passato in R&D con un collega, in un team di tre persone con il CTO, mentre l'azienda si spostava verso il software B2B per il fintech."
     },
     "role": "Full-Stack Developer",
     "period": "marzo 2022 – marzo 2024"
@@ -62,16 +67,16 @@
   "projects": {
     "employeeTag": "Impiegato",
     "anubidigital": {
-      "description": "Pionieri italiani del settore web3, nati come custodia istituzionale di asset digitali e poi specializzati in software B2B per il fintech."
+      "description": "Società regolamentata di custodia di cripto-asset, soggetta a normativa antiriciclaggio e ispezioni. Sono entrato subito dopo la raccolta fondi e ho costruito la piattaforma da zero, poi sono passato in R&D durante la svolta verso il fintech B2B."
     },
     "binderly": {
-      "description": "Una web app per seguire il valore delle collezioni di carte Pokémon ai prezzi del mercato europeo. I prezzi si aggiornano ogni giorno con un budget di richieste limitato, dando priorità alle carte di maggior valore, e una modalità offline tiene collezione e prezzi disponibili alle fiere, dove la rete mobile non arriva."
+      "description": "Una piattaforma di analisi di mercato e gestione delle collezioni di carte Pokémon. Uno scraper NestJS raccoglie i prezzi di Cardmarket ogni 3 ore, dando priorità alle carte di maggior valore entro un budget di richieste limitato, e costruisce lo storico dei prezzi per lingua e variante. Una modalità offline tiene collezioni e prezzi disponibili alle fiere, dove la rete mobile spesso non arriva."
     },
     "metch": {
-      "description": "Il game changer! Metch è una piattaforma che mira a rendere il processo di ricerca di talenti e team nel settore gaming semplice ed efficiente."
+      "description": "Una piattaforma per mettere in contatto giocatori competitivi e team esports in cerca di giocatori, sviluppata con due ex colleghi di Anubi Digital, uno dei quali ha avuto l'idea. Io mi sono occupato soprattutto del front-end in Next.js e React; il backend era in Go. Abbiamo realizzato onboarding e ricerca e presentato il progetto per un finanziamento, ma ci siamo fermati mentre sviluppavamo la chat e oggi il progetto è chiuso."
     },
     "pienissimo": {
-      "description": "SaaS per la ristorazione, al servizio di migliaia di ristoratori, del gruppo Zucchetti."
+      "description": "SaaS per la ristorazione del gruppo Zucchetti, usato da oltre 5.000 ristoranti. Ho progettato e sviluppato le API dei nuovi servizi, dal motore di prenotazione multi-tenant all'app per ristoratori."
     }
   }
 }

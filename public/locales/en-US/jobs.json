@@ -3,58 +3,63 @@
     "tasks": {
       "booking": {
         "title": "Multi-tenant booking engine",
-        "description": "Own the multi-tenant booking engine used across tenants: per-restaurant configurable forms, automated closing rules, room and table assignment with capacity constraints."
+        "description": "Own the multi-tenant booking engine used across tenants: per-restaurant configurable forms, automated closing rules, room and table assignment with capacity constraints. Early in the rollout, it handled over 58,000 bookings in a single week with only 10% of tenants migrated."
+      },
+      "promotions": {
+        "title": "Promotions engine",
+        "description": "Redesigned and rewrote the promotions engine from scratch, replacing the previous implementation."
       },
       "api": {
-        "title": "Restaurateur app API",
-        "description": "Rebuilt the restaurateur app API from scratch instead of adapting the old one, redesigning queries, project structure and the API contract."
+        "title": "Pienissimo Mobile API",
+        "description": "Built from the ground up the API behind Pienissimo Mobile, the new Flutter restaurateur app that replaces the native iOS one at feature parity and brings it to Android. New queries, project structure and API contract cut API calls per migrated tenant by 30% for the same features, and removing N+1 queries brought messaging latency from about 3 s to about 100 ms for the largest tenants. Also built the app's most complex Flutter components."
       },
       "cache": {
         "title": "Two-tier cache",
         "description": "Designed a two-tier cache (S3 for large nested menu data, DynamoDB for low-latency booking settings) with event-driven invalidation, to take peak-hour reads off the database."
       },
       "validation": {
-        "title": "Types and validation",
-        "description": "Introduced a TypeScript type layer and API-boundary validation over deeply nested JSONB configuration that was previously untyped."
+        "title": "Types, validation and isolation",
+        "description": "Introduced a TypeScript type layer and API-boundary validation over deeply nested JSONB configuration that was previously untyped. Added rate limiting and tenant data isolation."
       },
       "infrastructure": {
-        "title": "Infrastructure and monitoring",
-        "description": "Run services on AWS ECS and Kubernetes, with Grafana monitoring and CloudWatch logging."
+        "title": "Infrastructure and standards",
+        "description": "Run services on AWS ECS and Kubernetes, with Grafana monitoring and CloudWatch logging. Wrote the company's first technical specifications and introduced Conventional Commits and a branching model, checked in code review."
       }
     },
     "sentences": {
-      "first": "Restaurant SaaS for thousands of restaurateurs, part of the Zucchetti group.",
-      "second": "In-house backend developer on a technical team of eight, and I own the systems behind booking, ordering and promotions."
+      "first": "Restaurant SaaS in the Zucchetti Group, serving over 5,000 restaurants.",
+      "second": "In-house backend developer on a technical team of eight. I built the APIs for all the new services, from bookings, order forms and promotions to the restaurateur app, and stabilized the legacy apps along the way."
     },
     "role": "Full-Stack Developer",
     "period": "April 2024 – present"
   },
   "anubidigital": {
     "tasks": {
-      "architecture": {
-        "title": "Full-stack architecture",
-        "description": "Designed and built the full-stack architecture of the client-facing portals and the back office."
+      "platform": {
+        "title": "Platform from scratch",
+        "description": "Built the client portal, the internal portal and the back-office tools from scratch: Next.js and React on the front end, REST APIs with NestJS and TypeORM on PostgreSQL and MongoDB, with logging of every operation."
       },
-      "frontend": {
-        "title": "Frontend",
-        "description": "Built the front end with Next.js, React, Redux Toolkit and Tailwind CSS, from onboarding flows to the user interface."
-      },
-      "api": {
-        "title": "REST APIs",
-        "description": "Designed the REST APIs behind them with NestJS and TypeORM, on PostgreSQL and MongoDB."
+      "onboarding": {
+        "title": "KYC onboarding",
+        "description": "Built the customer onboarding flows, including the in-house KYC and identity verification process required in a regulated environment."
       },
       "datawarehouse": {
-        "title": "Data warehouse",
-        "description": "Built the company data warehouse: ETL pipelines, data modelling and compliance with sector regulations."
+        "title": "AML data warehouse",
+        "description": "Built the company data warehouse from scratch, following the guidance of a senior anti-money-laundering consultant: ETL pipelines from blockchain data, internal databases and external providers, and data models that support AML checks and regulatory inspections."
       },
       "rnd": {
-        "title": "R&D and performance",
-        "description": "In R&D, optimised a real-time computation service by moving CPU-bound work onto worker threads, removing event-loop blocking in Node.js."
+        "title": "R&D: market analysis and trade simulation",
+        "description": "Worked on market analysis and on the simulation and management of trading operations. Profiled each processing stage to find bottlenecks, then moved CPU-bound work onto worker threads to stop it blocking the Node.js event loop in a real-time service."
+      },
+      "cloud": {
+        "title": "Cloud and testing",
+        "description": "Ran microservices and automation on AWS EC2 and Lambda, writing and maintaining the YAML infrastructure templates for both. Set up unit and integration testing with Jest from day one."
       }
     },
     "sentences": {
-      "first": "Italian pioneers of the web3 sector, born as institutional custody of digital assets and later specialised in B2B software for fintech.",
-      "second": "I joined during the early build-out of the IT infrastructure and later moved to the R&D division."
+      "first": "Crypto-asset custody company operating in a regulated environment, with AML requirements and Bank of Italy inspections, while the EU's crypto-asset rules (MiCA) were still being defined.",
+      "second": "I joined right after the funding round, when only the MVP existed, and built the platform under the CTO, mentored by a senior software architect I owe a great deal to.",
+      "third": "Once the core platform was in place, I moved to R&D with one colleague, a team of three with the CTO, as the company shifted toward B2B fintech software."
     },
     "role": "Full-Stack Developer",
     "period": "March 2022 – March 2024"
@@ -62,16 +67,16 @@
   "projects": {
     "employeeTag": "Employee",
     "anubidigital": {
-      "description": "Italian pioneers of the web3 sector, born as institutional custody of digital assets and later specialised in B2B software for fintech."
+      "description": "Regulated crypto-asset custody company, subject to AML rules and regulatory inspections. I joined right after the funding round and built the platform from scratch, then moved to R&D during the shift to B2B fintech."
     },
     "binderly": {
-      "description": "A web app for tracking the value of Pokémon card collections at European market prices. Prices refresh daily under a capped request budget, prioritized by card value, and an offline mode keeps collection and prices available at card fairs where mobile data fails."
+      "description": "A market analytics and collection management platform for Pokémon cards. A NestJS scraper collects Cardmarket prices every 3 hours, prioritizing high-value cards within a strict request budget, and builds price histories per language and variant. An offline mode keeps collections and prices available at card fairs, where mobile data often fails."
     },
     "metch": {
-      "description": "The game Changer! Match is a platform that aims to make the process of finding talents and teams in the gaming sector simple and efficient."
+      "description": "A platform connecting competitive gamers with esports teams looking for players, built with two former Anubi Digital colleagues, one of whom came up with the idea. I worked mostly on the Next.js and React front end; the backend was in Go. We built onboarding and search and pitched the project for funding, but it stalled while we were building chat and is now closed."
     },
     "pienissimo": {
-      "description": "Restaurant SaaS for thousands of restaurateurs, part of the Zucchetti group."
+      "description": "Restaurant SaaS in the Zucchetti Group, serving 5,000+ restaurants. I designed and built the APIs behind its new services, from the multi-tenant booking engine to the restaurateur app."
     }
   }
 }
