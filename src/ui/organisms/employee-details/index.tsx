@@ -123,7 +123,7 @@ const EmployeeDetails = ({ onClose, experience }: Props) => {
       </div>
 
       {/* Content */}
-      <div className="grid flex-1 min-h-0 grid-cols-1 overflow-y-auto gap-8 p-5 min-[561px]:p-8 min-[901px]:grid-cols-[1fr_1.15fr] min-[901px]:gap-10">
+      <div className="grid flex-1 min-h-0 grid-cols-1 overflow-y-auto gap-8 p-5 min-[561px]:p-8 split:grid-cols-[1fr_1.15fr] split:gap-10">
         <div className="flex flex-col">
           <div
             className={cn(

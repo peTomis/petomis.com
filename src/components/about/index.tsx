@@ -33,7 +33,7 @@ const About = () => {
         index={sectionNumber(WebsiteSection.ABOUT)}
         label={t("sections.about")}
       />
-      <div className="grid items-start grid-cols-1 gap-10 min-[901px]:grid-cols-[1.4fr_1fr] min-[901px]:gap-[60px]">
+      <div className="grid items-start grid-cols-1 gap-10 split:grid-cols-[1.4fr_1fr] split:gap-[60px]">
         <Reveal delay={0.08}>
           <h2
             id="about-title"

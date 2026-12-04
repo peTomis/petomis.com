@@ -290,8 +290,9 @@ interface Props {
 
 /**
  * Hero visual: the product with a glass lens drifting over it that reveals
- * the code, queries and infrastructure running underneath. Phones get the
- * mobile app in a phone frame, larger viewports the desktop dashboard; the
+ * the code, queries and infrastructure running underneath. Whenever the
+ * hero is stacked (phones, any portrait viewport) it shows the mobile app in
+ * a phone frame; the two-column layout gets the desktop dashboard. The
  * switch is pure CSS so the server-rendered markup is right on first paint.
  */
 const LensStage = ({ label, mobileLabel }: Props) => (
@@ -300,7 +301,7 @@ const LensStage = ({ label, mobileLabel }: Props) => (
       width={320}
       height={620}
       label={mobileLabel}
-      className="min-[681px]:hidden"
+      className="split:hidden"
       frameClassName="p-[10px] rounded-[48px] bg-[#1A2540] shadow-[0_0_0_1px_rgba(255,255,255,0.12),0_50px_100px_-30px_rgba(30,167,255,0.5)]"
     >
       <div aria-hidden="true" className="relative w-[300px] h-[600px] rounded-[38px] overflow-hidden">
@@ -317,7 +318,7 @@ const LensStage = ({ label, mobileLabel }: Props) => (
       width={780}
       height={540}
       label={label}
-      className="max-[680px]:hidden"
+      className="hidden split:block"
       frameClassName="rounded-[26px] overflow-hidden shadow-[0_0_0_1px_rgba(255,255,255,0.14),0_60px_120px_-40px_rgba(30,167,255,0.45)]"
     >
       <div aria-hidden="true">

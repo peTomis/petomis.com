@@ -19,8 +19,8 @@ interface Props {
 /**
  * Availability notice styled as an in-app push notification, shown once.
  * Phones: centred at the very top, dropping in from above like a system
- * notification. Larger screens: top-right under the top bar, sliding in from
- * the right. It stays for a few seconds, then leaves and is removed.
+ * notification. Larger screens: top-right corner of the screen under the top
+ * bar, sliding in from the right. It stays for a few seconds, then leaves and is removed.
  */
 const StatusToast = ({ title, body, time }: Props) => {
   const [phase, setPhase] = useState<Phase>("hidden")
@@ -39,13 +39,14 @@ const StatusToast = ({ title, body, time }: Props) => {
 
   return (
     // The live region stays mounted so screen readers announce the text when
-    // it appears. Same horizontal frame as the top bar, so on larger screens
-    // the notification lines up with its right edge.
+    // it appears. Same full-width frame and padding as the top bar, so on
+    // larger screens the notification sits at the screen's right edge, lined
+    // up with the bar, not with the page content.
     <div
       role="status"
       className="fixed z-30 inset-x-0 top-3 md:top-[84px] px-3 lg:px-4 pointer-events-none"
     >
-      <div className="flex justify-center md:justify-end w-full max-w-[1200px] mx-auto">
+      <div className="flex justify-center md:justify-end w-full">
         {phase !== "hidden" && (
           <div
             className={

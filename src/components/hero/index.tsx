@@ -40,11 +40,11 @@ const Hero = ({ onRedirect }: Props) => {
       id="welcome-container"
       className="relative flex items-center w-full max-w-[1200px] mx-auto min-h-screen px-[22px] pt-[118px] pb-16 font-manrope min-[561px]:px-6 min-[561px]:pt-[150px] min-[561px]:pb-[90px] min-[901px]:px-8"
     >
-      <div className="grid items-center w-full grid-cols-1 gap-[72px] min-[561px]:gap-12 min-[901px]:grid-cols-[1.1fr_0.9fr] min-[901px]:gap-[60px]">
+      <div className="grid items-center w-full grid-cols-1 gap-[72px] min-[561px]:gap-12 split:grid-cols-[1.1fr_0.9fr] split:gap-[60px]">
         <div
           className={cn(
             reveal,
-            "flex justify-center order-2 min-[901px]:order-none"
+            "flex justify-center order-2 split:order-none"
           )}
         >
           <LensStage
@@ -53,7 +53,7 @@ const Hero = ({ onRedirect }: Props) => {
           />
         </div>
 
-        <div className="text-center min-[901px]:text-left">
+        <div className="text-center split:text-left">
           <h1
             className={cn(
               reveal,
@@ -72,7 +72,7 @@ const Hero = ({ onRedirect }: Props) => {
           <div
             className={cn(
               reveal,
-              "flex items-center justify-center gap-[15px] mb-8 min-[561px]:mb-6 min-[901px]:justify-start"
+              "flex items-center justify-center gap-[15px] mb-8 min-[561px]:mb-6 split:justify-start"
             )}
             style={revealDelay(0.18)}
           >
@@ -88,7 +88,7 @@ const Hero = ({ onRedirect }: Props) => {
           <p
             className={cn(
               reveal,
-              "text-[17px] leading-[1.7] text-ink-muted max-w-[480px] mx-auto mb-11 min-[561px]:mb-9 min-[901px]:mx-0"
+              "text-[17px] leading-[1.7] text-ink-muted max-w-[480px] mx-auto mb-11 min-[561px]:mb-9 split:mx-0"
             )}
             style={revealDelay(0.24)}
           >
@@ -98,7 +98,7 @@ const Hero = ({ onRedirect }: Props) => {
           <div
             className={cn(
               reveal,
-              "flex flex-wrap justify-center gap-4 min-[561px]:gap-[14px] min-[901px]:justify-start"
+              "flex flex-wrap justify-center gap-4 min-[561px]:gap-[14px] split:justify-start"
             )}
             style={revealDelay(0.3)}
           >
@@ -127,7 +127,7 @@ const Hero = ({ onRedirect }: Props) => {
 
       <div
         aria-hidden="true"
-        className="absolute bottom-[34px] left-1/2 -translate-x-1/2 flex-col items-center hidden gap-2 min-[561px]:flex"
+        className="absolute bottom-[34px] left-1/2 -translate-x-1/2 flex-col items-center hidden gap-2 split:[@media(pointer:fine)]:flex"
       >
         <span className="font-mono text-[10px] tracking-[2px] text-ink-fainter">
           {t("welcome.scroll")}

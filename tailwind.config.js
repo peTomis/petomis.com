@@ -1,3 +1,5 @@
+const plugin = require("tailwindcss/plugin")
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
@@ -90,5 +92,14 @@ module.exports = {
       lg: "1024px",
     },
   },
-  plugins: [],
+  plugins: [
+    // Multi-column layouts: wide AND landscape. Any portrait viewport
+    // (tablets, rotated monitors, tall windows) keeps the stacked layout.
+    plugin(({ addVariant }) => {
+      addVariant(
+        "split",
+        "@media (min-width: 901px) and (orientation: landscape)"
+      )
+    }),
+  ],
 }
