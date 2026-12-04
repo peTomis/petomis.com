@@ -50,26 +50,6 @@
     },
     "linksLabel": "Other ways to reach me"
   },
-  "experience": {
-    "tag": {
-      "fullstack": "Fullstack",
-      "mobile": "Mobile",
-      "backend": "Backend",
-      "frontend": "Frontend",
-      "framework": "Framework",
-      "database": "Database",
-      "programmingLanguage": "Programming Language",
-      "ide": "IDE",
-      "other": "Other"
-    },
-    "title": "Skills",
-    "jobs": "Jobs",
-    "filters": "Filters",
-    "months": "months",
-    "month": "month",
-    "years": "years",
-    "year": "year"
-  },
   "projects": {
     "title": "Selected work",
     "description": "The best projects I work/have worked on.",

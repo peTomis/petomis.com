@@ -1,8 +1,9 @@
 import nextI18nextConfig from "./next-i18next.config.js"
 
 // Keep production values aligned with customHttp.yml (Amplify's CDN headers).
-// Pages Router emits external scripts and inert JSON; inline styles are used
-// by animations. Development needs eval for tooling and must not force HTTPS.
+// Pages Router emits external scripts and inert JSON (the build uses webpack:
+// Turbopack adds an inline bootstrap script that script-src 'self' blocks,
+// so the page never hydrates); inline styles are used by animations. Development needs eval for tooling and must not force HTTPS.
 const isProduction = process.env.NODE_ENV === "production"
 const contentSecurityPolicy = [
   "default-src 'self'",

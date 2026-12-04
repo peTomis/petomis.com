@@ -2,14 +2,9 @@
   "footer": {
     "builtWith": "built with care."
   },
-  "common": {
-    "wip": "Work in progress",
-    "clickToClose": "Click to close"
-  },
   "social": {
     "github": "GitHub profile",
-    "linkedin": "LinkedIn profile",
-    "credly": "Credly profile"
+    "linkedin": "LinkedIn profile"
   },
   "nav": {
     "social": "Social links",
