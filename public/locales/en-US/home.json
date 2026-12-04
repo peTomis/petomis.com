@@ -80,8 +80,31 @@
     "with": "with",
     "moreTools": "+{{count}} more"
   },
+  "mailPanel": {
+    "title": "Write me an email",
+    "subtitle": "Pick what it is about. Your mail app opens with the subject filled in.",
+    "topicsLabel": "What is it about",
+    "topics": {
+      "project": {
+        "label": "A project",
+        "subject": "A project for you"
+      },
+      "role": {
+        "label": "A role",
+        "subject": "A role you might fit"
+      },
+      "hello": {
+        "label": "Just hello",
+        "subject": "Hello from petomis.com"
+      }
+    },
+    "copy": "Copy",
+    "copied": "Copied",
+    "open": "Open in my mail app",
+    "close": "Close the email panel"
+  },
   "redirects": {
-    "contact": "Contact"
+    "writeToMe": "Write to me"
   },
   "welcome": {
     "job": "Software Engineer",

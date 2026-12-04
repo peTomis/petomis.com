@@ -10,7 +10,8 @@ import { useLocalStorage } from "./useLocalStorage"
 // Type definition for supported languages
 export type SupportedLanguage = {
   code: string
-  flag: string
+  /** Two-letter label shown in the language switch ("EN", "IT"). */
+  short: string
   /** Language name in its own language ("English", "Italiano"). */
   name: string
 }
@@ -19,12 +20,12 @@ export type SupportedLanguage = {
 const languages: SupportedLanguage[] = [
   {
     code: "en-US",
-    flag: "🇬🇧",
+    short: "EN",
     name: "English",
   },
   {
     code: "it-IT",
-    flag: "🇮🇹",
+    short: "IT",
     name: "Italiano",
   },
 ]

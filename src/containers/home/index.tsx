@@ -2,7 +2,6 @@
 import useIsMailShortcutVisible from "@/hooks/useIsMailShortcutVisible"
 
 // Utilities
-import { WebsiteSection } from "@/utils"
 import scrollToSection from "@/utils/scrollToSection"
 
 // Components
@@ -19,7 +18,6 @@ import MailShortcut from "@/ui/molecules/mail-shortcut"
 
 const HomeContainer = () => {
   const isMailShortcutVisible = useIsMailShortcutVisible()
-  const handleMailShortcutClick = () => scrollToSection(WebsiteSection.CONTACT)
 
   return (
     <HomePageContainer>
@@ -29,10 +27,7 @@ const HomeContainer = () => {
       <Projects />
       <Contact />
       <Footer />
-      <MailShortcut
-        visible={isMailShortcutVisible}
-        onClick={handleMailShortcutClick}
-      />
+      <MailShortcut visible={isMailShortcutVisible} />
     </HomePageContainer>
   )
 }

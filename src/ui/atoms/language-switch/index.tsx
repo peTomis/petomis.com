@@ -16,7 +16,7 @@ interface LanguageToggleProps {
 }
 
 /**
- * Minimal language picker: the current flag + a chevron, opening a small
+ * Minimal language picker: the current language code + a chevron, opening a small
  * glass list above it (disclosure pattern). Closes on selection, outside
  * click, Escape, or when focus leaves it.
  */
@@ -89,8 +89,11 @@ const LanguageToggle = ({
         onClick={() => setOpen((value) => !value)}
         className="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-ink-muted transition-colors duration-[250ms] hover:text-ink hover:bg-white/[.06]"
       >
-        <span aria-hidden="true" className="text-[16px] leading-none">
-          {language.flag}
+        <span
+          aria-hidden="true"
+          className="font-mono text-[12px] font-bold leading-none tracking-[.5px]"
+        >
+          {language.short}
         </span>
         <svg
           aria-hidden="true"
@@ -131,8 +134,11 @@ const LanguageToggle = ({
                     : "text-ink-muted hover:text-ink"
                 )}
               >
-                <span aria-hidden="true" className="text-[15px] leading-none">
-                  {current.flag}
+                <span
+                  aria-hidden="true"
+                  className="w-[18px] font-mono text-[11px] font-bold leading-none tracking-[.5px] text-ink-faint"
+                >
+                  {current.short}
                 </span>
                 {current.name}
                 {isCurrent && (
