@@ -80,8 +80,31 @@
     "with": "con",
     "moreTools": "+{{count}} altri"
   },
+  "mailPanel": {
+    "title": "Scrivimi una email",
+    "subtitle": "Scegli l'argomento. La tua app di posta si apre con l'oggetto già compilato.",
+    "topicsLabel": "Di cosa si tratta",
+    "topics": {
+      "project": {
+        "label": "Un progetto",
+        "subject": "Un progetto per te"
+      },
+      "role": {
+        "label": "Una posizione",
+        "subject": "Una posizione adatta a te"
+      },
+      "hello": {
+        "label": "Solo un saluto",
+        "subject": "Ciao da petomis.com"
+      }
+    },
+    "copy": "Copia",
+    "copied": "Copiato",
+    "open": "Apri nella mia app di posta",
+    "close": "Chiudi il pannello email"
+  },
   "redirects": {
-    "contact": "Contattami"
+    "writeToMe": "Scrivimi"
   },
   "welcome": {
     "job": "Software Engineer",
