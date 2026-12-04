@@ -1,6 +1,6 @@
 {
   "title": "Giuseppe Tomis - Software Engineer",
-  "description": "Giuseppe Tomis, software architect and software engineer specialized in AWS cloud and Kubernetes (K8s). Contact me for consulting and new software projects.",
+  "description": "Giuseppe Tomis, software engineer specialized in backend systems, software architecture, AWS and Kubernetes (K8s). Open to the right role, project or collaboration.",
   "sections": {
     "about": "about",
     "projects": "projects",
@@ -10,14 +10,27 @@
   "about": {
     "titleStart": "Engineering that turns complexity into something",
     "titleAccent": "dependable",
-    "p1": "I'm a software engineer who works end to end — architecting cloud infrastructure, building the services that run on it, and crafting the front-ends that sit on top. I care about systems that stay calm under load and code that the next engineer can actually read.",
-    "p2": "My toolkit centers on AWS, Kubernetes, and modern web stacks. Whether it's a greenfield product or untangling legacy infrastructure, I bring clarity, ownership, and a bias toward shipping.",
+    "p1": "I'm a software engineer with a strong backend focus and experience across the whole product lifecycle. I've built multi-tenant SaaS platforms, real-time processing systems, and financial software in regulated environments.",
+    "p2": "Most of my work is system architecture, API design, performance optimization, and modernizing existing applications. I like hard engineering problems, but I keep business goals in view and write code the next engineer can actually read.",
+    "p3": "I work mainly with TypeScript, Node.js, NestJS, PostgreSQL, AWS, and Kubernetes, with React and Next.js on the front end. Lately I'm especially interested in distributed systems, cloud-native architecture, and putting AI to practical use in real products.",
     "soon": "Soon",
     "stats": {
-      "years": "Years building software",
-      "projects": "Projects shipped",
-      "certifications": "Certifications",
-      "uptime": "Uptime mindset"
+      "years": {
+        "label": "Years building software",
+        "context": "Professional and independent work"
+      },
+      "bookings": {
+        "label": "Bookings in a single week",
+        "context": "Early rollout, 10% of tenants migrated"
+      },
+      "latency": {
+        "label": "Lower latency",
+        "context": "In the new restaurateur app"
+      },
+      "apiRequests": {
+        "label": "API requests",
+        "context": "After an API redesign"
+      }
     }
   },
   "certifications": {
@@ -42,7 +55,7 @@
     "thankMailText": "Thanks for reaching out — I'll get back to you shortly.",
     "title": "Let's build something",
     "titleAccent": "solid",
-    "subtitle": "Have a project, a role, or an idea worth shipping? Drop me a line! I read everything and reply fast.",
+    "subtitle": "I'm not actively looking, but I'm open to the right role, project or collaboration. Tell me what you're building and where I could help.",
     "errors": {
       "name": "Please enter your name.",
       "email": "Please enter a valid email address.",
@@ -90,10 +103,10 @@
     "job": "Software Engineer",
     "name": "Giuseppe Tomis",
     "notification": {
-      "body": "I'm available for new projects.",
+      "body": "Open to the right opportunity.",
       "time": "now"
     },
-    "bio": "I design and build reliable, cloud-native systems, from infrastructure and APIs to the interfaces people actually use. I focus on shipping software that scales.",
+    "bio": "I design and build backend systems and architectures engineered for performance and scale. I own projects end to end, from complex business requirements to reliable products in production.",
     "viewWork": "View my work",
     "getInTouch": "Get in touch",
     "scroll": "SCROLL",

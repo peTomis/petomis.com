@@ -1,10 +1,11 @@
 /**
- * Headline numbers shown in the About section. `labelKey` is a key under
- * `about.stats` in the `home` translations.
+ * Headline numbers shown in the About section. `key` points to
+ * `about.stats.<key>.label` and `about.stats.<key>.context` in the `home`
+ * translations.
  */
 export const aboutStats = [
-  { value: 7, suffix: "+", labelKey: "years" },
-  { value: 4, suffix: "+", labelKey: "projects" },
-  { value: 0, suffix: "", labelKey: "certifications" },
-  { value: 99, suffix: "%", labelKey: "uptime" },
+  { value: 7, prefix: "", suffix: "+", key: "years" },
+  { value: 58, prefix: "", suffix: "k+", key: "bookings" },
+  { value: 30, prefix: "", suffix: "×", key: "latency" },
+  { value: 30, prefix: "−", suffix: "%", key: "apiRequests" },
 ] as const

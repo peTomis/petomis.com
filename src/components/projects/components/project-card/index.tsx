@@ -7,6 +7,7 @@ import type { Project } from "@/hooks/useProjects"
 
 // Icons
 import GitHub from "@/ui/icons/social/github"
+import Linkedin from "@/ui/icons/social/linkedin"
 
 // Utils
 import trackSpotlight from "@/utils/trackSpotlight"
@@ -67,6 +68,9 @@ const ProjectCard = ({ project, onOpenDetails }: Props) => {
           alt=""
           fill
           sizes="(max-width: 900px) 100vw, 400px"
+          // Eager: on a reload scrolled to the projects, a card background
+          // is the Largest Contentful Paint.
+          loading="eager"
           className="object-cover transition-transform duration-500 opacity-25 group-hover:scale-105"
         />
         {/* Brand colour under the logo, fading to near-black behind the text */}
@@ -135,7 +139,11 @@ const ProjectCard = ({ project, onOpenDetails }: Props) => {
                   className="relative z-[1] inline-flex items-center gap-1.5 font-semibold text-ink transition-colors duration-[250ms] hover:text-electric"
                 >
                   <span className="w-4 h-4 fill-current">
-                    <GitHub />
+                    {collaborator.url.includes("linkedin.com") ? (
+                      <Linkedin />
+                    ) : (
+                      <GitHub />
+                    )}
                   </span>
                   {collaborator.name}
                 </a>

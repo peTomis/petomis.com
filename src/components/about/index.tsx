@@ -45,20 +45,25 @@ const About = () => {
           <p className="mb-[18px] text-[16px] leading-[1.8] text-ink-muted">
             {t("about.p1")}
           </p>
-          <p className="text-[16px] leading-[1.8] text-ink-muted">
+          <p className="mb-[18px] text-[16px] leading-[1.8] text-ink-muted">
             {t("about.p2")}
+          </p>
+          <p className="text-[16px] leading-[1.8] text-ink-muted">
+            {t("about.p3")}
           </p>
         </Reveal>
         <Reveal
           delay={0.16}
           className="grid grid-cols-2 gap-3 min-[561px]:gap-4"
         >
-          {aboutStats.map(({ value, suffix, labelKey }) => (
+          {aboutStats.map(({ value, prefix, suffix, key }) => (
             <StatCard
-              key={labelKey}
+              key={key}
               value={value}
+              prefix={prefix}
               suffix={suffix}
-              label={t(`about.stats.${labelKey}`)}
+              label={t(`about.stats.${key}.label`)}
+              context={t(`about.stats.${key}.context`)}
             />
           ))}
         </Reveal>
