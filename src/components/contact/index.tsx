@@ -155,7 +155,7 @@ const GetInTouch = () => {
           index={sectionNumber(WebsiteSection.CONTACT)}
           label={t("sections.contact")}
         />
-        <div className="grid items-start grid-cols-1 gap-11 min-[901px]:grid-cols-2 min-[901px]:gap-[60px]">
+        <div className="grid items-start grid-cols-1 gap-11 split:grid-cols-2 split:gap-[60px]">
           <Reveal delay={0.08}>
             <h2
               id="contact-title"
