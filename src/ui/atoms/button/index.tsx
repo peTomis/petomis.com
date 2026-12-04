@@ -25,7 +25,7 @@ interface NativeButtonProps extends CommonProps {
 type Props = LinkProps | NativeButtonProps
 
 const base =
-  "inline-flex items-center justify-center gap-[9px] rounded-full font-manrope disabled:cursor-not-allowed disabled:opacity-50"
+  "inline-flex items-center justify-center gap-[9px] rounded-full font-manrope select-none disabled:cursor-not-allowed disabled:opacity-50"
 
 const sizes: Record<Size, string> = {
   md: "px-[26px] py-[14px] text-[15px]",

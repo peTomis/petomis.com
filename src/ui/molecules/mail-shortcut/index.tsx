@@ -182,7 +182,7 @@ const MailShortcut = ({ visible }: Props) => {
           aria-label={open ? t("mailPanel.close") : label}
           aria-expanded={open}
           aria-controls={open ? panelId : undefined}
-          className="relative grid place-items-center w-14 h-14 p-0 rounded-full glass-bubble text-electric-ink font-grotesk text-[17px] font-bold transition-transform duration-300 hover:-translate-y-[3px] hover:scale-[1.04]"
+          className="relative grid place-items-center w-14 h-14 p-0 rounded-full glass-bubble text-electric-ink font-grotesk text-[17px] font-bold select-none transition-transform duration-300 hover:-translate-y-[3px] hover:scale-[1.04]"
         >
           {open ? (
             <svg
