@@ -28,7 +28,7 @@ interface Props {
 const Planet = ({ background, logo, sizes, className, onClick, href }: Props) => {
   const layers = (
     <>
-      <Image src={background} alt="" fill sizes={sizes} className="planet-surface" />
+      <Image src={background} alt="" fill sizes={sizes} draggable={false} className="planet-surface" />
       <span aria-hidden="true" className="planet-tint" />
       <span aria-hidden="true" className="planet-shade" />
       <span className="planet-logo">{logo}</span>

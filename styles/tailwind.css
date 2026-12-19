@@ -183,6 +183,12 @@ body {
     border-radius: 50%;
     overflow: hidden;
     background: theme("colors.night");
+    /* Taps and double clicks don't select the logo or call up the image
+       menu: worlds are pictures, not text. */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
     box-shadow:
       0 0 0 1px rgb(255 255 255 / 16%),
       0 30px 60px -20px rgb(2 6 13 / 90%),
@@ -198,6 +204,9 @@ body {
     padding: 0;
     border: none;
     cursor: pointer;
+  }
+  .planet img {
+    -webkit-user-drag: none;
   }
   .planet-surface {
     object-fit: cover;
