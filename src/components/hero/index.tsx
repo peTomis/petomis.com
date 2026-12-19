@@ -48,7 +48,7 @@ const Hero = ({ header }: Props) => {
 
       <div className="relative z-[2] grid gap-16 w-full max-w-[1200px] mx-auto px-[22px] pt-12 split:grid-cols-[minmax(0,592fr)_minmax(0,488fr)] split:gap-x-14 split:gap-y-0 split:px-8 split:my-auto split:pt-12 split:pb-[136px]">
         <div className="flex flex-col text-center split:justify-between split:text-left split:col-start-2 split:row-start-1">
-          <h1 className="glow-text m-0 [font-weight:150] text-[60px] leading-[.98] tracking-[-.035em] text-ink split:text-[clamp(60px,calc(9.6vw-12px),104px)] split:leading-[.95] split:[text-box:trim-both_cap_alphabetic]">
+          <h1 className="glow-text-strong m-0 [font-weight:150] text-[60px] leading-[.98] tracking-[-.035em] text-ink split:text-[clamp(60px,calc(9.6vw-12px),104px)] split:leading-[.95] split:[text-box:trim-both_cap_alphabetic]">
             <span className="text-glow">{firstName}</span>
             <br />
             <span className="font-semibold">{lastName}</span>
