@@ -23,13 +23,13 @@ const Certifications = () => {
 
   return (
     <section
-      id={WebsiteSection.EXPERIENCE}
+      id={WebsiteSection.CERTIFICATIONS}
       aria-labelledby="experience-title"
       className="relative w-full my-12 sm:my-20 py-16 sm:py-[90px] font-manrope scroll-mt-24 bg-electric"
     >
       <div className={sectionContainer}>
         <SectionHeader
-          index={sectionNumber(WebsiteSection.EXPERIENCE)}
+          index={sectionNumber(WebsiteSection.CERTIFICATIONS)}
           label={t("sections.skills")}
           title={t("certifications.title")}
           titleId="experience-title"

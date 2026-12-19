@@ -11,6 +11,10 @@
     "sections": "Sezioni"
   },
   "language": {
-    "current": "Lingua: {{name}}"
+    "toggle": "Lingua: {{current}}. Passa a {{next}}",
+    "names": {
+      "en-US": "inglese",
+      "it-IT": "italiano"
+    }
   }
 }

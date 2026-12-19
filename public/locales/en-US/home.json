@@ -6,7 +6,8 @@
     "about": "about",
     "projects": "projects",
     "skills": "skills",
-    "contact": "contact"
+    "contact": "contact",
+    "certifications": "certifications"
   },
   "about": {
     "titleStart": "Engineering that turns complexity into something",
@@ -103,10 +104,6 @@
   "welcome": {
     "job": "Software Engineer",
     "name": "Giuseppe Tomis",
-    "notification": {
-      "body": "Open to the right opportunity.",
-      "time": "now"
-    },
     "bio": "I design and build backend systems and architectures engineered for performance and scale. I own projects end to end, from complex business requirements to reliable products in production.",
     "viewWork": "View my work",
     "getInTouch": "Get in touch",

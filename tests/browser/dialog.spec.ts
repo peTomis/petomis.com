@@ -67,7 +67,7 @@ test("parent updates do not reset focus in the open dialog", async ({ page }) =>
   await expect(shortcut).toHaveAttribute("aria-hidden", "false")
   const link = dialog.getByRole("link").last()
   await link.focus()
-  await page.locator("#contact-container").evaluate(element => element.scrollIntoView({ behavior: "instant" }))
+  await page.locator("#contact").evaluate(element => element.scrollIntoView({ behavior: "instant" }))
   await expect(shortcut).toHaveAttribute("aria-hidden", "true")
   await expect(link).toBeFocused()
   await expect(dialog).toBeVisible()

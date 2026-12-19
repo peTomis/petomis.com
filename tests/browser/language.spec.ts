@@ -22,14 +22,15 @@ const savedLanguage = (page: Page) =>
 
 async function expectLanguage(page: Page, code: "en-US" | "it-IT") {
   await expect(page.locator("html")).toHaveAttribute("lang", code)
-  const name = code === "it-IT" ? "Lingua: Italiano" : "Language: English"
-  await expect(page.getByRole("button", { name })).toBeVisible()
+  // The header and the footer each have a switch: the header's comes first.
+  const name = code === "it-IT" ? /^Lingua: italiano\./ : /^Language: English\./
+  await expect(page.getByRole("button", { name }).first()).toBeVisible()
 }
 
 test("an unprefixed visit restores the saved language, keeping query and hash", async ({ page }) => {
   await saveLanguage(page, "it-IT")
-  await page.goto("/?from=portfolio#contact-container")
-  await expect(page).toHaveURL(/\/it-IT\?from=portfolio#contact-container$/)
+  await page.goto("/?from=portfolio#contact")
+  await expect(page).toHaveURL(/\/it-IT\?from=portfolio#contact$/)
   await expectLanguage(page, "it-IT")
   expect(await savedLanguage(page)).toBe("it-IT")
 })
@@ -46,8 +47,7 @@ test("choosing a language switches the page and survives a reload", async ({ pag
   await page.goto("/it-IT")
   await expectLanguage(page, "it-IT")
 
-  await page.getByRole("button", { name: "Lingua: Italiano" }).click()
-  await page.getByRole("button", { name: "English" }).click()
+  await page.getByRole("button", { name: /^Lingua: italiano\./ }).first().click()
   await expect(page).toHaveURL(/\/$/)
   await expectLanguage(page, "en-US")
   await expect.poll(() => savedLanguage(page)).toBe("en-US")

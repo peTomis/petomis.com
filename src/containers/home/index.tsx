@@ -1,11 +1,9 @@
 // Hooks
+import { useLanguage } from "@/hooks/useLanguage"
 import useIsMailShortcutVisible from "@/hooks/useIsMailShortcutVisible"
 
-// Utilities
-import scrollToSection from "@/utils/scrollToSection"
-
 // Components
-import TopBar from "@/components/topbar"
+import Header from "@/components/header"
 import Hero from "@/components/hero"
 import About from "@/components/about"
 import Contact from "@/components/contact"
@@ -18,15 +16,18 @@ import MailShortcut from "@/ui/molecules/mail-shortcut"
 
 const HomeContainer = () => {
   const isMailShortcutVisible = useIsMailShortcutVisible()
+  // Once per page: the header and the footer share it, and it restores the
+  // saved language on mount, which must happen only once.
+  const [language, setLanguage, languages] = useLanguage()
+  const languageState = { language, setLanguage, languages }
 
   return (
     <HomePageContainer>
-      <TopBar />
-      <Hero onRedirect={scrollToSection} />
+      <Hero header={<Header language={languageState} />} />
       <About />
       <Projects />
       <Contact />
-      <Footer />
+      <Footer language={languageState} />
       <MailShortcut visible={isMailShortcutVisible} />
     </HomePageContainer>
   )

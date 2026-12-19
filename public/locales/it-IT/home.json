@@ -6,7 +6,8 @@
     "about": "chi sono",
     "projects": "progetti",
     "skills": "competenze",
-    "contact": "contatti"
+    "contact": "contatti",
+    "certifications": "certificazioni"
   },
   "about": {
     "titleStart": "Ingegneria che trasforma la complessità in qualcosa di",
@@ -103,10 +104,6 @@
   "welcome": {
     "job": "Software Engineer",
     "name": "Giuseppe Tomis",
-    "notification": {
-      "body": "Aperto all'opportunità giusta.",
-      "time": "adesso"
-    },
     "bio": "Progetto e sviluppo sistemi e architetture backend pensati per performance e scalabilità. Seguo ogni progetto dall'inizio alla fine: dai requisiti di business più complessi a prodotti affidabili in produzione.",
     "viewWork": "Guarda i miei lavori",
     "getInTouch": "Contattami",

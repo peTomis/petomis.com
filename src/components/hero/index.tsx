@@ -1,141 +1,93 @@
 // Components
 import LensStage from "./components/lens-stage"
-import StatusToast from "./components/status-toast"
-
-// Atoms
-import Button from "@/ui/atoms/button"
-import ScrambleText from "@/ui/atoms/scramble-text"
 
 // Hooks
 import { useTranslation } from "next-i18next/pages"
 
+// Animations
+import Plankton from "@/ui/animations/plankton"
+
 // Utils
 import { WebsiteSection } from "@/utils"
-import { cn } from "@/utils/cn"
 
 interface Props {
-  onRedirect: (_section: WebsiteSection) => void
+  /** The header, drawn on the hero's water. */
+  header: React.ReactNode
 }
 
-// Fade-up entrance; each element passes its own stagger delay (seconds).
-const reveal = "animate-reveal"
-const revealDelay = (seconds: number) => ({ animationDelay: `${seconds}s` })
-
-const Hero = ({ onRedirect }: Props) => {
+/**
+ * The dark water: plankton drifting behind the header and the hero. Phones
+ * and portrait screens stack the copy over the mobile app; the two-column
+ * layout puts the dashboard on the left and the name on the right, the
+ * name's cap height level with the stage's top and the bio's last line with
+ * its bottom.
+ */
+const Hero = ({ header }: Props) => {
   const { t } = useTranslation("home")
   const [firstName, ...rest] = t("welcome.name").split(" ")
   const lastName = rest.join(" ")
 
-  // The href lets the link work without JS; when JS is available we
-  // intercept the click to keep the existing smooth-scroll behaviour.
-  const navigateTo =
-    (section: WebsiteSection) =>
-    (event: React.MouseEvent<HTMLAnchorElement>) => {
-      event.preventDefault()
-      onRedirect(section)
-    }
+  const links = (
+    <>
+      <a href={`#${WebsiteSection.PROJECTS}`} className="trail trail-lead">
+        {t("welcome.viewWork")}
+      </a>
+      <a href={`#${WebsiteSection.CONTACT}`} className="trail trail-soft">
+        {t("welcome.getInTouch")}
+      </a>
+    </>
+  )
 
   return (
     <section
-      id="welcome-container"
-      className="relative flex items-center w-full max-w-[1200px] mx-auto min-h-screen px-[22px] pt-[118px] pb-16 font-manrope sm:px-6 sm:pt-[150px] sm:pb-[90px] wide:px-8"
+      id={WebsiteSection.TOP}
+      className="relative pb-16 split:pb-0 split:min-h-[max(100vh,860px)]"
     >
-      <div className="grid items-center w-full grid-cols-1 gap-[72px] sm:gap-12 split:grid-cols-[1.1fr_0.9fr] split:gap-[60px]">
-        <div
-          className={cn(
-            reveal,
-            "flex justify-center order-2 split:order-none"
-          )}
-        >
+      <Plankton />
+      {header}
+
+      <div className="relative z-[2] grid gap-16 w-full max-w-[1200px] mx-auto px-[22px] pt-12 split:grid-cols-[minmax(0,592px)_minmax(0,1fr)] split:gap-x-14 split:gap-y-0 split:px-8 split:pt-[140px]">
+        <div className="flex flex-col text-center split:justify-between split:text-left split:col-start-2 split:row-start-1">
+          <h1 className="glow-text m-0 [font-weight:150] text-[60px] leading-[.98] tracking-[-.035em] text-ink split:text-[104px] split:leading-[.95] split:[text-box:trim-both_cap_alphabetic]">
+            <span className="text-glow">{firstName}</span>
+            <br />
+            <span className="font-semibold">{lastName}</span>
+          </h1>
+          <div>
+            <p className="mt-[30px] mb-0 font-mono text-[13px] tracking-[.14em] uppercase text-cyan">
+              {t("welcome.job")}
+            </p>
+            <p className="max-w-[340px] mx-auto mt-[18px] mb-0 text-[18px] font-light leading-[1.65] text-ink-label [text-wrap:pretty] split:max-w-[470px] split:mx-0 split:[text-box:trim-end_cap_alphabetic]">
+              {t("welcome.bio")}
+            </p>
+          </div>
+          <div className="flex items-center justify-center gap-7 mt-8 split:hidden">
+            {links}
+          </div>
+        </div>
+
+        <div className="hidden split:flex items-center gap-10 mt-[30px] col-start-2 row-start-2">
+          {links}
+        </div>
+
+        <div className="relative flex justify-center split:block split:col-start-1 split:row-start-1">
+          <div
+            aria-hidden="true"
+            className="absolute -inset-x-[22px] -inset-y-10 rounded-full bg-[radial-gradient(closest-side,rgba(63,184,255,.2),transparent)] split:-inset-20"
+          />
           <LensStage
             label={t("welcome.visual")}
             mobileLabel={t("welcome.visualMobile")}
           />
         </div>
-
-        <div className="text-center split:text-left">
-          <h1
-            className={cn(
-              reveal,
-              "font-grotesk font-bold leading-[1.02] tracking-[-1.5px] mb-6 sm:mb-[18px] text-[length:clamp(38px,11vw,52px)] sm:text-[length:clamp(44px,6vw,82px)]"
-            )}
-            style={revealDelay(0.12)}
-          >
-            <ScrambleText
-              text={firstName}
-              className="text-electric"
-              delay={240}
-            />{" "}
-            <ScrambleText text={lastName} className="text-ink" delay={400} />
-          </h1>
-
-          <div
-            className={cn(
-              reveal,
-              "flex items-center justify-center gap-[15px] mb-8 sm:mb-6 split:justify-start"
-            )}
-            style={revealDelay(0.18)}
-          >
-            <span
-              aria-hidden="true"
-              className="w-[38px] h-px bg-gradient-to-r from-electric to-electric/20"
-            />
-            <p className="font-mono text-[14px] tracking-[3.5px] uppercase text-ink-label">
-              {t("welcome.job")}
-            </p>
-          </div>
-
-          <p
-            className={cn(
-              reveal,
-              "text-[17px] leading-[1.7] text-ink-muted max-w-[480px] mx-auto mb-11 sm:mb-9 split:mx-0"
-            )}
-            style={revealDelay(0.24)}
-          >
-            {t("welcome.bio")}
-          </p>
-
-          <div
-            className={cn(
-              reveal,
-              "flex flex-wrap justify-center gap-4 sm:gap-[14px] split:justify-start"
-            )}
-            style={revealDelay(0.3)}
-          >
-            <Button
-              href={`#${WebsiteSection.PROJECTS}`}
-              onClick={navigateTo(WebsiteSection.PROJECTS)}
-            >
-              {t("welcome.viewWork")}
-            </Button>
-            <Button
-              href={`#${WebsiteSection.CONTACT}`}
-              onClick={navigateTo(WebsiteSection.CONTACT)}
-              variant="outline"
-            >
-              {t("welcome.getInTouch")}
-            </Button>
-          </div>
-        </div>
       </div>
 
-      <StatusToast
-        title={t("welcome.name")}
-        body={t("welcome.notification.body")}
-        time={t("welcome.notification.time")}
-      />
-
-      <div
+      <p
         aria-hidden="true"
-        className="absolute bottom-[34px] left-1/2 -translate-x-1/2 flex-col items-center hidden gap-2 split:[@media(pointer:fine)]:flex"
+        className="hidden split:block absolute z-[2] left-1/2 bottom-10 -translate-x-1/2 m-0 font-mono text-[11px] tracking-[.3em] text-ink-placeholder"
       >
-        <span className="font-mono text-[10px] tracking-[2px] text-ink-faint">
-          {t("welcome.scroll")}
-        </span>
-        <div className="flex justify-center w-[22px] h-9 pt-[7px] border-[1.5px] border-ink-faint/40 rounded-xl">
-          <span className="w-[3px] h-[7px] rounded-sm bg-electric animate-scroll-cue" />
-        </div>
-      </div>
+        {t("welcome.scroll")}
+      </p>
     </section>
   )
 }

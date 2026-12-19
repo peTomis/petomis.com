@@ -1,17 +1,21 @@
 // Hooks
 import { useTranslation } from "next-i18next/pages"
 
-// Organisms
+// Atoms
+import LanguageToggle, { type LanguageState } from "@/ui/atoms/language-switch"
 
 // Components
 import LogoIcon from "@/ui/logo/logoIcon"
-import LanguageSelector from "./components/language-selector"
 
 // Utils
 import { sectionContainer } from "@/utils"
 import { cn } from "@/utils/cn"
 
-const Footer = () => {
+interface Props {
+  language: LanguageState
+}
+
+const Footer = ({ language }: Props) => {
   const { t } = useTranslation("common")
   const currentYear = new Date().getFullYear()
 
@@ -32,7 +36,7 @@ const Footer = () => {
             <LogoIcon width={16} height={16} />
             <span>Giuseppe Tomis — {t("footer.builtWith")}</span>
           </p>
-          <LanguageSelector />
+          <LanguageToggle {...language} variant="footer" />
         </div>
       </div>
     </footer>

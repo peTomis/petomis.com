@@ -1,38 +1,15 @@
-import ParticleField from "@/ui/animations/particle-field"
-
 interface Props {
   children?: React.ReactNode
 }
 
+/**
+ * Page shell: the night ground with the lit water of the deep at the top,
+ * in Sora. The glow sits on the page itself (not fixed), so it stays with
+ * the hero as the page scrolls.
+ */
 const HomePageContainer: React.FC<Props> = ({ children }) => {
   return (
-    <main className="relative flex flex-col overflow-x-hidden">
-      <div className="fixed inset-0 pointer-events-none z-[-1]">
-        <ParticleField />
-      </div>
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 pointer-events-none z-[-1]"
-        style={{
-          background:
-            "radial-gradient(900px 600px at 18% 12%, rgba(30,167,255,.10), transparent 60%)",
-          // Fade the glow out at the very top so the top edge is exactly the
-          // page background; iOS tints the status bar with that flat color,
-          // and any glow there shows up as a visible seam.
-          maskImage: "linear-gradient(to bottom, transparent, #000 140px)",
-          WebkitMaskImage: "linear-gradient(to bottom, transparent, #000 140px)",
-        }}
-      />
-      {/* Hidden on phones: iOS paints its bottom toolbar in the flat page
-          background, so this corner glow would meet it in a hard edge. */}
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 pointer-events-none z-[-1] hidden sm:block"
-        style={{
-          background:
-            "radial-gradient(700px 500px at 88% 88%, rgba(30,167,255,.06), transparent 55%)",
-        }}
-      />
+    <main className="relative flex flex-col overflow-x-clip font-sora text-ink-body bg-[radial-gradient(1200px_700px_at_70%_0,theme(colors.deep),transparent_70%)]">
       {children}
     </main>
   )

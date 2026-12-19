@@ -4,7 +4,6 @@
   // certification to show (src/data/certifications.ts). It is kept, not
   // deleted, because the design system documents it.
   "ignore": [
-    "src/components/certifications/**",
-    "src/data/certifications.ts"
+    "src/components/certifications/**"
   ]
 }

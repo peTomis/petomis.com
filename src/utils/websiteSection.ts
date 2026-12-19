@@ -1,12 +1,13 @@
 /**
- * DOM `id` anchors for the page sections that can be scrolled to.
- * Each value must match the `id` attribute rendered by the corresponding section.
+ * DOM `id` anchors of the page sections. Each value must match the `id`
+ * rendered by its section; the header links and the hero links point here.
  */
 export const WebsiteSection = {
-  ABOUT: "about-container",
-  EXPERIENCE: "experience-container",
-  PROJECTS: "projects-container",
-  CONTACT: "contact-container",
+  TOP: "top",
+  ABOUT: "about",
+  CERTIFICATIONS: "certifications",
+  PROJECTS: "work",
+  CONTACT: "contact",
 } as const
 
 export type WebsiteSection = (typeof WebsiteSection)[keyof typeof WebsiteSection]
@@ -15,7 +16,7 @@ export type WebsiteSection = (typeof WebsiteSection)[keyof typeof WebsiteSection
  * Numbered sections in page order; drives the "01 / about" section labels
  * and the top bar's section links.
  */
-export const NUMBERED_SECTIONS: WebsiteSection[] = [
+const NUMBERED_SECTIONS: WebsiteSection[] = [
   WebsiteSection.ABOUT,
   WebsiteSection.PROJECTS,
   WebsiteSection.CONTACT,

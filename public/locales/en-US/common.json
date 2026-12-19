@@ -11,6 +11,10 @@
     "sections": "Sections"
   },
   "language": {
-    "current": "Language: {{name}}"
+    "toggle": "Language: {{current}}. Switch to {{next}}",
+    "names": {
+      "en-US": "English",
+      "it-IT": "Italian"
+    }
   }
 }
