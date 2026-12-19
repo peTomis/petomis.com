@@ -29,7 +29,7 @@ const Home: NextPage = () => {
         jobTitle: t("welcome.job"),
         description,
         url: pageUrl.en,
-        image: `${siteUrl}/images/me.png`,
+        image: `${siteUrl}/images/profile_picture.png`,
         email: `mailto:${contactEmail}`,
         sameAs: Object.values(externalLinks),
       },

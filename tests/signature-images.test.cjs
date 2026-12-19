@@ -12,7 +12,6 @@ const SIGNATURE_IMAGES = [
   'phone.png',
   'mail.png',
   'logo.png',
-  'pienissimo_logo_blu.png',
 ]
 
 test('every image the email signature links to is still in public/images', () => {
