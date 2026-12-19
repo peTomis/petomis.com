@@ -74,8 +74,9 @@ sets up a `commit-msg` hook (husky) that checks each message with commitlint
 ## Email signature images
 
 The email signature loads its images from their static URLs,
-`https://www.petomis.com/images/<name>` (profile pictures, contact icons and
-logos in `public/images/`). No code imports them, so keep their names and
+`https://www.petomis.com/images/<name>` (the profile picture, the link, mail,
+map and phone icons in the site's accent blue `#3fb8ff`, and the logos in
+`public/images/`). No code imports them, so keep their names and
 paths: `tests/signature-images.test.cjs` lists them and fails if one is
 renamed or deleted. Never point the signature at `/_next/...` URLs: those
 change between builds.
