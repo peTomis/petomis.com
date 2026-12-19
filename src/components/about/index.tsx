@@ -7,16 +7,10 @@ import { useTranslation } from "next-i18next/pages"
 // Data
 import { aboutStats } from "@/data/about"
 
-// Atoms
-import Reveal from "@/ui/atoms/reveal"
-
-// Molecules
-import SectionHeader from "@/ui/molecules/section-header"
-
 // Utils
-import { WebsiteSection, sectionContainer, sectionNumber } from "@/utils"
-import { cn } from "@/utils/cn"
+import { WebsiteSection, sectionContainer } from "@/utils"
 
+/** About: the opening statement, the story, and the figures that back it. */
 const About = () => {
   const { t } = useTranslation("home")
 
@@ -24,49 +18,31 @@ const About = () => {
     <section
       id={WebsiteSection.ABOUT}
       aria-labelledby="about-title"
-      className={cn(
-        sectionContainer,
-        "relative py-16 sm:py-[90px] font-manrope scroll-mt-24"
-      )}
+      className="relative pt-[72px] pb-[72px] split:pt-[140px] split:pb-0"
     >
-      <SectionHeader
-        index={sectionNumber(WebsiteSection.ABOUT)}
-        label={t("sections.about")}
-      />
-      <div className="grid items-start grid-cols-1 gap-10 split:grid-cols-[1.4fr_1fr] split:gap-[60px]">
-        <Reveal delay={0.08}>
-          <h2
-            id="about-title"
-            className="mb-6 font-grotesk font-semibold text-ink text-[length:clamp(28px,3.4vw,40px)] leading-[1.2] tracking-[-1px]"
-          >
-            {t("about.titleStart")}{" "}
-            <span className="text-electric">{t("about.titleAccent")}</span>.
-          </h2>
-          <p className="mb-[18px] text-[16px] leading-[1.8] text-ink-muted">
-            {t("about.p1")}
-          </p>
-          <p className="mb-[18px] text-[16px] leading-[1.8] text-ink-muted">
-            {t("about.p2")}
-          </p>
-          <p className="text-[16px] leading-[1.8] text-ink-muted">
-            {t("about.p3")}
-          </p>
-        </Reveal>
-        <Reveal
-          delay={0.16}
-          className="grid grid-cols-2 gap-3 sm:gap-4"
-        >
-          {aboutStats.map(({ value, prefix, suffix, key }) => (
-            <StatCard
-              key={key}
-              value={value}
-              prefix={prefix}
-              suffix={suffix}
-              label={t(`about.stats.${key}.label`)}
-              context={t(`about.stats.${key}.context`)}
-            />
-          ))}
-        </Reveal>
+      <div className={sectionContainer}>
+        <h2 id="about-title" className="statement text-center split:text-left">
+          {t("about.titleStart")} <b>{t("about.titleAccent")}</b>
+        </h2>
+        <div className="grid items-start gap-12 mt-10 split:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] split:gap-24 split:mt-16">
+          <div className="flex flex-col gap-5 text-[16px] font-light leading-[1.7] text-ink-label split:text-[17px]">
+            <p className="m-0">{t("about.p1")}</p>
+            <p className="m-0">{t("about.p2")}</p>
+            <p className="m-0">{t("about.p3")}</p>
+          </div>
+          <dl className="grid grid-cols-2 gap-x-5 gap-y-8 m-0 split:gap-x-8 split:gap-y-10">
+            {aboutStats.map(({ value, prefix, suffix, key }) => (
+              <StatCard
+                key={key}
+                value={value}
+                prefix={prefix}
+                suffix={suffix}
+                label={t(`about.stats.${key}.label`)}
+                context={t(`about.stats.${key}.context`)}
+              />
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   )

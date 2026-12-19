@@ -15,7 +15,6 @@
     "p1": "Sono un software engineer con un forte focus sul backend ed esperienza lungo tutto il ciclo di vita del prodotto. Ho lavorato su piattaforme SaaS multi-tenant, sistemi di elaborazione in tempo reale e software finanziario in contesti regolamentati.",
     "p2": "Mi occupo soprattutto di architettura dei sistemi, design di API, ottimizzazione delle performance e modernizzazione di applicazioni esistenti. Mi piacciono i problemi tecnici difficili, ma senza perdere di vista gli obiettivi di business e scrivendo codice che il prossimo sviluppatore riesce davvero a leggere.",
     "p3": "Lavoro principalmente con TypeScript, Node.js, NestJS, PostgreSQL, AWS e Kubernetes, con React e Next.js sul front-end. Ultimamente mi interessano in particolare i sistemi distribuiti, le architetture cloud-native e l'uso concreto dell'AI nei prodotti software.",
-    "soon": "Presto",
     "stats": {
       "years": {
         "label": "Anni di sviluppo software",

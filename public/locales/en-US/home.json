@@ -15,7 +15,6 @@
     "p1": "I'm a software engineer with a strong backend focus and experience across the whole product lifecycle. I've built multi-tenant SaaS platforms, real-time processing systems, and financial software in regulated environments.",
     "p2": "Most of my work is system architecture, API design, performance optimization, and modernizing existing applications. I like hard engineering problems, but I keep business goals in view and write code the next engineer can actually read.",
     "p3": "I work mainly with TypeScript, Node.js, NestJS, PostgreSQL, AWS, and Kubernetes, with React and Next.js on the front end. Lately I'm especially interested in distributed systems, cloud-native architecture, and putting AI to practical use in real products.",
-    "soon": "Soon",
     "stats": {
       "years": {
         "label": "Years building software",
