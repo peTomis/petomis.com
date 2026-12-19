@@ -11,7 +11,12 @@ const focusableSelector =
   'a[href], button, input, select, textarea, [tabindex], [contenteditable="true"]'
 
 /** Mount to open; unmount to close. Native modal semantics make the entire
- * background inert; explicit Tab cycling also avoids leaving for browser chrome. */
+ * background inert; explicit Tab cycling also avoids leaving for browser chrome.
+ * On wide screens the panel sits halfway between centred on its own and
+ * centred with the world rising 98px over its top edge: 148px above, 100px
+ * below, so it is 24px lower than centred. Phones align it to the top,
+ * 112px down, so the world's halo and the vortex above it aren't cut by the
+ * screen's edge. */
 const Dialog = ({ children, labelledBy, onClose, className }: Props) => {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
@@ -40,7 +45,7 @@ const Dialog = ({ children, labelledBy, onClose, className }: Props) => {
     <dialog
       ref={dialogRef}
       aria-labelledby={labelledBy}
-      className="fixed inset-0 m-0 h-full w-full max-h-none max-w-none border-0 px-2 pt-[72px] pb-2 bg-night/[.66] text-ink-body backdrop-blur-[8px] backdrop-saturate-[1.2] backdrop:bg-transparent open:flex items-start justify-center animate-fade-in split:px-6 split:pt-[124px] split:pb-7"
+      className="fixed inset-0 m-0 h-full w-full max-h-none max-w-none border-0 px-2 pt-[112px] pb-2 bg-night/[.66] text-ink-body backdrop-blur-[8px] backdrop-saturate-[1.2] backdrop:bg-transparent open:flex items-start justify-center animate-fade-in split:items-center split:px-6 split:pt-[148px] split:pb-[100px]"
       onCancel={(event) => {
         // The parent owns the open state; let it unmount us on Escape.
         event.preventDefault()
