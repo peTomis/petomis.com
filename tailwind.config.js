@@ -5,7 +5,7 @@ const plugin = require("tailwindcss/plugin")
 const screens = {
   // Phones end here: more side padding, larger type and spacing.
   sm: "561px",
-  // The top bar shows its section links.
+  // The header shows its section links.
   md: "768px",
   wide: "901px",
   lg: "1024px",
@@ -19,20 +19,10 @@ module.exports = {
       borderRadius: {
         // The work details window.
         window: "28px",
-        // v3: cards, panels, toasts and the contact form.
-        card: "22px",
       },
       animation: {
         "fade-in": "fade-in 0.25s ease-out both",
         "window-in": "window-in 0.45s cubic-bezier(.16,1,.3,1) both",
-        // v3 only.
-        "float-y": "float-y 8s ease-in-out infinite",
-        "scroll-cue": "scroll-cue 1.8s infinite",
-        reveal: "reveal 0.8s cubic-bezier(.2,.7,.2,1) both",
-        "toast-in": "toast-in 0.5s cubic-bezier(.2,.9,.3,1.1) both",
-        "toast-out": "toast-out 0.4s ease-in both",
-        "toast-drop": "toast-drop 0.5s cubic-bezier(.2,.9,.3,1.1) both",
-        "toast-lift": "toast-lift 0.4s ease-in both",
       },
       keyframes: {
         "fade-in": {
@@ -42,36 +32,6 @@ module.exports = {
         "window-in": {
           "0%": { opacity: 0, transform: "translateY(16px) scale(.98)" },
           "100%": { opacity: 1, transform: "translateY(0) scale(1)" },
-        },
-        // v3 only.
-        "float-y": {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-14px)" },
-        },
-        "scroll-cue": {
-          "0%": { transform: "translateY(0)", opacity: 0 },
-          "30%, 60%": { opacity: 1 },
-          "100%": { transform: "translateY(10px)", opacity: 0 },
-        },
-        reveal: {
-          "0%": { opacity: 0, transform: "translateY(28px)" },
-          "100%": { opacity: 1, transform: "translateY(0)" },
-        },
-        "toast-in": {
-          "0%": { opacity: 0, transform: "translateX(24px) scale(.96)" },
-          "100%": { opacity: 1, transform: "translateX(0) scale(1)" },
-        },
-        "toast-out": {
-          "0%": { opacity: 1, transform: "translateX(0)" },
-          "100%": { opacity: 0, transform: "translateX(24px)" },
-        },
-        "toast-drop": {
-          "0%": { opacity: 0, transform: "translateY(-120%)" },
-          "100%": { opacity: 1, transform: "translateY(0)" },
-        },
-        "toast-lift": {
-          "0%": { opacity: 1, transform: "translateY(0)" },
-          "100%": { opacity: 0, transform: "translateY(-120%)" },
         },
       },
       transitionTimingFunction: {
@@ -108,24 +68,8 @@ module.exports = {
           faint: "#7b90ad",
           placeholder: "#7598c0",
         },
-        // The hero mockup's product blue (lens-stage only). `light`, `dark`
-        // and `ink` are v3's glossy accent, gone once every section is v4.
-        electric: {
-          DEFAULT: "#1ea7ff",
-          light: "#5cc3ff",
-          dark: "#138fe0",
-          ink: "#04111d",
-        },
-        // v3 only: fill under floating glass, the availability dot and the
-        // project cards' brand grounds (src/data/projectColors.ts).
-        panel: "#0a101e",
-        online: "#34d399",
-        project: {
-          anubidigital: "#5d0a0a",
-          pienissimo: "#fca5a5",
-          red: "#f10000",
-          binderly: "#553800",
-        },
+        // The hero mockup's product blue (lens-stage only).
+        electric: "#1ea7ff",
         // The logo mark's colour, as in favicon.svg and the PNG app icons.
         logo: "#43b3e6",
       },
