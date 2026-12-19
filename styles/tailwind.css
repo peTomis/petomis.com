@@ -2,8 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* The page background lives on <html> only: a background on <body> as well
-   would paint over the fixed z-index:-1 background layers. */
+/* The page background lives on <html> only, so the hero's plankton canvas
+   and the deep-water glow above it paint over a single flat ground. */
 html {
   background-color: theme("colors.night");
   /* Keep the scrollbar's space while a modal locks scrolling (body
@@ -12,16 +12,453 @@ html {
 }
 
 body {
-  color: theme("colors.ink.DEFAULT");
+  color: theme("colors.ink.body");
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: theme("colors.electric.DEFAULT / 30%");
-  color: #fff;
+  background: theme("colors.glow.DEFAULT");
+  color: theme("colors.night");
 }
 
-/* Liquid glass surfaces (from the Claude Design handoff). */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Bioluminescence: light comes from the things themselves. Recipes too long
+   for utility classes live here; the tokens are in tailwind.config.js. */
+@layer components {
+  /* Light that a word gives off: the accent in statements, figures. */
+  .glow-text {
+    text-shadow:
+      0 0 18px rgb(63 184 255 / 55%),
+      0 0 60px rgb(63 184 255 / 25%);
+  }
+
+  /* Statement: the large thin sentence that opens About and Contact. The
+     <b> inside it is the accent word. */
+  .statement {
+    margin: 0;
+    max-width: 1000px;
+    font-weight: 200;
+    font-size: 36px;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: theme("colors.ink.label");
+  }
+  .statement b {
+    font-weight: 400;
+    color: theme("colors.glow.DEFAULT");
+    text-shadow:
+      0 0 18px rgb(63 184 255 / 55%),
+      0 0 60px rgb(63 184 255 / 25%);
+  }
+  @media (min-width: theme("screens.wide")) and (orientation: landscape) {
+    .statement {
+      font-size: 60px;
+      line-height: 1.12;
+    }
+  }
+
+  /* Trail link: text with a glowing line under it that stretches on hover.
+     Every link and text button on the page. */
+  .trail {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0;
+    border: none;
+    background: none;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: theme("colors.glow.light");
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+  .trail::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    height: 1px;
+    background: linear-gradient(90deg, theme("colors.glow.DEFAULT"), rgb(63 184 255 / 15%));
+    box-shadow: 0 0 12px theme("colors.glow.DEFAULT");
+    transform-origin: left;
+    transition: transform 0.6s theme("transitionTimingFunction.glow");
+  }
+  .trail:hover {
+    color: theme("colors.glow.soft");
+  }
+  .trail:hover::after {
+    transform: scaleX(1.12);
+  }
+  .trail-lead {
+    color: theme("colors.ink.body");
+  }
+  .trail-lead:hover {
+    color: #fff;
+  }
+  .trail-soft {
+    color: theme("colors.ink.muted");
+  }
+  .trail-soft:hover {
+    color: #cfe2f5;
+  }
+  .trail-sm {
+    font-size: 14px;
+  }
+
+  /* Mono uppercase label: form labels, small captions. */
+  .label {
+    display: block;
+    font-family: theme("fontFamily.mono");
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: theme("colors.ink.label");
+  }
+
+  /* Underline field: no box, a cyan line that lights up on focus. */
+  .line-field {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 8px;
+    padding: 8px 0 12px;
+    border: none;
+    border-bottom: 1px solid rgb(127 240 255 / 30%);
+    border-radius: 0;
+    background: transparent;
+    font-family: theme("fontFamily.sora");
+    font-size: 22px;
+    font-weight: 300;
+    color: theme("colors.ink.DEFAULT");
+    outline: none;
+    transition:
+      border-color 0.4s,
+      box-shadow 0.4s;
+  }
+  .line-field::placeholder {
+    color: theme("colors.ink.placeholder");
+  }
+  .line-field:focus {
+    border-bottom-color: theme("colors.foam");
+    box-shadow: 0 1px 0 theme("colors.foam");
+  }
+  .line-field[aria-invalid="true"] {
+    border-bottom-color: rgb(248 113 113 / 80%);
+  }
+
+  /* Planet: a project's world. Its surface photo turned to deep-blue
+     monochrome, shaded at the edge, with the logo in white and a glass rim.
+     The size comes from --planet (set on the work card). */
+  .planet {
+    position: absolute;
+    top: 0;
+    z-index: 2;
+    width: var(--planet);
+    height: var(--planet);
+    border-radius: 50%;
+    overflow: hidden;
+    background: theme("colors.night");
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 16%),
+      0 30px 60px -20px rgb(2 6 13 / 90%),
+      0 0 100px -10px rgb(30 167 255 / 65%);
+    transition:
+      transform 1s theme("transitionTimingFunction.glow"),
+      box-shadow 0.6s;
+  }
+  .planet-surface {
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.1) brightness(0.7);
+  }
+  .planet-tint {
+    position: absolute;
+    inset: 0;
+    background: theme("colors.tint");
+    mix-blend-mode: color;
+  }
+  .planet-shade {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at 50% 50%,
+      rgb(2 6 13 / 55%) 0,
+      rgb(2 6 13 / 25%) 45%,
+      rgb(2 6 13 / 85%) 100%
+    );
+  }
+  .planet-logo {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    transform: scale(var(--planet-logo, 1));
+    filter: drop-shadow(0 2px 14px rgb(2 6 13 / 85%))
+      drop-shadow(0 0 22px rgb(63 184 255 / 35%));
+  }
+  .planet-rim {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background-image: radial-gradient(
+      circle at 30% 24%,
+      rgb(255 255 255 / 36%),
+      rgb(255 255 255 / 4%) 22%,
+      rgb(30 167 255 / 0%) 60%,
+      rgb(92 195 255 / 24%)
+    );
+    box-shadow:
+      inset 0 0 0 1.5px rgb(255 255 255 / 50%),
+      inset 0 0 30px rgb(255 255 255 / 16%),
+      inset -18px -26px 50px rgb(30 167 255 / 35%);
+  }
+
+  /* Dome: the card under a planet. Its top edge is an arc of lit water. */
+  .dome {
+    position: relative;
+    z-index: 1;
+    border: 1px solid rgb(127 240 255 / 24%);
+    border-radius: 50% 50% 28px 28px / 64px 64px 28px 28px;
+    background: linear-gradient(
+      180deg,
+      rgb(63 184 255 / 11%),
+      rgb(63 184 255 / 3.5%) 45%,
+      rgb(63 184 255 / 1.5%)
+    );
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    transition: border-color 0.6s;
+  }
+  .dome::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    right: -1px;
+    top: -1px;
+    height: 120px;
+    border-top: 1.5px solid rgb(191 246 255 / 80%);
+    border-radius: 50% 50% 0 0 / 64px 64px 0 0;
+    filter: drop-shadow(0 0 6px rgb(63 184 255 / 90%));
+    pointer-events: none;
+    transition:
+      border-color 0.6s,
+      filter 0.6s;
+  }
+
+  /* Work card: a planet rising over its dome. --planet is the planet's
+     size; the card leaves 70% of it above the dome. */
+  .work-card {
+    --planet: 220px;
+    --planet-gap: 28px;
+    --planet-logo: 0.65;
+    position: relative;
+    padding-top: calc(var(--planet) * 0.7);
+  }
+  .work-card.is-small {
+    --planet: 170px;
+  }
+  .work-card .dome {
+    padding: calc(var(--planet) * 0.3 + var(--planet-gap)) 22px 26px;
+  }
+  @media (min-width: theme("screens.wide")) and (orientation: landscape) {
+    .work-card {
+      --planet: 340px;
+      --planet-gap: 36px;
+      --planet-logo: 1;
+    }
+    .work-card.is-small {
+      --planet: 260px;
+    }
+    .work-card .dome {
+      padding-left: 44px;
+      padding-right: 44px;
+      padding-bottom: 34px;
+    }
+  }
+  .work-card:hover .planet,
+  .work-card:focus-within .planet {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow:
+      0 0 0 1.5px rgb(191 246 255 / 70%),
+      0 40px 70px -20px rgb(2 6 13 / 90%),
+      0 0 120px -6px rgb(63 184 255 / 85%);
+  }
+  .work-card:hover .dome,
+  .work-card:focus-within .dome {
+    border-color: rgb(127 240 255 / 45%);
+  }
+  .work-card:hover .dome::before,
+  .work-card:focus-within .dome::before {
+    border-top-color: #eaffff;
+    filter: drop-shadow(0 0 10px theme("colors.glow.DEFAULT"));
+  }
+
+  /* Employee mark: a lit dot before "Employee". */
+  .employee-mark {
+    width: 9px;
+    height: 9px;
+    flex: none;
+    border-radius: 50%;
+    background: theme("colors.cyan");
+    box-shadow: 0 0 10px theme("colors.glow.DEFAULT");
+  }
+
+  /* Reach orb: a small world holding a contact icon. */
+  .reach-orb {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 50%;
+    color: theme("colors.foam");
+    background: radial-gradient(circle at 36% 30%, rgb(63 184 255 / 28%), rgb(4 16 28 / 95%) 70%);
+    box-shadow:
+      0 0 0 1px rgb(191 246 255 / 35%),
+      0 0 30px -6px rgb(63 184 255 / 70%),
+      inset -6px -8px 16px rgb(30 167 255 / 25%);
+    transition: box-shadow 0.4s;
+  }
+  a:hover > .reach-orb {
+    box-shadow:
+      0 0 0 1px theme("colors.foam"),
+      0 0 36px -4px rgb(63 184 255 / 95%),
+      inset -6px -8px 16px rgb(30 167 255 / 25%);
+  }
+
+  /* Certifications loupe: the hero's lens passes over dark badges and
+     lights one at a time. The row sets the sizes; the lens moves to the
+     badge numbered --i. */
+  .loupe {
+    --seal: 52px;
+    --seal-gap: 12px;
+    --loupe-pad: 14px;
+    --lens: 80px;
+    position: relative;
+    display: flex;
+    gap: var(--seal-gap);
+    width: fit-content;
+    margin: 28px auto 0;
+    padding: 30px var(--loupe-pad);
+  }
+  @media (min-width: theme("screens.wide")) and (orientation: landscape) {
+    .loupe {
+      --seal: 100px;
+      --seal-gap: 30px;
+      --loupe-pad: 25px;
+      --lens: 150px;
+      margin: 0;
+      padding: 40px var(--loupe-pad);
+    }
+  }
+  .seal {
+    position: relative;
+    flex: none;
+    width: var(--seal);
+    height: var(--seal);
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    background: theme("colors.trench");
+    box-shadow: 0 0 0 1px rgb(127 240 255 / 20%);
+    filter: grayscale(1) brightness(0.55);
+    opacity: 0.6;
+    transition:
+      transform 0.8s theme("transitionTimingFunction.glow"),
+      filter 0.6s,
+      opacity 0.6s;
+  }
+  .seal:hover {
+    opacity: 0.85;
+  }
+  .seal[aria-pressed="true"] {
+    transform: scale(1.2);
+    filter: none;
+    opacity: 1;
+    box-shadow:
+      0 0 0 1px rgb(191 246 255 / 50%),
+      0 0 60px -6px rgb(63 184 255 / 80%);
+  }
+  .loupe-lens {
+    position: absolute;
+    left: 0;
+    top: calc(50% - var(--lens) / 2);
+    z-index: 2;
+    width: var(--lens);
+    height: var(--lens);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translateX(
+      calc(var(--loupe-pad) + var(--i, 0) * (var(--seal) + var(--seal-gap)) + var(--seal) / 2 - var(--lens) / 2)
+    );
+    background-image: radial-gradient(
+      circle at 30% 24%,
+      rgb(255 255 255 / 34%),
+      rgb(255 255 255 / 4%) 24%,
+      rgb(30 167 255 / 0%) 60%,
+      rgb(92 195 255 / 22%)
+    );
+    box-shadow:
+      inset 0 0 0 1.5px rgb(255 255 255 / 60%),
+      inset 0 0 30px rgb(255 255 255 / 16%),
+      inset -18px -26px 50px rgb(30 167 255 / 30%),
+      0 0 0 1px rgb(255 255 255 / 12%),
+      0 30px 70px -20px rgb(30 167 255 / 60%);
+    transition: transform 0.8s theme("transitionTimingFunction.glow");
+  }
+
+  /* Work details window: the card's world rises over the lit top edge. */
+  .window {
+    position: relative;
+    box-sizing: border-box;
+    border-radius: theme("borderRadius.window");
+    background: linear-gradient(180deg, rgb(13 31 52 / 97%), #040b16 320px);
+    border: 1px solid rgb(127 240 255 / 18%);
+    box-shadow:
+      0 60px 140px -50px rgb(0 0 0 / 95%),
+      0 0 160px -50px rgb(63 184 255 / 50%);
+  }
+  .window::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 32px;
+    right: 32px;
+    top: -1px;
+    height: 1.5px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(191 246 255 / 90%) 18%,
+      rgb(191 246 255 / 90%) 82%,
+      transparent
+    );
+    filter: drop-shadow(0 0 6px rgb(63 184 255 / 90%));
+    pointer-events: none;
+  }
+  .window-body {
+    -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 64px), transparent);
+    mask-image: linear-gradient(180deg, #000 calc(100% - 64px), transparent);
+  }
+  .window .planet {
+    top: calc(var(--planet) / -2);
+    left: calc(50% - var(--planet) / 2);
+    z-index: 4;
+  }
+}
+
+/* v3 liquid glass surfaces: removed once every section is v4. */
 @layer components {
   /* Frosted panel: cards, outline buttons. */
   .glass {
@@ -115,15 +552,14 @@ body {
 
 @layer base {
   /* Mobile browsers flash a grey rectangle on every tapped link/button,
-     ignoring rounded shapes. Pressed/hover states already give feedback. */
+     ignoring rounded shapes. Hover and focus states already give feedback. */
   html {
     -webkit-tap-highlight-color: transparent;
   }
 
   :focus-visible {
-    outline: 2px solid theme("colors.electric.DEFAULT");
-    outline-offset: 2px;
-    border-radius: 2px;
+    outline: 2px solid theme("colors.cyan");
+    outline-offset: 4px;
   }
 }
 
@@ -134,6 +570,10 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .work-card:hover .planet,
+  .work-card:focus-within .planet {
+    transform: none;
   }
 }
 
