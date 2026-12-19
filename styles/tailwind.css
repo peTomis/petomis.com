@@ -7,16 +7,16 @@
 /* The page background lives on <html> only: a background on <body> as well
    would paint over the fixed z-index:-1 background layers. */
 html {
-  background-color: #060a12;
+  background-color: theme("colors.night");
 }
 
 body {
-  color: #eaf1fb;
+  color: theme("colors.ink.DEFAULT");
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: rgba(30, 167, 255, 0.3);
+  background: theme("colors.electric.DEFAULT / 30%");
   color: #fff;
 }
 
@@ -28,7 +28,7 @@ body {
       135deg,
       rgba(255, 255, 255, 0.07),
       rgba(255, 255, 255, 0.012) 55%,
-      rgba(30, 167, 255, 0.04)
+      theme("colors.electric.DEFAULT / 4%")
     );
     -webkit-backdrop-filter: blur(22px) saturate(170%);
     backdrop-filter: blur(22px) saturate(170%);
@@ -47,8 +47,8 @@ body {
       background 0.3s;
   }
   .glass-interactive:hover {
-    border-color: rgba(30, 167, 255, 0.45);
-    background: rgba(30, 167, 255, 0.08);
+    border-color: theme("colors.electric.DEFAULT / 45%");
+    background: theme("colors.electric.DEFAULT / 8%");
   }
 
   /* Light frosted panel for bright electric-blue backgrounds: white-tinted
@@ -79,38 +79,36 @@ body {
 
   /* Glossy electric-blue pill: primary buttons. */
   .glass-accent {
-    background: linear-gradient(180deg, #5cc3ff, #1ea7ff 55%, #138fe0);
+    background: linear-gradient(
+      180deg,
+      theme("colors.electric.light"),
+      theme("colors.electric.DEFAULT") 55%,
+      theme("colors.electric.dark")
+    );
     border: 1px solid rgba(255, 255, 255, 0.35);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.55),
       inset 0 -2px 6px rgba(0, 60, 120, 0.25),
-      0 10px 30px rgba(30, 167, 255, 0.35);
+      0 10px 30px theme("colors.electric.DEFAULT / 35%");
     transition: box-shadow 0.25s;
   }
   .glass-accent:not(:disabled):hover {
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.6),
       inset 0 -2px 6px rgba(0, 60, 120, 0.25),
-      0 16px 44px rgba(30, 167, 255, 0.5);
+      0 16px 44px theme("colors.electric.DEFAULT / 50%");
   }
 
   /* Translucent electric-blue bubble: the floating mail button. */
   .glass-bubble {
     background: linear-gradient(
       160deg,
-      rgba(92, 195, 255, 0.75),
-      rgba(30, 167, 255, 0.55)
+      theme("colors.electric.light / 75%"),
+      theme("colors.electric.DEFAULT / 55%")
     );
     -webkit-backdrop-filter: blur(16px) saturate(180%);
     backdrop-filter: blur(16px) saturate(180%);
-    /* No hard border: a soft top highlight and a faint rim fade into the
-       fill instead of outlining it. */
     border: none;
-    /* box-shadow:
-      inset 0 1px 2px rgba(255, 255, 255, 0.45),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-      inset 0 -3px 8px rgba(0, 60, 120, 0.25),
-      0 12px 34px rgba(30, 167, 255, 0.45); */
   }
 }
 
@@ -122,7 +120,7 @@ body {
   }
 
   :focus-visible {
-    outline: 2px solid #00b8ff;
+    outline: 2px solid theme("colors.electric.DEFAULT");
     outline-offset: 2px;
     border-radius: 2px;
   }

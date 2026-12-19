@@ -19,11 +19,11 @@ const CertificationCard = ({ code, name, issuer, year, url, image }: Certificati
   return (
     <article
       onMouseMove={trackSpotlight}
-      className="group relative flex flex-col items-center h-full px-6 pt-[34px] pb-[26px] overflow-hidden text-center rounded-[22px] glass-light transition-[border-color,background,transform] duration-[350ms] hover:-translate-y-1.5"
+      className="group relative flex flex-col items-center h-full px-6 pt-[34px] pb-[26px] overflow-hidden text-center rounded-card glass-light transition-[border-color,background,transform] duration-[350ms] hover:-translate-y-1.5"
     >
       <span
         aria-hidden="true"
-        className="absolute inset-0 transition-opacity duration-300 opacity-0 pointer-events-none rounded-[22px] mix-blend-soft-light group-hover:opacity-100"
+        className="absolute inset-0 transition-opacity duration-300 opacity-0 pointer-events-none rounded-card mix-blend-soft-light group-hover:opacity-100"
         style={{
           background:
             "radial-gradient(200px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.35), transparent 62%)",
@@ -36,7 +36,7 @@ const CertificationCard = ({ code, name, issuer, year, url, image }: Certificati
         aria-hidden="true"
       >
         <div
-          className="absolute inset-0 p-[2.5px] bg-gradient-to-br from-electric to-electric-deep drop-shadow-[0_0_22px_rgba(30,167,255,.3)]"
+          className="absolute inset-0 p-[2.5px] bg-gradient-to-br from-electric-light to-electric-dark drop-shadow-[0_0_22px_rgba(30,167,255,.3)]"
           style={{ clipPath: HEXAGON }}
         >
           <div
@@ -91,7 +91,7 @@ const CertificationCard = ({ code, name, issuer, year, url, image }: Certificati
         {name}
       </h3>
       <p className="mb-1 text-[13px] text-night/70">{issuer}</p>
-      <p className="mb-[18px] font-mono text-[11px] text-night/60">
+      <p className="mb-[18px] font-mono text-[11px] text-night/70">
         {t("certifications.issued", { year })}
       </p>
 

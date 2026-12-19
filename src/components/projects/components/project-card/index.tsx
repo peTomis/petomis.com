@@ -51,7 +51,7 @@ const ProjectCard = ({ project, onOpenDetails }: Props) => {
     <article
       onMouseMove={trackSpotlight}
       className={cn(
-        "group relative isolate flex flex-col h-full overflow-hidden rounded-[22px] glass font-manrope transition-[border-color,transform] duration-[350ms] hover:border-electric/40 hover:-translate-y-1.5",
+        "group relative isolate flex flex-col h-full overflow-hidden rounded-card glass font-manrope transition-[border-color,transform] duration-[350ms] hover:border-electric/40 hover:-translate-y-1.5",
         color
       )}
     >
@@ -61,7 +61,7 @@ const ProjectCard = ({ project, onOpenDetails }: Props) => {
           The mask forces the browser to honour the radius on the transform. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 overflow-hidden rounded-[21px] [-webkit-mask-image:-webkit-radial-gradient(white,black)]"
+        className="absolute inset-0 -z-10 overflow-hidden rounded-[calc(theme(borderRadius.card)-1px)] [-webkit-mask-image:-webkit-radial-gradient(white,black)]"
       >
         <Image
           src={background}
@@ -223,7 +223,7 @@ const ProjectCard = ({ project, onOpenDetails }: Props) => {
 
       <span
         aria-hidden="true"
-        className="absolute inset-0 transition-opacity duration-300 opacity-0 pointer-events-none rounded-[21px] mix-blend-screen group-hover:opacity-100"
+        className="absolute inset-0 transition-opacity duration-300 opacity-0 pointer-events-none rounded-[calc(theme(borderRadius.card)-1px)] mix-blend-screen group-hover:opacity-100"
         style={{
           background:
             "radial-gradient(260px circle at var(--mx,50%) var(--my,50%), rgba(30,167,255,.16), transparent 60%)",

@@ -23,7 +23,7 @@ const Certifications = () => {
     <section
       id={WebsiteSection.EXPERIENCE}
       aria-labelledby="experience-title"
-      className="relative w-full my-12 min-[561px]:my-20 py-16 min-[561px]:py-[90px] font-manrope scroll-mt-24 bg-gradient-to-bl from-primary-100 via-primary-100 to-primary-200"
+      className="relative w-full my-12 min-[561px]:my-20 py-16 min-[561px]:py-[90px] font-manrope scroll-mt-24 bg-electric"
     >
       <div className={sectionContainer}>
         <SectionHeader

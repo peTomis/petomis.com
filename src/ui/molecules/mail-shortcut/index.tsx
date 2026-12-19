@@ -107,7 +107,7 @@ const MailShortcut = ({ visible }: Props) => {
           id={panelId}
           role="dialog"
           aria-labelledby={titleId}
-          className="glass w-[min(340px,calc(100vw-36px))] p-5 rounded-[22px] bg-[rgba(10,16,30,.85)] font-manrope origin-bottom-right animate-window-in"
+          className="glass w-[min(340px,calc(100vw-36px))] p-5 rounded-card bg-panel/[.85] font-manrope origin-bottom-right animate-window-in"
         >
           <p
             id={titleId}
@@ -135,7 +135,7 @@ const MailShortcut = ({ visible }: Props) => {
                   className={cn(
                     "min-h-9 px-[14px] rounded-full border text-[13px] transition-colors duration-200",
                     isOn
-                      ? "border-[#5CC3FF] bg-electric/[.22] text-ink font-bold"
+                      ? "border-electric-light bg-electric/[.22] text-ink font-bold"
                       : "border-white/[.14] text-ink-secondary font-semibold hover:bg-white/[.06]"
                   )}
                 >
@@ -145,7 +145,7 @@ const MailShortcut = ({ visible }: Props) => {
             })}
           </div>
 
-          <div className="flex items-center justify-between gap-3 mt-4 py-[10px] pl-[14px] pr-3 rounded-[14px] bg-white/[.04] border border-white/[.08]">
+          <div className="flex items-center justify-between gap-3 mt-4 py-[10px] pl-[14px] pr-3 rounded-xl bg-white/[.04] border border-white/[.08]">
             <span className="font-mono text-[13px] text-ink-secondary truncate">
               {contactEmail}
             </span>
@@ -202,7 +202,7 @@ const MailShortcut = ({ visible }: Props) => {
               <span aria-hidden="true">GT</span>
               <span
                 aria-hidden="true"
-                className="absolute right-px top-px w-[14px] h-[14px] rounded-full bg-[#34D399] shadow-[0_0_0_3px_#060a12]"
+                className="absolute right-px top-px w-[14px] h-[14px] rounded-full bg-online shadow-[0_0_0_3px_theme(colors.night)]"
               />
             </>
           )}

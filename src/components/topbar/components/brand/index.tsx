@@ -25,7 +25,7 @@ const Brand = ({ className }: Props) => {
     >
       <span
         aria-hidden="true"
-        className="inline-flex items-center justify-center w-9 h-9 rounded-full font-grotesk font-bold text-[13px] tracking-[.3px] text-electric-ink bg-[radial-gradient(circle_at_30%_25%,#7fd1ff,#1ea7ff_55%,#0b6fb3)] shadow-[inset_0_1px_0_rgba(255,255,255,.6),0_4px_14px_rgba(30,167,255,.45)]"
+        className="inline-flex items-center justify-center w-9 h-9 rounded-full font-grotesk font-bold text-[13px] tracking-[.3px] text-electric-ink bg-[radial-gradient(circle_at_30%_25%,theme(colors.electric.light),theme(colors.electric.DEFAULT)_55%,theme(colors.electric.dark))] shadow-[inset_0_1px_0_rgba(255,255,255,.6),0_4px_14px_rgba(30,167,255,.45)]"
       >
         GT
       </span>

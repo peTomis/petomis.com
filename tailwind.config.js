@@ -5,6 +5,10 @@ module.exports = {
   content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
+      borderRadius: {
+        // Cards, panels, windows, toasts and the contact form.
+        card: "22px",
+      },
       animation: {
         "float-y": "float-y 8s ease-in-out infinite",
         "scroll-cue": "scroll-cue 1.8s infinite",
@@ -56,14 +60,17 @@ module.exports = {
         },
       },
       colors: {
-        night: {
-          DEFAULT: "#060a12",
-        },
+        // Page ground.
+        night: "#060a12",
+        // The one accent. `light` and `dark` are its gradient stops (glossy
+        // pills, the monogram); `ink` is text on an electric fill.
         electric: {
           DEFAULT: "#1ea7ff",
-          deep: "#0a4f80",
+          light: "#5cc3ff",
+          dark: "#138fe0",
           ink: "#04111d",
         },
+        // Text on night and glass, strongest to faintest.
         ink: {
           DEFAULT: "#eaf1fb",
           secondary: "#c4d2e6",
@@ -73,14 +80,18 @@ module.exports = {
           // (4.7:1 on a hovered glass card, the lightest one).
           faint: "#7b90ad",
         },
+        // Fill under floating glass (panels, popovers, windows, toasts).
+        panel: "#0a101e",
+        // Availability dot.
+        online: "#34d399",
         // The logo mark's colour, as in favicon.svg and the PNG app icons.
         logo: "#43b3e6",
-        primary: {
-          100: "#00B8FF",
-          200: "#009BD6",
-        },
-        anubidigital: {
-          dark: "#5D0A0AFF",
+        // Client brand grounds for project cards (src/data/projectColors.ts).
+        project: {
+          anubidigital: "#5d0a0a",
+          pienissimo: "#fca5a5",
+          red: "#f10000",
+          binderly: "#553800",
         },
       },
     },

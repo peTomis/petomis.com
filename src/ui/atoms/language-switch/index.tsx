@@ -116,7 +116,7 @@ const LanguageToggle = ({
         ref={listRef}
         id={listId}
         hidden={!open}
-        className="absolute right-0 bottom-full z-10 mb-2 min-w-[150px] p-1 rounded-xl glass bg-[rgba(8,14,24,.85)]"
+        className="absolute right-0 bottom-full z-10 mb-2 min-w-[150px] p-1 rounded-xl glass bg-panel/[.85]"
       >
         {languages.map((current) => {
           const isCurrent = current.code === language.code

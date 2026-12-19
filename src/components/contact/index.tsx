@@ -182,7 +182,7 @@ const GetInTouch = () => {
                   >
                     <span
                       aria-hidden="true"
-                      className="inline-flex items-center justify-center w-[42px] h-[42px] rounded-[13px] glass text-electric"
+                      className="inline-flex items-center justify-center w-[42px] h-[42px] rounded-xl glass text-electric"
                     >
                       <span className="w-[18px] h-[18px]">{icon}</span>
                     </span>
@@ -198,7 +198,7 @@ const GetInTouch = () => {
               id="contact-form"
               onSubmit={handleSubmit}
               noValidate
-              className="relative p-8 rounded-[26px] glass"
+              className="relative p-8 rounded-card glass"
             >
               {formState.succeeded ? (
                 <div

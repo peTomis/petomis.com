@@ -132,7 +132,7 @@ const Hero = ({ onRedirect }: Props) => {
         <span className="font-mono text-[10px] tracking-[2px] text-ink-faint">
           {t("welcome.scroll")}
         </span>
-        <div className="flex justify-center w-[22px] h-9 pt-[7px] border-[1.5px] border-[rgba(99,122,152,.45)] rounded-xl">
+        <div className="flex justify-center w-[22px] h-9 pt-[7px] border-[1.5px] border-ink-faint/40 rounded-xl">
           <span className="w-[3px] h-[7px] rounded-sm bg-electric animate-scroll-cue" />
         </div>
       </div>

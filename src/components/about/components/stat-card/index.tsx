@@ -43,7 +43,7 @@ const StatCard = ({ value, prefix = "", suffix, label, context }: Props) => {
   return (
     <div
       ref={ref}
-      className="px-5 py-6 rounded-[18px] glass glass-interactive"
+      className="px-5 py-6 rounded-card glass glass-interactive"
     >
       {/* The animated number is decorative; screen readers get the final value. */}
       <p className="sr-only">

@@ -48,7 +48,7 @@ const EmployeeDetails = ({ onClose, experience }: Props) => {
     <Dialog
       onClose={onClose}
       labelledBy={titleId}
-      className="flex flex-col w-full max-w-[1100px] max-h-full overflow-hidden rounded-[20px] glass bg-[rgba(8,14,24,.82)] font-manrope outline-none animate-window-in"
+      className="flex flex-col w-full max-w-[1100px] max-h-full overflow-hidden rounded-card glass bg-panel/[.85] font-manrope outline-none animate-window-in"
     >
       {/* Title bar */}
       <div className="flex items-center flex-none gap-2 px-2 py-1 min-[561px]:px-4 min-[561px]:py-[13px] bg-white/[.035] border-b border-white/[.08]">
@@ -127,7 +127,7 @@ const EmployeeDetails = ({ onClose, experience }: Props) => {
         <div className="flex flex-col">
           <div
             className={cn(
-              "relative flex items-center justify-center h-[180px] mb-6 overflow-hidden rounded-[14px] border border-white/[.08]",
+              "relative flex items-center justify-center h-[180px] mb-6 overflow-hidden rounded-xl border border-white/[.08]",
               color
             )}
           >

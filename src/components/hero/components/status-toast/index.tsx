@@ -55,10 +55,10 @@ const StatusToast = ({ title, body, time }: Props) => {
                 : "animate-toast-lift md:animate-toast-out"
             }
           >
-            <div className="glass flex items-start gap-3 w-[300px] max-w-[calc(100vw-24px)] p-[14px] rounded-[22px] bg-[rgba(10,16,30,.94)] md:bg-[rgba(10,16,30,.78)] font-manrope">
+            <div className="glass flex items-start gap-3 w-[300px] max-w-[calc(100vw-24px)] p-[14px] rounded-card bg-panel/95 md:bg-panel/80 font-manrope">
               <span
                 aria-hidden="true"
-                className="shrink-0 grid place-items-center w-10 h-10 rounded-[11px] bg-night border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,.12)]"
+                className="shrink-0 grid place-items-center w-10 h-10 rounded-xl bg-night border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,.12)]"
               >
                 <LogoIcon width={22} height={22} />
               </span>
