@@ -1,3 +1,6 @@
+// External libraries
+import { useEffect, useState } from "react"
+
 // Components
 import LensStage from "./components/lens-stage"
 
@@ -6,6 +9,7 @@ import { useTranslation } from "next-i18next/pages"
 
 // Utils
 import { WebsiteSection } from "@/utils"
+import { cn } from "@/utils/cn"
 
 /**
  * The opening, over the page's plankton (HomePageContainer). Phones
@@ -18,6 +22,15 @@ const Hero = () => {
   const { t } = useTranslation("home")
   const [firstName, ...rest] = t("welcome.name").split(" ")
   const lastName = rest.join(" ")
+  // The scroll cue has done its job once the page moves (the same 8px the
+  // header uses); it comes back at the very top.
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8)
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    return () => window.removeEventListener("scroll", update)
+  }, [])
 
   const links = (
     <>
@@ -78,10 +91,14 @@ const Hero = () => {
       </div>
 
       {/* Scroll cue: a mouse with its wheel rolling down. Only where the
-          two-column hero fills the screen and there is a mouse to scroll. */}
+          two-column hero fills the screen and there is a mouse to scroll.
+          It fades out as soon as the page scrolls. */}
       <div
         aria-hidden="true"
-        className="hidden split:[@media(pointer:fine)]:flex absolute z-[2] left-1/2 bottom-10 -translate-x-1/2 flex-col items-center gap-2.5"
+        className={cn(
+          "hidden split:[@media(pointer:fine)]:flex absolute z-[2] left-1/2 bottom-10 -translate-x-1/2 flex-col items-center gap-2.5 transition-opacity duration-500",
+          scrolled && "opacity-0"
+        )}
       >
         <span className="font-mono text-[11px] tracking-[.3em] text-ink-placeholder">
           {t("welcome.scroll")}
