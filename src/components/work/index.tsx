@@ -13,7 +13,7 @@ import { type Project, useProjects } from "@/hooks/useProjects"
 import SectionDivider from "@/ui/atoms/section-divider"
 
 // Utils
-import { WebsiteSection } from "@/utils"
+import { WebsiteSection, sectionContainer } from "@/utils"
 import { cn } from "@/utils/cn"
 
 // Phones read the worlds in data order; the two columns take them in turn.
@@ -58,7 +58,12 @@ const Work = () => {
       className="relative pb-[72px] split:pt-[140px] split:pb-0"
     >
       <SectionDivider />
-      <div className="grid gap-y-14 w-full max-w-[1200px] mx-auto px-[22px] split:grid-cols-2 split:grid-rows-[auto_1fr] split:gap-x-14 split:gap-y-0 split:px-8">
+      <div
+        className={cn(
+          sectionContainer,
+          "grid gap-y-14 split:grid-cols-2 split:grid-rows-[auto_1fr] split:gap-x-14 split:gap-y-0"
+        )}
+      >
         {/* On wide screens the cell keeps the height it had with the title
             shown (30 + 50 + 118px), so the right column still sinks. */}
         <div className="text-center split:col-start-2 split:row-start-1 split:h-[198px]">

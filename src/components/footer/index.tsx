@@ -7,6 +7,10 @@ import LanguageToggle, { type LanguageState } from "@/ui/atoms/language-switch"
 // Components
 import LogoIcon from "@/ui/logo/logoIcon"
 
+// Utils
+import { sectionContainer } from "@/utils"
+import { cn } from "@/utils/cn"
+
 interface Props {
   language: LanguageState
 }
@@ -18,7 +22,12 @@ const Footer = ({ language }: Props) => {
 
   return (
     <footer id="footer" className="w-full border-t border-white/[.07]">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 w-full max-w-[1200px] mx-auto pt-4 pb-5 px-[22px] split:pb-4 split:px-8">
+      <div
+        className={cn(
+          sectionContainer,
+          "flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-4 pb-5 split:pb-4"
+        )}
+      >
         <p className="inline-flex flex-wrap items-center gap-2 m-0 font-mono text-[12px] text-ink-faint">
           <span>© {currentYear}</span>
           <LogoIcon width={16} height={16} />
