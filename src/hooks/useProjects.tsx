@@ -14,27 +14,21 @@ export type { Project } from "@/data/projects"
 export function useProjects(): Project[] {
   const { t } = useTranslation("jobs")
 
-  return projectsData.map((project) => {
-    const tasks: ProjectTask[] = project.taskKeys.map((key) => ({
-      title: t(`${key}.title`),
-      description: t(`${key}.description`),
-    }))
+  return projectsData.map(
+    ({ roleKey, periodKey, descriptionKey, sentenceKeys, taskKeys, ...project }) => {
+      const tasks: ProjectTask[] = taskKeys.map((key) => ({
+        title: t(`${key}.title`),
+        description: t(`${key}.description`),
+      }))
 
-    return {
-      id: project.id,
-      background: project.background,
-      name: project.name,
-      logo: project.logo,
-      website: project.website,
-      github: project.github,
-      collaborators: project.collaborators,
-      tools: project.tools,
-      employee: project.employee,
-      role: project.roleKey ? t(project.roleKey) : undefined,
-      period: project.periodKey ? t(project.periodKey) : undefined,
-      description: t(project.descriptionKey),
-      sentences: project.sentenceKeys.map((key) => t(key)),
-      ...(tasks.length > 0 ? { tasks } : {}),
+      return {
+        ...project,
+        role: roleKey ? t(roleKey) : undefined,
+        period: periodKey ? t(periodKey) : undefined,
+        description: t(descriptionKey),
+        sentences: sentenceKeys.map((key) => t(key)),
+        ...(tasks.length > 0 ? { tasks } : {}),
+      }
     }
-  })
+  )
 }
