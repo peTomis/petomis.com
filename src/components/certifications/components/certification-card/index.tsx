@@ -72,12 +72,12 @@ const CertificationCard = ({ code, name, issuer, year, url, image }: Certificati
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          className="text-primary-400"
+          className="text-night"
           strokeWidth="3"
         >
           <path d="M20 6 9 17l-5-5" />
         </svg>
-        <span className="font-mono text-[10px] tracking-[.5px] text-primary-400">
+        <span className="font-mono text-[10px] tracking-[.5px] text-night">
           {t("certifications.verified")}
         </span>
       </div>
@@ -103,7 +103,7 @@ const CertificationCard = ({ code, name, issuer, year, url, image }: Certificati
           name,
           interpolation: { escapeValue: false },
         }) as string}
-        className="relative z-[1] inline-flex items-center gap-1.5 mt-auto text-[13px] font-semibold text-primary-400 transition-[gap] duration-[250ms] hover:gap-2.5"
+        className="relative z-[1] inline-flex items-center gap-1.5 mt-auto text-[13px] font-semibold text-night transition-[gap] duration-[250ms] hover:gap-2.5"
       >
         {t("certifications.verify")}
         <svg

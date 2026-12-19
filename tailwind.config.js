@@ -69,9 +69,12 @@ module.exports = {
           secondary: "#c4d2e6",
           label: "#9fb2cc",
           muted: "#8b9bb4",
-          faint: "#647a98",
-          fainter: "#3f536e",
+          // At least 4.5:1 on night and on every glass surface it sits on
+          // (4.7:1 on a hovered glass card, the lightest one).
+          faint: "#7b90ad",
         },
+        // The logo mark's colour, as in favicon.svg and the PNG app icons.
+        logo: "#43b3e6",
         primary: {
           100: "#00B8FF",
           200: "#009BD6",

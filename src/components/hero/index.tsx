@@ -129,7 +129,7 @@ const Hero = ({ onRedirect }: Props) => {
         aria-hidden="true"
         className="absolute bottom-[34px] left-1/2 -translate-x-1/2 flex-col items-center hidden gap-2 split:[@media(pointer:fine)]:flex"
       >
-        <span className="font-mono text-[10px] tracking-[2px] text-ink-fainter">
+        <span className="font-mono text-[10px] tracking-[2px] text-ink-faint">
           {t("welcome.scroll")}
         </span>
         <div className="flex justify-center w-[22px] h-9 pt-[7px] border-[1.5px] border-[rgba(99,122,152,.45)] rounded-xl">
