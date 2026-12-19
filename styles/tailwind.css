@@ -316,22 +316,26 @@ body {
       padding-bottom: 34px;
     }
   }
-  .work-card:hover .planet,
-  .work-card:focus-within .planet {
-    transform: translateY(-12px) scale(1.02);
-    box-shadow:
-      0 0 0 1.5px rgb(191 246 255 / 70%),
-      0 40px 70px -20px rgb(2 6 13 / 90%),
-      0 0 120px -6px rgb(63 184 255 / 85%);
-  }
-  .work-card:hover .dome,
-  .work-card:focus-within .dome {
-    border-color: rgb(127 240 255 / 45%);
-  }
-  .work-card:hover .dome::before,
-  .work-card:focus-within .dome::before {
-    border-top-color: #eaffff;
-    filter: drop-shadow(0 0 10px theme("colors.glow.DEFAULT"));
+  /* A card lights up under a mouse only. Not on touch screens, where
+     :hover sticks after a tap, and not from focus: focus comes back to the
+     card when the details close, and after Escape it counts as keyboard
+     focus, so the world would keep its ring. Keyboard users see the focus
+     outline on Details and Visit site instead. */
+  @media (hover: hover) {
+    .work-card:hover .planet {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow:
+        0 0 0 1.5px rgb(191 246 255 / 70%),
+        0 40px 70px -20px rgb(2 6 13 / 90%),
+        0 0 120px -6px rgb(63 184 255 / 85%);
+    }
+    .work-card:hover .dome {
+      border-color: rgb(127 240 255 / 45%);
+    }
+    .work-card:hover .dome::before {
+      border-top-color: #eaffff;
+      filter: drop-shadow(0 0 10px theme("colors.glow.DEFAULT"));
+    }
   }
 
   /* Employee mark: a lit dot before "Employee". */
@@ -607,8 +611,7 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .work-card:hover .planet,
-  .work-card:focus-within .planet {
+  .work-card:hover .planet {
     transform: none;
   }
 }

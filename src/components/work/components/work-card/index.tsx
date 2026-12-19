@@ -1,3 +1,6 @@
+// External libraries
+import { useRef } from "react"
+
 // Components
 import Planet from "../planet"
 
@@ -22,11 +25,19 @@ interface Props {
 /**
  * A project as a world rising over the arc of its dome: the planet carries
  * the logo, the dome the role, description, stack, collaborators and links.
- * Hovering or focusing anything in the card lifts the planet. Clicking the
- * planet opens the project's details when it has them, else its site (as
- * Visit site does).
+ * Hovering it with a mouse lifts the planet. Clicking the planet
+ * opens the project's details when it has them, else its site (as Visit
+ * site does).
  */
 const WorkCard = ({ project, size, side, onOpenDetails }: Props) => {
+  // The planet is out of the tab order and hidden from screen readers, so
+  // it must not be where focus returns when the details close: opening from
+  // it hands focus to Details first, and the dialog gives it back there.
+  const detailsButton = useRef<HTMLButtonElement>(null)
+  const openFromPlanet = () => {
+    detailsButton.current?.focus({ preventScroll: true })
+    onOpenDetails()
+  }
   const { t } = useTranslation("home")
   const { t: tJobs } = useTranslation("jobs")
   const { name, logo, background, description, website, employee } = project
@@ -40,7 +51,7 @@ const WorkCard = ({ project, size, side, onOpenDetails }: Props) => {
         logo={logo}
         sizes="(orientation: landscape) and (min-width: 901px) 340px, 220px"
         className={side === "left" ? "left-[6%]" : "right-[6%]"}
-        onClick={employee ? onOpenDetails : undefined}
+        onClick={employee ? openFromPlanet : undefined}
         href={employee ? undefined : website}
       />
       <div className="dome">
@@ -88,6 +99,7 @@ const WorkCard = ({ project, size, side, onOpenDetails }: Props) => {
           {employee && (
             <button
               type="button"
+              ref={detailsButton}
               onClick={onOpenDetails}
               aria-label={t("projects.detailsLabel", {
                 name,
