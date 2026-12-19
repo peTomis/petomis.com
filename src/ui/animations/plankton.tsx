@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react"
 
-// One particle per this many square pixels: about 900 on a 1440×960 hero.
+// One particle per this many square pixels: about 900 on a 1440×960 screen.
 const AREA_PER_PARTICLE = 1500
 const MAX_PARTICLES = 1200
 
@@ -14,10 +14,11 @@ interface Particle {
 }
 
 /**
- * The hero's dark water: faint blue plankton drifting on a slow current.
- * It fills its positioned parent. With `prefers-reduced-motion` it paints a
- * single still frame (and starts moving if the setting is turned off), and
- * it stops drawing while the hero is off screen.
+ * The site's dark water: faint blue plankton drifting on a slow current.
+ * Fixed to the screen behind the page (at its large-viewport height, so
+ * phones' toolbars don't resize it while scrolling), it stays behind every
+ * section. With `prefers-reduced-motion` it paints a single still frame (and
+ * starts moving if the setting is turned off).
  */
 const Plankton = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -32,7 +33,6 @@ const Plankton = () => {
     let height = 0
     let particles: Particle[] = []
     let raf = 0
-    let onScreen = true
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -83,13 +83,9 @@ const Plankton = () => {
       cancelAnimationFrame(raf)
       raf = 0
       if (reduce.matches) draw(0, false)
-      else if (onScreen) raf = requestAnimationFrame(loop)
+      else raf = requestAnimationFrame(loop)
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting
-      start()
-    })
     const handleResize = () => {
       resize()
       start()
@@ -97,13 +93,11 @@ const Plankton = () => {
 
     resize()
     start()
-    observer.observe(canvas)
     reduce.addEventListener("change", start)
     window.addEventListener("resize", handleResize)
 
     return () => {
       cancelAnimationFrame(raf)
-      observer.disconnect()
       reduce.removeEventListener("change", start)
       window.removeEventListener("resize", handleResize)
     }
@@ -113,7 +107,7 @@ const Plankton = () => {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="absolute inset-0 block w-full h-full pointer-events-none"
+      className="fixed inset-x-0 top-0 z-[-1] block w-full h-[100lvh] pointer-events-none"
     />
   )
 }

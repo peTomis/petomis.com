@@ -1,11 +1,15 @@
+// Animations
+import Plankton from "@/ui/animations/plankton"
+
 interface Props {
   children?: React.ReactNode
 }
 
 /**
  * Page shell: the night ground with the lit water of the deep at the top,
- * in Sora. The glow sits on the page itself (not fixed), so it stays with
- * the hero as the page scrolls.
+ * in Sora, and plankton drifting behind every section. The glow sits on the
+ * page itself (not fixed), so it stays with the hero as the page scrolls;
+ * the plankton is fixed to the screen, so the water is everywhere.
  */
 const HomePageContainer: React.FC<Props> = ({ children }) => {
   return (
@@ -18,6 +22,7 @@ const HomePageContainer: React.FC<Props> = ({ children }) => {
         aria-hidden="true"
         className="absolute inset-x-0 top-0 z-[-1] h-[700px] pointer-events-none bg-[radial-gradient(1200px_700px_at_70%_0,theme(colors.deep),transparent_70%)] [mask-image:linear-gradient(to_bottom,transparent,#000_140px)] split:[mask-image:none]"
       />
+      <Plankton />
       {children}
     </main>
   )

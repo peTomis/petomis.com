@@ -2,8 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* The page background lives on <html> only, so the hero's plankton canvas
-   and the deep-water glow above it paint over a single flat ground. */
+/* The page background lives on <html> only, so the page's plankton canvas
+   and the deep-water glow under it paint over a single flat ground. */
 html {
   background-color: theme("colors.night");
   /* Keep the scrollbar's space while a modal locks scrolling (body

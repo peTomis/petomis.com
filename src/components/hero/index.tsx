@@ -4,14 +4,11 @@ import LensStage from "./components/lens-stage"
 // Hooks
 import { useTranslation } from "next-i18next/pages"
 
-// Animations
-import Plankton from "@/ui/animations/plankton"
-
 // Utils
 import { WebsiteSection } from "@/utils"
 
 /**
- * The dark water: plankton drifting behind the header and the hero. Phones
+ * The opening, over the page's plankton (HomePageContainer). Phones
  * and portrait screens stack the copy over the mobile app; the two-column
  * layout puts the dashboard on the left and the name on the right, the
  * name's cap height level with the stage's top and the bio's last line with
@@ -38,7 +35,6 @@ const Hero = () => {
       id={WebsiteSection.TOP}
       className="relative pb-16 split:flex split:flex-col split:pb-0 split:min-h-screen"
     >
-      <Plankton />
       {/* Room for the fixed header at its roomy, top-of-page height. */}
       <div aria-hidden="true" className="flex-none h-20 split:h-[100px]" />
 
