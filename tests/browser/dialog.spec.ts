@@ -82,3 +82,46 @@ test("open project details follow locale changes without losing selection", asyn
   await page.getByRole("button", { name: /Anubi Digital/ }).click()
   await expect(page.getByRole("dialog", { name: "Anubi Digital", exact: true })).toBeVisible()
 })
+
+test("with reduced motion the heading's letters dissolve in place", async ({ page }) => {
+  const { dialog } = await openDetails(page)
+  const letters = dialog.locator("[data-letter]")
+  const body = dialog.locator(".window-body")
+  await expect(letters.first()).toBeVisible()
+  await body.evaluate(element => { element.scrollTop = 60 })
+  await expect.poll(() => letters.evaluateAll(all => all.some(letter => letter.style.opacity !== ""))).toBe(true)
+  expect(await letters.evaluateAll(all => all.some(letter => letter.style.transform !== ""))).toBe(false)
+  // No copies of the letters either: nothing flies.
+  await expect(dialog.locator(".vortex-echo").first()).toBeAttached()
+  expect(await dialog.locator(".vortex-echo").evaluateAll(all => all.some(echo => echo.checkVisibility({ visibilityProperty: true })))).toBe(false)
+  await body.evaluate(element => { element.scrollTop = 600 })
+  await expect(letters.first()).toBeHidden()
+  await expect(letters.last()).toBeHidden()
+})
+
+test.describe("heading vortex", () => {
+  test.use({ reducedMotion: "no-preference" })
+
+  test("scrolling feeds the heading to the sphere; scrolling back returns it", async ({ page }) => {
+    const { dialog } = await openDetails(page)
+    const letters = dialog.locator("[data-letter]")
+    const echoes = dialog.locator(".vortex-echo")
+    const body = dialog.locator(".window-body")
+    const anyEchoShows = () => echoes.evaluateAll(all => all.some(echo => echo.checkVisibility({ visibilityProperty: true })))
+    await expect(letters.first()).toBeVisible()
+    expect(await anyEchoShows()).toBe(false)
+    // In the vortex the letters leave copies of themselves.
+    await body.evaluate(element => { element.scrollTop = 90 })
+    await expect.poll(anyEchoShows).toBe(true)
+    await body.evaluate(element => { element.scrollTop = 600 })
+    await expect(letters.first()).toBeHidden()
+    await expect(letters.last()).toBeHidden()
+    await expect.poll(anyEchoShows).toBe(false)
+    // The real heading still names the dialog and takes the letters' place.
+    await expect(dialog).toHaveAccessibleName(/\S/)
+    await body.evaluate(element => { element.scrollTop = 0 })
+    await expect(letters.first()).toBeVisible()
+    await expect.poll(() => letters.evaluateAll(all => all.every(letter => letter.style.cssText === ""))).toBe(true)
+    expect(await anyEchoShows()).toBe(false)
+  })
+})
