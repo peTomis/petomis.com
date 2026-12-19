@@ -80,6 +80,16 @@ paths: `tests/signature-images.test.cjs` lists them and fails if one is
 renamed or deleted. Never point the signature at `/_next/...` URLs: those
 change between builds.
 
+## Deployment
+
+AWS Amplify hosts the site and builds it from `main`, but its auto-build is
+off: it would publish a push before CI has checked it. The `deploy` job in
+`.github/workflows/ci.yml` runs after every check passes on a push to `main`
+and calls the branch's Amplify incoming webhook, stored in the repository
+secret `AMPLIFY_WEBHOOK_URL`. Without that secret the job fails and nothing is
+deployed. To deploy by hand, run the job again or start a build in the Amplify
+console.
+
 ## Contact form spam protection
 
 The form forwards its hidden `_gotcha` field to Formspree, which silently ignores

@@ -64,3 +64,29 @@ jobs:
           retention-days: 7
           # A failure before the browser tests leaves no report to upload.
           if-no-files-found: ignore
+
+  # Amplify's auto-build is off for main: it would publish every push before
+  # the checks above pass. Instead, once they pass, this job calls the branch's
+  # incoming webhook, and Amplify builds and deploys the tip of main.
+  deploy:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger the Amplify deploy
+        env:
+          AMPLIFY_WEBHOOK_URL: ${{ secrets.AMPLIFY_WEBHOOK_URL }}
+        run: |
+          if [ -z "$AMPLIFY_WEBHOOK_URL" ]; then
+            echo "::error::The AMPLIFY_WEBHOOK_URL secret is not set: nothing was deployed."
+            exit 1
+          fi
+          # The webhook builds the tip of main, not this run's commit. If main
+          # has moved on, that newer commit is unchecked: its own run deploys it.
+          tip=$(git ls-remote "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/main | cut -f1)
+          if [ "$tip" != "$GITHUB_SHA" ]; then
+            echo "main is now at $tip, not $GITHUB_SHA: its own run will deploy it."
+            exit 0
+          fi
+          curl --fail --silent --show-error -X POST -H "Content-Type: application/json" -d '{}' "$AMPLIFY_WEBHOOK_URL"
