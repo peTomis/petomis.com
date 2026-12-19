@@ -1,6 +1,7 @@
 // Hooks
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useTranslation } from "next-i18next/pages"
+import useActiveSection from "@/hooks/useActiveSection"
 
 // Config
 import { externalLinks } from "@/config/site"
@@ -24,12 +25,24 @@ interface Props {
   language: LanguageState
 }
 
+// Page order. Defined once, so the scrollspy subscribes once.
+const SECTION_IDS = [
+  WebsiteSection.ABOUT,
+  ...(certifications.length > 0 ? [WebsiteSection.CERTIFICATIONS] : []),
+  WebsiteSection.WORK,
+  WebsiteSection.CONTACT,
+]
+
 /**
  * The header stays at the top of the screen: the mark and name, the section
  * links (from 768px) and the social and language links. Over the hero it is
  * clear and roomy, on the plankton; once the page scrolls it tightens and
- * takes a dark, blurred ground so the sections pass under it. Certifications is linked only once
- * the section shows.
+ * takes a dark, blurred ground so the sections pass under it.
+ *
+ * It also says where the reader is. From 768px a lit line slides under the
+ * current section's link; below that, where the links don't fit, the name
+ * next to the mark is a ticker that rolls to the current section's name.
+ * Certifications is linked only once the section shows.
  */
 const Header = ({ language }: Props) => {
   const { t } = useTranslation("home")
@@ -43,6 +56,29 @@ const Header = ({ language }: Props) => {
     { id: WebsiteSection.WORK, label: t("sections.projects") },
     { id: WebsiteSection.CONTACT, label: t("sections.contact") },
   ]
+
+  const active = useActiveSection(SECTION_IDS)
+  const activeIndex = sections.findIndex(({ id }) => id === active)
+
+  // The lit line under the current link: measured from the link itself.
+  const linkRefs = useRef<(HTMLAnchorElement | null)[]>([])
+  const [line, setLine] = useState<{ left: number; width: number; visible: boolean } | null>(null)
+  useEffect(() => {
+    const measure = () => {
+      const link = activeIndex >= 0 ? linkRefs.current[activeIndex] : null
+      // Back over the hero the line fades out where it is.
+      setLine((previous) =>
+        link
+          ? { left: link.offsetLeft, width: link.offsetWidth, visible: true }
+          : previous && { ...previous, visible: false }
+      )
+    }
+    measure()
+    window.addEventListener("resize", measure)
+    // Sora loads after first paint and changes the links' widths.
+    document.fonts?.ready.then(measure)
+    return () => window.removeEventListener("resize", measure)
+  }, [activeIndex, t])
 
   // Clear and roomy at the top of the page, compact and dark once it scrolls.
   const [scrolled, setScrolled] = useState(false)
@@ -80,21 +116,50 @@ const Header = ({ language }: Props) => {
           <span className="flex-none">
             <LogoIcon width={26} height={26} />
           </span>
-          Giuseppe Tomis
+          <span className="sr-only">Giuseppe Tomis</span>
+          {/* Ticker: the name, then each section's name, stacked in a
+              one-line window. Phones roll it to the current section; from
+              768px the links show that, so it stays on the name. */}
+          <span aria-hidden="true" className="block h-6 overflow-hidden">
+            <span
+              className="block transition-transform duration-[600ms] ease-glow [transform:translateY(calc(var(--tick)*-1.5rem))] md:[transform:none]"
+              style={{ "--tick": activeIndex + 1 } as React.CSSProperties}
+            >
+              <span className="block leading-6">Giuseppe Tomis</span>
+              {sections.map(({ id, label }) => (
+                <span key={id} className="block leading-6 text-glow-light">
+                  {label}
+                </span>
+              ))}
+            </span>
+          </span>
         </a>
         <nav
           aria-label={tCommon("nav.sections")}
-          className="hidden md:flex gap-9 text-[14px]"
+          className="relative hidden md:flex gap-9 text-[14px]"
         >
-          {sections.map(({ id, label }) => (
+          {sections.map(({ id, label }, index) => (
             <a
               key={id}
+              ref={(element) => {
+                linkRefs.current[index] = element
+              }}
               href={`#${id}`}
-              className="text-ink-muted transition-colors duration-300 hover:text-white"
+              aria-current={id === active ? "location" : undefined}
+              className="text-ink-muted transition-colors duration-300 hover:text-white aria-[current]:text-ink"
             >
               {label}
             </a>
           ))}
+          <span
+            aria-hidden="true"
+            className="absolute left-0 -bottom-2 h-px bg-gradient-to-r from-glow to-glow/30 shadow-[0_0_10px_#3fb8ff] transition-[transform,width,opacity] duration-[600ms] ease-glow"
+            style={{
+              opacity: line?.visible ? 1 : 0,
+              width: line?.width ?? 0,
+              transform: `translateX(${line?.left ?? 0}px)`,
+            }}
+          />
         </nav>
         <div className="flex items-center gap-1">
           {socials.map(({ href, label, icon, size }) => (
