@@ -62,3 +62,5 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 7
+          # A failure before the browser tests leaves no report to upload.
+          if-no-files-found: ignore
