@@ -12,7 +12,6 @@ import { contactEmail, externalLinks } from "@/config/site"
 import { WebsiteSection, sectionContainer } from "@/utils"
 
 // Atoms
-import Button from "@/ui/atoms/button"
 import SectionDivider from "@/ui/atoms/section-divider"
 
 // Icons
@@ -260,10 +259,16 @@ const GetInTouch = () => {
                 type="area"
                 maxLength={2000}
               />
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-                <Button type="submit" disabled={formState.submitting}>
+              {/* Reversed so the send link sits at the right edge, with the
+                  status line to its left. */}
+              <div className="flex flex-row-reverse flex-wrap items-center gap-x-6 gap-y-3">
+                <button
+                  type="submit"
+                  disabled={formState.submitting}
+                  className="trail trail-lead"
+                >
                   {t("contact.submit")}
-                </Button>
+                </button>
                 <p
                   role="status"
                   aria-live="polite"

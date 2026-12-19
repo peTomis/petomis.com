@@ -63,7 +63,7 @@ body {
   }
 
   /* Trail link: text with a glowing line under it that stretches on hover.
-     Every link and text button on the page. */
+     Every link and button on the page, Send message included. */
   .trail {
     position: relative;
     display: inline-flex;
@@ -112,6 +112,13 @@ body {
   }
   .trail-sm {
     font-size: 14px;
+  }
+  .trail:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .trail:disabled::after {
+    transform: none;
   }
 
   /* Mono uppercase label: form labels, small captions. */
