@@ -22,7 +22,8 @@ interface Props {
 /**
  * A project as a world rising over the arc of its dome: the planet carries
  * the logo, the dome the role, description, stack, collaborators and links.
- * Hovering or focusing anything in the card lifts the planet.
+ * Hovering or focusing anything in the card lifts the planet. When the
+ * project has details, clicking the planet opens them too.
  */
 const WorkCard = ({ project, size, side, onOpenDetails }: Props) => {
   const { t } = useTranslation("home")
@@ -38,6 +39,7 @@ const WorkCard = ({ project, size, side, onOpenDetails }: Props) => {
         logo={logo}
         sizes="(orientation: landscape) and (min-width: 901px) 340px, 220px"
         className={side === "left" ? "left-[6%]" : "right-[6%]"}
+        onClick={employee ? onOpenDetails : undefined}
       />
       <div className="dome">
         {project.role && (
