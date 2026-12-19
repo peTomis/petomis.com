@@ -17,6 +17,7 @@ const Home: NextPage = () => {
   const canonicalUrl = isItalian ? pageUrl.it : pageUrl.en
   const title = t("title")
   const description = t("description")
+  const imageAlt = t("imageAlt")
   // Structured data so search engines can tie the name to the site and profiles
   const structuredData = {
     "@context": "https://schema.org",
@@ -63,7 +64,7 @@ const Home: NextPage = () => {
         />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Petomis" />
+        <meta property="og:image:alt" content={imageAlt} />
         <meta property="og:locale" content={isItalian ? "it_IT" : "en_US"} />
         <meta property="og:locale:alternate" content={isItalian ? "en_US" : "it_IT"} />
         <meta property="og:type" content="website" />
@@ -78,7 +79,7 @@ const Home: NextPage = () => {
         />
         <meta name="twitter:image:width" content="1200" />
         <meta name="twitter:image:height" content="630" />
-        <meta name="twitter:image:alt" content="Petomis" />
+        <meta name="twitter:image:alt" content={imageAlt} />
         {/* Icons */}
         <link
           rel="icon"

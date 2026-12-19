@@ -1,6 +1,7 @@
 {
   "title": "Giuseppe Tomis - Software Engineer",
   "description": "Giuseppe Tomis, software engineer specializzato in sistemi backend, architettura software, AWS e Kubernetes (K8s). Aperto al ruolo, al progetto o alla collaborazione giusti.",
+  "imageAlt": "Home page di petomis.com: Giuseppe Tomis, software engineer, accanto alla schermata di una finta app bancaria con una lente che ne rivela il codice di validazione.",
   "sections": {
     "about": "chi sono",
     "projects": "progetti",
