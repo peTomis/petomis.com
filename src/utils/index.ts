@@ -1,5 +1,1 @@
-export {
-  WebsiteSection,
-  sectionNumber,
-  sectionContainer,
-} from "./websiteSection"
+export { WebsiteSection, sectionContainer } from "./websiteSection"

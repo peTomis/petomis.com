@@ -12,19 +12,6 @@ export const WebsiteSection = {
 
 export type WebsiteSection = (typeof WebsiteSection)[keyof typeof WebsiteSection]
 
-/**
- * Numbered sections in page order; drives the "01 / about" section labels
- * and the top bar's section links.
- */
-const NUMBERED_SECTIONS: WebsiteSection[] = [
-  WebsiteSection.ABOUT,
-  WebsiteSection.WORK,
-  WebsiteSection.CONTACT,
-]
-
-export const sectionNumber = (section: WebsiteSection) =>
-  NUMBERED_SECTIONS.indexOf(section) + 1
-
-/** Shared centered column for page sections (matches the hero). */
+/** Shared centered column for page sections: 1136px of content. */
 export const sectionContainer =
-  "w-full max-w-[1200px] mx-auto px-[22px] sm:px-6 wide:px-8"
+  "w-full max-w-[1200px] mx-auto px-[22px] split:px-8"

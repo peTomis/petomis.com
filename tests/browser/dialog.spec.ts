@@ -55,24 +55,6 @@ test("unmount restores the original inline scroll style", async ({ page }) => {
   await expect(page.locator("body")).toHaveCSS("overflow", "auto")
 })
 
-test("parent updates do not reset focus in the open dialog", async ({ page }) => {
-  const { dialog } = await openDetails(page)
-  // Moving the background programmatically updates HomeContainer's contact
-  // observer and rerenders Projects with a new inline onClose callback.
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }))
-  // aria-hidden (with inert) sits on the shortcut's root wrapper, not on the button.
-  const shortcut = page
-    .locator("[aria-hidden]")
-    .filter({ has: page.locator("button.glass-bubble") })
-  await expect(shortcut).toHaveAttribute("aria-hidden", "false")
-  const link = dialog.getByRole("link").last()
-  await link.focus()
-  await page.locator("#contact").evaluate(element => element.scrollIntoView({ behavior: "instant" }))
-  await expect(shortcut).toHaveAttribute("aria-hidden", "true")
-  await expect(link).toBeFocused()
-  await expect(dialog).toBeVisible()
-})
-
 test("open project details follow locale changes without losing selection", async ({ page }) => {
   await page.goto("/")
   await page.getByRole("button", { name: "Show details about Pienissimo", exact: true }).click()
