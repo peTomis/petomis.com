@@ -1,5 +1,5 @@
 // External Imports
-import { useState } from "react"
+import { useState, type CSSProperties } from "react"
 
 // Components
 import WorkCard from "./components/work-card"
@@ -15,9 +15,6 @@ import SectionDivider from "@/ui/atoms/section-divider"
 // Utils
 import { WebsiteSection, sectionContainer } from "@/utils"
 import { cn } from "@/utils/cn"
-
-// Phones read the worlds in data order; the two columns take them in turn.
-const ORDER = ["order-1", "order-2", "order-3", "order-4"]
 
 /**
  * Work: worlds in two columns. The right column sinks by the room the title
@@ -36,7 +33,13 @@ const Work = () => {
   const { t } = useTranslation("home")
 
   const card = (project: Project, index: number) => (
-    <div key={project.id} className={cn(ORDER[index], "split:order-none")}>
+    // Phones read the worlds in data order, after the title (order 0); the
+    // two columns take them in turn. `--order` holds any number of them.
+    <div
+      key={project.id}
+      className="order-[var(--order)] split:order-none"
+      style={{ "--order": index + 1 } as CSSProperties}
+    >
       <WorkCard
         project={project}
         size={index < 2 ? "large" : "small"}
