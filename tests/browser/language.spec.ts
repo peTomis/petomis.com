@@ -22,7 +22,8 @@ const savedLanguage = (page: Page) =>
 
 async function expectLanguage(page: Page, code: "en-US" | "it-IT") {
   await expect(page.locator("html")).toHaveAttribute("lang", code)
-  // The header and the footer each have a switch: the header's comes first.
+  // The header always has a switch (the footer's too from md up): the
+  // header's comes first.
   const name = code === "it-IT" ? /^Lingua: italiano\./ : /^Language: English\./
   await expect(page.getByRole("button", { name }).first()).toBeVisible()
 }

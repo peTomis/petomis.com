@@ -11,7 +11,7 @@ interface Props {
   language: LanguageState
 }
 
-/** A thin line, the year, the mark and the signature; the language switch. */
+/** A thin line, the year, the mark and the signature; the language switch from md up. */
 const Footer = ({ language }: Props) => {
   const { t } = useTranslation("common")
   const currentYear = new Date().getFullYear()
@@ -24,7 +24,10 @@ const Footer = ({ language }: Props) => {
           <LogoIcon width={16} height={16} />
           <span>Giuseppe Tomis — {t("footer.builtWith")}</span>
         </p>
-        <LanguageToggle {...language} variant="footer" />
+        {/* Phones already have the switch in the header, always in view. */}
+        <div className="hidden md:block">
+          <LanguageToggle {...language} variant="footer" />
+        </div>
       </div>
     </footer>
   )
