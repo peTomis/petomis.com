@@ -6,15 +6,15 @@ Available in English and Italian, with a Formspree contact form and links to pro
 
 ## Features
 
-- **Introduction and background:** a hero with a mock product screen and a glass lens that drifts over it, revealing the API calls, queries and infrastructure underneath; a short professional introduction; and an About section with summary statistics.
-- **Selected work:** a responsive grid of project cards with descriptions, technology tags, collaborators, and website or GitHub links where available. The current selection includes Binderly, Pienissimo, Metch, and Anubi Digital.
-- **Work experience details:** employment cards open a modal with the role, period, responsibilities, and technology stack. The dialog supports keyboard navigation, Escape to close, and focus restoration.
+- **Introduction and background:** a hero on a dark sea of drifting plankton, with a mock product screen and a glass lens that drifts over it, revealing the API calls, queries and infrastructure underneath; a short professional introduction; and an About section that opens with a statement and backs it with figures.
+- **Work:** each project is a world (its photo in deep blue, its logo in white) rising over a card with the role, description, technology tags, collaborators, and website or GitHub links where available, in two staggered columns on wide screens and one column on phones. The current selection includes Binderly, Pienissimo, Metch, and Anubi Digital.
+- **Work experience details:** employment cards open a dark window, the project's world rising over its top edge, with the role, story, responsibilities, and technology stack. The dialog supports keyboard navigation, Escape to close, and focus restoration.
 - **English and Italian:** translated page content and project descriptions, a language switch, localized routes, and a language preference saved in the browser.
 - **Contact:** a Formspree form with name, email, and message validation, a spam honeypot, and submission feedback, alongside email, GitHub, and LinkedIn links.
-- **Visual design:** a dark interface with glass effects, blue accents, a canvas particle background, the hero lens, text effects, and scroll reveals. The lens, particle field, scrambled text and reveals account for reduced-motion preferences.
+- **Visual design (v4, Bioluminescence):** a near-black ground where light comes from the things themselves: one bioluminescent blue, glowing figures and accent words, thin Sora type, trail links with a glowing underline, and underline form fields. The plankton, the lens, the certification loupe and the counting figures account for reduced-motion preferences.
 - **Search and sharing metadata:** localized titles and descriptions, canonical and alternate language links, Open Graph and Twitter cards, and Person/WebSite structured data.
 
-The homepage renders Hero, About, Projects, and Contact sections. Certification components exist in the repository but are not rendered on the homepage until there is a real certification to list in `src/data/certifications.ts`.
+The homepage renders Hero, About, Work, and Contact sections. Certification components exist in the repository but are not rendered on the homepage until there is a real certification to list in `src/data/certifications.ts`.
 
 ## Stack
 
