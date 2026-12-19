@@ -37,10 +37,10 @@
   "certifications": {
     "title": "Certifications",
     "description": "Verified, current, and earned the hard way. Each badge links to its public credential.",
-    "verified": "VERIFIED",
     "issued": "Issued {{year}}",
     "verify": "Verify",
-    "verifyLabel": "Verify {{name}} credential"
+    "verifyLabel": "Verify {{name}} credential",
+    "all": "All credentials on Credly"
   },
   "contact": {
     "email": "Email",

@@ -37,10 +37,10 @@
   "certifications": {
     "title": "Certificazioni",
     "description": "Verificate, aggiornate e guadagnate sul campo. Ogni badge rimanda alla sua credenziale pubblica.",
-    "verified": "VERIFICATA",
     "issued": "Rilasciata nel {{year}}",
     "verify": "Verifica",
-    "verifyLabel": "Verifica la credenziale {{name}}"
+    "verifyLabel": "Verifica la credenziale {{name}}",
+    "all": "Tutte le credenziali su Credly"
   },
   "contact": {
     "email": "Email",
