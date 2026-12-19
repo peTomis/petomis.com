@@ -4,9 +4,6 @@ import Image, { type StaticImageData } from "next/image"
 // Config
 import { projectWebsites } from "@/config/site"
 
-// Data
-import { ProjectColor } from "@/data/projectColors"
-
 // Company / tech icons
 import MetchLogo from "@/ui/icons/companies/metch"
 import BinderlyLogo from "@/ui/icons/companies/binderly"
@@ -34,7 +31,6 @@ import metchImage from "@public/images/metch-bg.png"
 import binderlyImage from "@public/images/binderly-bg.jpg"
 import anubidigitalBg from "@public/images/anubidigital-bg.png"
 import anubidigitalLogo from "@public/images/anubidigital-logo.svg"
-import anubidigitalLogoBlack from "@public/images/anubidigital-logo-black.svg"
 import pienissimoBg from "@public/images/pienissimo-bg.webp"
 import pienissimoLogo from "@public/images/pienissimo-logo.webp"
 
@@ -61,17 +57,14 @@ interface ProjectCollaborator {
 export interface Project {
   /** Stable identity, independent of display name, translation and order. */
   id: string
-  /** Card background image, shown over the brand `color`. */
+  /** The planet's surface: a photo, shown in deep-blue monochrome. */
   background: StaticImageData
   name: string
-  /** Project logo (details modal, and the card unless `logo` is set). */
-  title: React.JSX.Element
-  /** Card-only logo, when the card background needs a different variant. */
-  logo?: React.JSX.Element
+  /** The logo in white, drawn on the planet. It names the project. */
+  logo: React.JSX.Element
   description: string
   role?: string
   period?: string
-  color: ProjectColor
   tasks?: ProjectTask[]
   website: string
   github?: string
@@ -90,9 +83,7 @@ export interface ProjectStatic {
   id: Project["id"]
   name: string
   background: StaticImageData
-  title: React.JSX.Element
-  logo?: React.JSX.Element
-  color: ProjectColor
+  logo: React.JSX.Element
   website: string
   github?: string
   collaborators: ProjectCollaborator[]
@@ -174,8 +165,11 @@ const binderly: ProjectStatic = {
   id: "binderly",
   name: "Binderly",
   background: binderlyImage,
-  title: <BinderlyLogo size={48} tone="dark" />,
-  color: ProjectColor.BINDERLY,
+  logo: (
+    <span role="img" aria-label="Binderly" className="inline-flex">
+      <BinderlyLogo size={40} tone="dark" />
+    </span>
+  ),
   website: projectWebsites.binderly,
   github: "https://github.com/peTomis/collection-manager",
   collaborators: [],
@@ -189,22 +183,18 @@ const pienissimo: ProjectStatic = {
   id: "pienissimo",
   name: "Pienissimo",
   background: pienissimoBg,
-  title: (
-    <div className="w-[160px]">
-      <span className="sr-only">Pienissimo</span>
-      <Image
-        src={pienissimoLogo}
-        // Fixed CSS size matching the attributes: the image ratio gives
-        // 24.6px at 160px wide, and Next warns when the rendered height
-        // drifts from the height attribute.
-        className="object-cover -z-10 w-[160px] h-6"
-        alt="Pienissimo Logo"
-        width={160}
-        height={24}
-      />
-    </div>
+  logo: (
+    <Image
+      src={pienissimoLogo}
+      // Fixed CSS size matching the attributes: the image ratio gives
+      // 24.6px at 160px wide, and Next warns when the rendered height
+      // drifts from the height attribute.
+      className="object-cover w-[160px] max-w-none h-6 brightness-0 invert"
+      alt="Pienissimo"
+      width={160}
+      height={24}
+    />
   ),
-  color: ProjectColor.PIENISSIMO,
   website: projectWebsites.pienissimo,
   collaborators: [],
   employee: true,
@@ -235,13 +225,11 @@ const metch: ProjectStatic = {
   id: "metch",
   name: "Metch",
   background: metchImage,
-  title: (
-    <div className="w-[160px]">
-      <span className="sr-only">Metch</span>
-      <MetchLogo />
-    </div>
+  logo: (
+    <span role="img" aria-label="Metch" className="block w-[160px]">
+      <MetchLogo tone="light" />
+    </span>
   ),
-  color: ProjectColor.RED,
   website: projectWebsites.metch,
   collaborators: [
     {
@@ -260,31 +248,14 @@ const anubidigital: ProjectStatic = {
   id: "anubidigital",
   name: "Anubi Digital",
   background: anubidigitalBg,
-  title: (
-    <div className="w-[160px]">
-      <span className="sr-only">Anubi Digital</span>
-      <Image
-        src={anubidigitalLogo}
-        className="object-cover -z-10"
-        alt="Anubi Digital Logo"
-        width={160}
-      />
-    </div>
-  ),
-  // "digital" in black on the card's lighter background; the modal's darker
-  // red keeps the original red wordmark (`title`).
   logo: (
-    <div className="w-[160px]">
-      <span className="sr-only">Anubi Digital</span>
-      <Image
-        src={anubidigitalLogoBlack}
-        className="object-cover"
-        alt="Anubi Digital Logo"
-        width={160}
-      />
-    </div>
+    <Image
+      src={anubidigitalLogo}
+      className="w-[160px] max-w-none h-auto brightness-0 invert"
+      alt="Anubi Digital"
+      width={160}
+    />
   ),
-  color: ProjectColor.ANUBIDIGITAL,
   website: projectWebsites.anubidigital,
   collaborators: [],
   employee: true,

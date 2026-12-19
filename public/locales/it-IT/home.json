@@ -65,14 +65,12 @@
     "linksLabel": "Altri modi per contattarmi"
   },
   "projects": {
-    "title": "Lavori selezionati",
-    "description": "I migliori progetti su cui lavoro/ho lavorato.",
+    "title": "Lavori",
     "visit": "Visita il sito",
     "details": "Dettagli",
     "detailsLabel": "Mostra i dettagli su {{name}}",
     "visitLabel": "Visita il sito di {{name}}",
-    "with": "con",
-    "moreTools": "+{{count}} altri"
+    "with": "con"
   },
   "mailPanel": {
     "title": "Scrivimi una email",

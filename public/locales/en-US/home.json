@@ -65,14 +65,12 @@
     "linksLabel": "Other ways to reach me"
   },
   "projects": {
-    "title": "Selected work",
-    "description": "The best projects I work/have worked on.",
+    "title": "Work",
     "visit": "Visit site",
     "details": "Details",
     "detailsLabel": "Show details about {{name}}",
     "visitLabel": "Visit the {{name}} website",
-    "with": "with",
-    "moreTools": "+{{count}} more"
+    "with": "with"
   },
   "mailPanel": {
     "title": "Write me an email",

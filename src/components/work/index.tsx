@@ -1,0 +1,86 @@
+// External Imports
+import { useState } from "react"
+
+// Components
+import WorkCard from "./components/work-card"
+import WorkDetails from "./components/work-details"
+
+// Hooks
+import { useTranslation } from "next-i18next/pages"
+import { type Project, useProjects } from "@/hooks/useProjects"
+
+// Atoms
+import SectionDivider from "@/ui/atoms/section-divider"
+
+// Utils
+import { WebsiteSection } from "@/utils"
+import { cn } from "@/utils/cn"
+
+// Phones read the worlds in data order; the two columns take them in turn.
+const ORDER = ["order-1", "order-2", "order-3", "order-4"]
+
+/**
+ * Work: worlds in two columns. The right column sinks, and the title fills
+ * the space it leaves. The first row's worlds are larger, and each column
+ * keeps its planets on its outer side. Phones stack them in one column,
+ * alternating sides.
+ */
+const Work = () => {
+  const [selectedProjectId, setSelectedProjectId] = useState<
+    Project["id"] | undefined
+  >(undefined)
+  const projects = useProjects()
+  // Resolve from current translations instead of retaining an old snapshot.
+  const selectedProject = projects.find((project) => project.id === selectedProjectId)
+  const { t } = useTranslation("home")
+
+  const card = (project: Project, index: number) => (
+    <div key={project.id} className={cn(ORDER[index], "split:order-none")}>
+      <WorkCard
+        project={project}
+        size={index < 2 ? "large" : "small"}
+        side={index % 2 === 0 ? "left" : "right"}
+        onOpenDetails={() => setSelectedProjectId(project.id)}
+      />
+    </div>
+  )
+  const columns = [0, 1].map((column) =>
+    projects
+      .map((project, index) => ({ project, index }))
+      .filter(({ index }) => index % 2 === column)
+  )
+
+  return (
+    <section
+      id={WebsiteSection.WORK}
+      aria-labelledby="work-title"
+      className="relative pb-[72px] split:pt-[140px] split:pb-0"
+    >
+      <SectionDivider />
+      <div className="grid gap-y-14 w-full max-w-[1200px] mx-auto px-[22px] split:grid-cols-2 split:grid-rows-[auto_1fr] split:gap-x-14 split:gap-y-0 split:px-8">
+        <div className="text-center split:col-start-2 split:row-start-1 split:pt-[30px] split:pb-[118px]">
+          <h2
+            id="work-title"
+            className="m-0 font-extralight text-[46px] leading-[1.05] tracking-[-.03em] text-ink split:text-[48px]"
+          >
+            {t("projects.title")}
+          </h2>
+        </div>
+        <div className="contents split:grid split:gap-y-[72px] split:col-start-1 split:row-start-1 split:row-span-2">
+          {columns[0].map(({ project, index }) => card(project, index))}
+        </div>
+        <div className="contents split:grid split:gap-y-[72px] split:col-start-2 split:row-start-2">
+          {columns[1].map(({ project, index }) => card(project, index))}
+        </div>
+      </div>
+      {selectedProject && (
+        <WorkDetails
+          onClose={() => setSelectedProjectId(undefined)}
+          project={selectedProject}
+        />
+      )}
+    </section>
+  )
+}
+
+export default Work

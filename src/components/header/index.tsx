@@ -36,7 +36,7 @@ const Header = ({ language }: Props) => {
     ...(certifications.length > 0
       ? [{ id: WebsiteSection.CERTIFICATIONS, label: t("sections.certifications") }]
       : []),
-    { id: WebsiteSection.PROJECTS, label: t("sections.projects") },
+    { id: WebsiteSection.WORK, label: t("sections.projects") },
     { id: WebsiteSection.CONTACT, label: t("sections.contact") },
   ]
 

@@ -11,6 +11,9 @@ import { externalLinks } from "@/config/site"
 // Data
 import { certifications } from "@/data/certifications"
 
+// Atoms
+import SectionDivider from "@/ui/atoms/section-divider"
+
 // Utils
 import { WebsiteSection, sectionContainer } from "@/utils"
 
@@ -46,8 +49,9 @@ const Certifications = () => {
     <section
       id={WebsiteSection.CERTIFICATIONS}
       aria-labelledby="certifications-title"
-      className="relative pt-[72px] pb-[72px] split:pt-28 split:pb-0"
+      className="relative pb-[72px] split:pt-28 split:pb-0"
     >
+      <SectionDivider />
       <div className={`${sectionContainer} split:grid split:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] split:gap-[72px] split:items-center`}>
         <div className="text-center split:text-left">
           <h2

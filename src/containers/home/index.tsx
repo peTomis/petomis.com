@@ -8,7 +8,7 @@ import Hero from "@/components/hero"
 import About from "@/components/about"
 import Contact from "@/components/contact"
 import Footer from "@/components/footer"
-import Projects from "@/components/projects"
+import Work from "@/components/work"
 
 // Molecules
 import HomePageContainer from "@/ui/molecules/home-page-container"
@@ -25,7 +25,7 @@ const HomeContainer = () => {
     <HomePageContainer>
       <Hero header={<Header language={languageState} />} />
       <About />
-      <Projects />
+      <Work />
       <Contact />
       <Footer language={languageState} />
       <MailShortcut visible={isMailShortcutVisible} />

@@ -6,7 +6,7 @@ export const WebsiteSection = {
   TOP: "top",
   ABOUT: "about",
   CERTIFICATIONS: "certifications",
-  PROJECTS: "work",
+  WORK: "work",
   CONTACT: "contact",
 } as const
 
@@ -18,7 +18,7 @@ export type WebsiteSection = (typeof WebsiteSection)[keyof typeof WebsiteSection
  */
 const NUMBERED_SECTIONS: WebsiteSection[] = [
   WebsiteSection.ABOUT,
-  WebsiteSection.PROJECTS,
+  WebsiteSection.WORK,
   WebsiteSection.CONTACT,
 ]
 

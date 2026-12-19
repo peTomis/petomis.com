@@ -29,7 +29,7 @@ const Hero = ({ header }: Props) => {
 
   const links = (
     <>
-      <a href={`#${WebsiteSection.PROJECTS}`} className="trail trail-lead">
+      <a href={`#${WebsiteSection.WORK}`} className="trail trail-lead">
         {t("welcome.viewWork")}
       </a>
       <a href={`#${WebsiteSection.CONTACT}`} className="trail trail-soft">
