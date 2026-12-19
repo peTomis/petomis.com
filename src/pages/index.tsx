@@ -29,7 +29,8 @@ const Home: NextPage = () => {
         jobTitle: t("welcome.job"),
         description,
         url: pageUrl.en,
-        image: `${siteUrl}/images/profile_picture.png`,
+        // The square logo, as in the app icons: the site has no photo.
+        image: `${siteUrl}/web-app-manifest-512x512.png`,
         email: `mailto:${contactEmail}`,
         sameAs: Object.values(externalLinks),
       },
