@@ -1,5 +1,5 @@
 // External libraries
-import React, { useReducer, useState } from "react"
+import { useState, type FormEvent } from "react"
 import { useForm } from "@formspree/react"
 
 // Hooks
@@ -57,84 +57,50 @@ const contactLinks = [
   },
 ]
 
-type State = {
-  name: string
-  email: string
-  message: string
-  errors: {
-    name: boolean
-    email: boolean
-    message: boolean
-  }
-}
-
-type Action =
-  | { type: "setName"; payload: string }
-  | { type: "setEmail"; payload: string }
-  | { type: "setMessage"; payload: string }
-  | {
-      type: "setErrors"
-      payload: { name: boolean; email: boolean; message: boolean }
-    }
+type Field = "name" | "email" | "message"
+type Fields = Record<Field, string>
+type Errors = Record<Field, boolean>
 
 const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/
 // Unicode-aware so accented/international names (e.g. "Giosuè", "O'Brien") validate.
 const nameRegex = /^[\p{L}\s'-]*$/u
 
-const isValidEmail = (value: string) =>
-  emailRegex.test(value) && value.length > 0
-const isValidName = (value: string) => nameRegex.test(value.trim()) && value.trim().length > 0
-const isValidMessage = (value: string) => value.trim().length > 0
-
-const initialState = {
-  name: "",
-  email: "",
-  message: "",
-  errors: { name: false, email: false, message: false },
+const validators: Record<Field, (value: string) => boolean> = {
+  name: (value) => nameRegex.test(value.trim()) && value.trim().length > 0,
+  email: (value) => emailRegex.test(value),
+  message: (value) => value.trim().length > 0,
 }
 
-const reducer = (state: State, action: Action) => {
-  switch (action.type) {
-    case "setName":
-      return { ...state, name: action.payload }
-    case "setEmail":
-      return { ...state, email: action.payload }
-    case "setMessage":
-      return { ...state, message: action.payload }
-    case "setErrors":
-      return { ...state, errors: action.payload }
-    default:
-      return state
-  }
-}
+const emptyFields: Fields = { name: "", email: "", message: "" }
+const noErrors: Errors = { name: false, email: false, message: false }
 
 const GetInTouch = () => {
-  const [state, dispatch] = useReducer(reducer, initialState)
-  const { name, email, message, errors } = state
+  const [fields, setFields] = useState(emptyFields)
+  const [errors, setErrors] = useState(noErrors)
+  const setField = (field: Field) => (value: string) =>
+    setFields((previous) => ({ ...previous, [field]: value }))
   const { t } = useTranslation("home")
   const [formState, submitEmail] = useForm("xbjvjwln")
   const [honeypot, setHoneypot] = useState("")
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
 
-    const newErrors = {
-      name: !isValidName(name),
-      email: !isValidEmail(email),
-      message: !isValidMessage(message),
+    const newErrors: Errors = {
+      name: !validators.name(fields.name),
+      email: !validators.email(fields.email),
+      message: !validators.message(fields.message),
     }
-    dispatch({ type: "setErrors", payload: newErrors })
-    if (newErrors.name || newErrors.email || newErrors.message) {
-      return
-    }
+    setErrors(newErrors)
+    if (Object.values(newErrors).some(Boolean)) return
 
     // Network and server failures come back in formState.errors: the
     // Formspree client never throws. The honeypot is forwarded so Formspree
     // can filter submissions server-side.
     await submitEmail({
-      name: name.trim(),
-      email,
-      message,
+      name: fields.name.trim(),
+      email: fields.email,
+      message: fields.message,
       _gotcha: honeypot,
     })
   }
@@ -232,7 +198,7 @@ const GetInTouch = () => {
                   error={errors.name}
                   errorMessage={t("contact.errors.name")}
                   label={t("contact.name")}
-                  onChange={(s) => dispatch({ type: "setName", payload: s })}
+                  onChange={setField("name")}
                   placeholder={t("contact.namePlaceholder")}
                   autoComplete="name"
                   maxLength={100}
@@ -242,7 +208,7 @@ const GetInTouch = () => {
                   error={errors.email}
                   errorMessage={t("contact.errors.email")}
                   label={t("contact.email")}
-                  onChange={(s) => dispatch({ type: "setEmail", payload: s })}
+                  onChange={setField("email")}
                   placeholder={t("contact.emailPlaceholder")}
                   type="email"
                   autoComplete="email"
@@ -254,7 +220,7 @@ const GetInTouch = () => {
                 error={errors.message}
                 errorMessage={t("contact.errors.message")}
                 label={t("contact.message")}
-                onChange={(s) => dispatch({ type: "setMessage", payload: s })}
+                onChange={setField("message")}
                 placeholder={t("contact.messagePlaceholder")}
                 type="area"
                 maxLength={2000}
