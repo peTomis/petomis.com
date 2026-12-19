@@ -32,7 +32,7 @@ import binderlyImage from "@public/images/binderly-bg.jpg"
 import anubidigitalBg from "@public/images/anubidigital-bg.png"
 import anubidigitalLogo from "@public/images/anubidigital-logo.svg"
 import pienissimoBg from "@public/images/pienissimo-bg.webp"
-import pienissimoLogo from "@public/images/pienissimo-logo.webp"
+import pienissimoLogo from "@public/images/pienissimo-logo.png"
 
 export interface ProjectTask {
   title: string
@@ -187,12 +187,12 @@ const pienissimo: ProjectStatic = {
     <Image
       src={pienissimoLogo}
       // Fixed CSS size matching the attributes: the image ratio gives
-      // 24.6px at 160px wide, and Next warns when the rendered height
+      // 18.1px at 160px wide, and Next warns when the rendered height
       // drifts from the height attribute.
-      className="object-cover w-[160px] max-w-none h-6 brightness-0 invert"
+      className="object-cover w-[160px] max-w-none h-[18px] brightness-0 invert"
       alt="Pienissimo"
       width={160}
-      height={24}
+      height={18}
     />
   ),
   website: projectWebsites.pienissimo,
