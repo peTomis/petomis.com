@@ -6,6 +6,10 @@
  * Keeping them here as typed constants gives autocomplete and type-safety.
  */
 
+/** Public origin, without a trailing slash. public/robots.txt and
+ * public/sitemap.xml repeat it: tests/site-urls.test.cjs checks they agree. */
+export const siteUrl = "https://www.petomis.com"
+
 export const contactEmail = "giuseppe@petomis.com"
 
 export const externalLinks = {

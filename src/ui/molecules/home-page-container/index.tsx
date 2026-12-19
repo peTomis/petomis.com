@@ -27,7 +27,7 @@ const HomePageContainer: React.FC<Props> = ({ children }) => {
           background, so this corner glow would meet it in a hard edge. */}
       <div
         aria-hidden="true"
-        className="fixed inset-0 pointer-events-none z-[-1] hidden min-[561px]:block"
+        className="fixed inset-0 pointer-events-none z-[-1] hidden sm:block"
         style={{
           background:
             "radial-gradient(700px 500px at 88% 88%, rgba(30,167,255,.06), transparent 55%)",

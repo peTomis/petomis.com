@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 
 // Hooks
-import { useTranslations } from "@/hooks/useTranslations"
+import { useTranslation } from "next-i18next/pages"
 import useRevealOnScroll from "@/hooks/useRevealOnScroll"
 
 const COUNT_DURATION = 1400
@@ -19,21 +19,25 @@ interface Props {
  * scrolls into view. Renders the final value when there's nothing to animate.
  */
 const StatCard = ({ value, prefix = "", suffix, label, context }: Props) => {
-  const { t } = useTranslations("home")
+  const { t } = useTranslation("home")
   const isComingSoon = value === 0
   const { ref, state } = useRevealOnScroll<HTMLDivElement>()
-  const [count, setCount] = useState(value)
+  // Animation progress, 0 to 1. Only read while the tile is waiting or
+  // revealed: a static tile shows the final value straight away.
+  const [progress, setProgress] = useState(0)
+  const count =
+    state === "static"
+      ? value
+      : Math.round(value * (1 - Math.pow(1 - progress, 3)))
 
   useEffect(() => {
-    if (value === 0) return
-    if (state === "waiting") setCount(0)
-    if (state !== "revealed") return
+    if (value === 0 || state !== "revealed") return
 
     let raf = 0
     const start = performance.now()
     const step = (now: number) => {
       const t = Math.min(1, (now - start) / COUNT_DURATION)
-      setCount(Math.round(value * (1 - Math.pow(1 - t, 3))))
+      setProgress(t)
       if (t < 1) raf = requestAnimationFrame(step)
     }
     raf = requestAnimationFrame(step)

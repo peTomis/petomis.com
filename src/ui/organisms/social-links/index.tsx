@@ -1,5 +1,5 @@
 // Hooks
-import { useTranslations } from "@/hooks/useTranslations"
+import { useTranslation } from "next-i18next/pages"
 
 // Icons
 import GitHub from "@/ui/icons/social/github"
@@ -19,7 +19,7 @@ interface Props {
 
 /** Round social icon links (GitHub, LinkedIn), in a glass pill unless `bare`. */
 const SocialLinks = ({ label, bare, className }: Props) => {
-  const { t } = useTranslations("common")
+  const { t } = useTranslation("common")
 
   const links = [
     {

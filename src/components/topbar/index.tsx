@@ -3,7 +3,7 @@ import Brand from "./components/brand"
 import SectionNav from "./components/section-nav"
 
 // Hooks
-import { useTranslations } from "@/hooks/useTranslations"
+import { useTranslation } from "next-i18next/pages"
 
 // Molecules
 import TopBarContainer from "@/ui/molecules/topbar-container"
@@ -17,7 +17,7 @@ import SocialLinks from "@/ui/organisms/social-links"
  * links show, centred.
  */
 const TopBar = () => {
-  const { t } = useTranslations("common")
+  const { t } = useTranslation("common")
 
   return (
     <TopBarContainer>

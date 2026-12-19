@@ -1,5 +1,5 @@
 // Hooks
-import { useTranslations } from "@/hooks/useTranslations"
+import { useTranslation } from "next-i18next/pages"
 
 // Data
 import type { Certification } from "@/data/certifications"
@@ -14,7 +14,7 @@ const HEXAGON = "polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)"
  * hexagon badge medallion, "verified" pill, and verify link.
  */
 const CertificationCard = ({ code, name, issuer, year, url, image }: Certification) => {
-  const { t } = useTranslations("home")
+  const { t } = useTranslation("home")
 
   return (
     <article
@@ -102,7 +102,7 @@ const CertificationCard = ({ code, name, issuer, year, url, image }: Certificati
         aria-label={t("certifications.verifyLabel", {
           name,
           interpolation: { escapeValue: false },
-        }) as string}
+        })}
         className="relative z-[1] inline-flex items-center gap-1.5 mt-auto text-[13px] font-semibold text-night transition-[gap] duration-[250ms] hover:gap-2.5"
       >
         {t("certifications.verify")}

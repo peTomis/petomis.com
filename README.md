@@ -1,20 +1,20 @@
 # petomis.com
 
 Giuseppe Tomis’s personal portfolio, built with Next.js, React, TypeScript, and Tailwind CSS.
-Features a responsive project grid, work experience details, and an animated terminal interface.
+Features a hero that shows a product with the code running underneath it, a responsive project grid and work experience details.
 Available in English and Italian, with a Formspree contact form and links to professional profiles.
 
 ## Features
 
-- **Introduction and background:** a hero with an animated terminal, a short professional introduction, and an About section with summary statistics.
+- **Introduction and background:** a hero with a mock product screen and a glass lens that drifts over it, revealing the API calls, queries and infrastructure underneath; a short professional introduction; and an About section with summary statistics.
 - **Selected work:** a responsive grid of project cards with descriptions, technology tags, collaborators, and website or GitHub links where available. The current selection includes Binderly, Pienissimo, Metch, and Anubi Digital.
 - **Work experience details:** employment cards open a modal with the role, period, responsibilities, and technology stack. The dialog supports keyboard navigation, Escape to close, and focus restoration.
 - **English and Italian:** translated page content and project descriptions, a language switch, localized routes, and a language preference saved in the browser.
 - **Contact:** a Formspree form with name, email, and message validation, a spam honeypot, and submission feedback, alongside email, GitHub, and LinkedIn links.
-- **Visual design:** a dark interface with glass effects, blue accents, a canvas particle background, animated terminal typing, text effects, and scroll reveals. The terminal, particle field, and scrambled text account for reduced-motion preferences.
+- **Visual design:** a dark interface with glass effects, blue accents, a canvas particle background, the hero lens, text effects, and scroll reveals. The lens, particle field, scrambled text and reveals account for reduced-motion preferences.
 - **Search and sharing metadata:** localized titles and descriptions, canonical and alternate language links, Open Graph and Twitter cards, and Person/WebSite structured data.
 
-The homepage renders Hero, About, Projects, and Contact sections. Certification components and placeholder data exist in the repository but are not currently rendered on the homepage.
+The homepage renders Hero, About, Projects, and Contact sections. Certification components exist in the repository but are not rendered on the homepage until there is a real certification to list in `src/data/certifications.ts`.
 
 ## Stack
 
@@ -30,7 +30,12 @@ yarn install
 yarn dev
 ```
 
-Available checks: `yarn type-check`, `yarn lint`, `yarn test`, and `yarn ts-prune`. `yarn ci` runs them in sequence.
+Available checks: `yarn type-check`, `yarn lint` (no warnings allowed), `yarn test`, and
+`yarn knip` (unused files, exports and dependencies; configured in `knip.jsonc`).
+`yarn ci` runs them in sequence. GitHub Actions (`.github/workflows/ci.yml`) runs
+`yarn ci`, a check build with Turbopack (`yarn build:turbopack`: `next dev` uses
+Turbopack, production uses webpack), the production build and the browser tests on
+every push to `main` and on every pull request.
 
 For production, use `yarn build` followed by `yarn start`.
 
@@ -39,6 +44,22 @@ Browser regression tests for the project details dialog run with
 `yarn playwright install chromium`. The tests start their own server on port 3100
 and cover keyboard focus, background isolation, dismissal and scroll restoration
 at desktop and mobile viewport sizes.
+
+## Commit messages
+
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/):
+`type(scope): subject`, with the scope optional and in parentheses.
+
+```
+feat(hero): new animation
+fix(a11y): remove duplicate contact heading
+chore: next update
+```
+
+Types: `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`,
+`style`, `test`. `feat[ui]: ...` (square brackets) is rejected. `yarn install`
+sets up a `commit-msg` hook (husky) that checks each message with commitlint
+(`commitlint.config.mjs`); CI checks the commits of every push and pull request too.
 
 ## Content and configuration
 
@@ -49,6 +70,15 @@ at desktop and mobile viewport sizes.
 - `src/config/site.ts`: contact address, profile links, and project URLs.
 - `src/components/contact/index.tsx`: contact form and Formspree integration.
 - `src/pages/index.tsx`: homepage metadata and static translation loading.
+
+## Email signature images
+
+The email signature loads its images from their static URLs,
+`https://www.petomis.com/images/<name>` (profile pictures, contact icons and
+logos in `public/images/`). No code imports them, so keep their names and
+paths: `tests/signature-images.test.cjs` lists them and fails if one is
+renamed or deleted. Never point the signature at `/_next/...` URLs: those
+change between builds.
 
 ## Contact form spam protection
 
@@ -65,9 +95,11 @@ See the [Formspree honeypot documentation](https://help.formspree.io/articles/bu
 
 ## Security headers
 
-`customHttp.yml` applies security headers at the Amplify CDN; `next.config.mjs`
-applies the same production values when running Next.js directly. Keep them aligned.
-The CSP permits same-origin scripts, Google Fonts and AJAX requests to Formspree.
+The headers are defined once, in `security-headers.mjs`, which `next.config.mjs`
+uses when running Next.js directly. `customHttp.yml` applies them at the Amplify
+CDN and must repeat the production values: `yarn test` fails when the two differ.
+The CSP permits same-origin scripts and fonts (self-hosted with `next/font`) and
+AJAX requests to Formspree.
 Inline styles are allowed for animations, but inline executable scripts and framing
 are blocked. If an embedded CAPTCHA is added, explicitly allow its required
 script, frame and connection origins before enabling it.

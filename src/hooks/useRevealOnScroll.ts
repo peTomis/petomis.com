@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react"
  * - `waiting`: mounted below the fold; hidden until it scrolls into view.
  * - `revealed`: scrolled into view; play the entrance animation.
  */
-export type RevealState = "static" | "waiting" | "revealed"
+type RevealState = "static" | "waiting" | "revealed"
 
 /**
  * Tracks when an element first scrolls into view, for scroll-triggered

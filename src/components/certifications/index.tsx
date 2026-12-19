@@ -2,7 +2,7 @@
 import CertificationCard from "./components/certification-card"
 
 // Hooks
-import { useTranslations } from "@/hooks/useTranslations"
+import { useTranslation } from "next-i18next/pages"
 
 // Data
 import { certifications } from "@/data/certifications"
@@ -17,13 +17,15 @@ import SectionHeader from "@/ui/molecules/section-header"
 import { WebsiteSection, sectionContainer, sectionNumber } from "@/utils"
 
 const Certifications = () => {
-  const { t } = useTranslations("home")
+  const { t } = useTranslation("home")
+
+  if (certifications.length === 0) return null
 
   return (
     <section
       id={WebsiteSection.EXPERIENCE}
       aria-labelledby="experience-title"
-      className="relative w-full my-12 min-[561px]:my-20 py-16 min-[561px]:py-[90px] font-manrope scroll-mt-24 bg-electric"
+      className="relative w-full my-12 sm:my-20 py-16 sm:py-[90px] font-manrope scroll-mt-24 bg-electric"
     >
       <div className={sectionContainer}>
         <SectionHeader

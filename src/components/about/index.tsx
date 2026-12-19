@@ -2,7 +2,7 @@
 import StatCard from "./components/stat-card"
 
 // Hooks
-import { useTranslations } from "@/hooks/useTranslations"
+import { useTranslation } from "next-i18next/pages"
 
 // Data
 import { aboutStats } from "@/data/about"
@@ -18,7 +18,7 @@ import { WebsiteSection, sectionContainer, sectionNumber } from "@/utils"
 import { cn } from "@/utils/cn"
 
 const About = () => {
-  const { t } = useTranslations("home")
+  const { t } = useTranslation("home")
 
   return (
     <section
@@ -26,7 +26,7 @@ const About = () => {
       aria-labelledby="about-title"
       className={cn(
         sectionContainer,
-        "relative py-16 min-[561px]:py-[90px] font-manrope scroll-mt-24"
+        "relative py-16 sm:py-[90px] font-manrope scroll-mt-24"
       )}
     >
       <SectionHeader
@@ -54,7 +54,7 @@ const About = () => {
         </Reveal>
         <Reveal
           delay={0.16}
-          className="grid grid-cols-2 gap-3 min-[561px]:gap-4"
+          className="grid grid-cols-2 gap-3 sm:gap-4"
         >
           {aboutStats.map(({ value, prefix, suffix, key }) => (
             <StatCard

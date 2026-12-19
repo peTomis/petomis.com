@@ -1,5 +1,17 @@
 const plugin = require("tailwindcss/plugin")
 
+// Breakpoints, smallest first (Tailwind orders its media queries by this
+// object). `wide` is also where the two-column `split` layout starts.
+const screens = {
+  // Phones end here: more side padding, larger type and spacing.
+  sm: "561px",
+  // The top bar shows its section links.
+  md: "768px",
+  wide: "901px",
+  // The top bar shows the brand name next to the links.
+  lg: "1024px",
+}
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
@@ -96,15 +108,12 @@ module.exports = {
       },
     },
     fontFamily: {
-      grotesk: ["Space Grotesk", "sans-serif"],
-      manrope: ["Manrope", "system-ui", "sans-serif"],
-      mono: ["JetBrains Mono", "monospace"],
+      // Variables set by next/font in src/pages/_app.tsx (self-hosted).
+      grotesk: ["var(--font-grotesk)", "sans-serif"],
+      manrope: ["var(--font-manrope)", "system-ui", "sans-serif"],
+      mono: ["var(--font-mono)", "monospace"],
     },
-    screens: {
-      sm: "640px",
-      md: "768px",
-      lg: "1024px",
-    },
+    screens,
   },
   plugins: [
     // Multi-column layouts: wide AND landscape. Any portrait viewport
@@ -112,7 +121,7 @@ module.exports = {
     plugin(({ addVariant }) => {
       addVariant(
         "split",
-        "@media (min-width: 901px) and (orientation: landscape)"
+        `@media (min-width: ${screens.wide}) and (orientation: landscape)`
       )
     }),
   ],

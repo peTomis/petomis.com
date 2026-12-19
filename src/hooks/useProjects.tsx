@@ -1,15 +1,10 @@
 // Hooks
-import { useTranslations } from "./useTranslations"
+import { useTranslation } from "next-i18next/pages"
 
 // Data
 import { projectsData, type Project, type ProjectTask } from "@/data/projects"
 
-export type {
-  Project,
-  ProjectTask,
-  ProjectTool,
-  ProjectCollaborator,
-} from "@/data/projects"
+export type { Project } from "@/data/projects"
 
 /**
  * Returns the projects shown in the projects section, with every user-facing string
@@ -17,7 +12,7 @@ export type {
  * lives in `@/data/projects`.
  */
 export function useProjects(): Project[] {
-  const { t } = useTranslations("jobs")
+  const { t } = useTranslation("jobs")
 
   return projectsData.map((project) => {
     const tasks: ProjectTask[] = project.taskKeys.map((key) => ({

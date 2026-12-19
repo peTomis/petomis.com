@@ -2,17 +2,19 @@ import { fetchTranslations } from "@/modules/translations/fetch"
 import type { GetStaticProps, NextPage } from "next"
 import Head from "next/head"
 import { useRouter } from "next/router"
-import { useTranslations } from "@/hooks/useTranslations"
+import { useTranslation } from "next-i18next/pages"
 import HomeContainer from "@/containers/home"
-import { contactEmail, externalLinks } from "@/config/site"
+import { contactEmail, externalLinks, siteUrl } from "@/config/site"
 
-const siteUrl = "https://www.petomis.com/"
+// Absolute URLs of the two localized pages.
+const pageUrl = { en: `${siteUrl}/`, it: `${siteUrl}/it-IT` }
+const ogImageUrl = `${siteUrl}/images/og-image.jpg`
 
 const Home: NextPage = () => {
-  const { t } = useTranslations("home")
+  const { t } = useTranslation("home")
   const { locale } = useRouter()
   const isItalian = locale === "it-IT"
-  const canonicalUrl = `https://www.petomis.com${isItalian ? "/it-IT" : "/"}`
+  const canonicalUrl = isItalian ? pageUrl.it : pageUrl.en
   const title = t("title")
   const description = t("description")
   // Structured data so search engines can tie the name to the site and profiles
@@ -21,22 +23,22 @@ const Home: NextPage = () => {
     "@graph": [
       {
         "@type": "Person",
-        "@id": `${siteUrl}#person`,
+        "@id": `${pageUrl.en}#person`,
         name: t("welcome.name"),
         jobTitle: t("welcome.job"),
         description,
-        url: siteUrl,
-        image: `${siteUrl}images/me.png`,
+        url: pageUrl.en,
+        image: `${siteUrl}/images/me.png`,
         email: `mailto:${contactEmail}`,
         sameAs: Object.values(externalLinks),
       },
       {
         "@type": "WebSite",
-        "@id": `${siteUrl}#website`,
+        "@id": `${pageUrl.en}#website`,
         name: "Petomis",
-        url: siteUrl,
+        url: pageUrl.en,
         inLanguage: locale ?? "en-US",
-        publisher: { "@id": `${siteUrl}#person` },
+        publisher: { "@id": `${pageUrl.en}#person` },
       },
     ],
   }
@@ -47,9 +49,9 @@ const Home: NextPage = () => {
         <meta name="description" content={description} />
         <link rel="canonical" href={canonicalUrl} />
         {/* Language-only codes: "it-IT" would target Italy, so English searches from Italy got the Italian page */}
-        <link rel="alternate" hrefLang="en" href="https://www.petomis.com/" />
-        <link rel="alternate" hrefLang="it" href="https://www.petomis.com/it-IT" />
-        <link rel="alternate" hrefLang="x-default" href="https://www.petomis.com/" />
+        <link rel="alternate" hrefLang="en" href={pageUrl.en} />
+        <link rel="alternate" hrefLang="it" href={pageUrl.it} />
+        <link rel="alternate" hrefLang="x-default" href={pageUrl.en} />
         {/* Open Graph metadata */}
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
@@ -57,7 +59,7 @@ const Home: NextPage = () => {
         <meta property="og:site_name" content="Petomis" />
         <meta
           property="og:image"
-          content="https://www.petomis.com/images/sample.png"
+          content={ogImageUrl}
         />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -72,7 +74,7 @@ const Home: NextPage = () => {
         <meta name="twitter:description" content={description} />
         <meta
           name="twitter:image"
-          content="https://www.petomis.com/images/sample.png"
+          content={ogImageUrl}
         />
         <meta name="twitter:image:width" content="1200" />
         <meta name="twitter:image:height" content="630" />

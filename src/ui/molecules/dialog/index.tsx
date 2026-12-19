@@ -40,8 +40,7 @@ const Dialog = ({ children, labelledBy, onClose, className }: Props) => {
     <dialog
       ref={dialogRef}
       aria-labelledby={labelledBy}
-      aria-modal="true"
-      className="fixed inset-0 m-0 h-full w-full max-h-none max-w-none border-0 p-2 min-[561px]:p-6 bg-night/60 text-ink backdrop-blur-sm backdrop:bg-transparent open:flex items-center justify-center animate-fade-in"
+      className="fixed inset-0 m-0 h-full w-full max-h-none max-w-none border-0 p-2 sm:p-6 bg-night/60 text-ink backdrop-blur-sm backdrop:bg-transparent open:flex items-center justify-center animate-fade-in"
       onCancel={(event) => {
         // The parent owns the open state; let it unmount us on Escape.
         event.preventDefault()

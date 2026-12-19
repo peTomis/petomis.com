@@ -7,7 +7,7 @@ import Button from "@/ui/atoms/button"
 import { contactEmail } from "@/config/site"
 
 // Hooks
-import { useTranslations } from "@/hooks/useTranslations"
+import { useTranslation } from "next-i18next/pages"
 
 // Utils
 import { cn } from "@/utils/cn"
@@ -31,7 +31,7 @@ interface Props {
  * the accessibility tree while hidden.
  */
 const MailShortcut = ({ visible }: Props) => {
-  const { t } = useTranslations("home")
+  const { t } = useTranslation("home")
   const [open, setOpen] = useState(false)
   const [topic, setTopic] = useState<Topic>("project")
   const [copied, setCopied] = useState(false)
@@ -45,10 +45,13 @@ const MailShortcut = ({ visible }: Props) => {
   const subject = t(`mailPanel.topics.${topic}.subject`)
   const mailto = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}`
 
-  // Hidden while the contact section is on screen: close with it.
-  useEffect(() => {
+  // Hidden while the contact section is on screen: close with it. Adjusted
+  // during render (not in an effect) so the panel never paints open first.
+  const [wasVisible, setWasVisible] = useState(visible)
+  if (visible !== wasVisible) {
+    setWasVisible(visible)
     if (!visible) setOpen(false)
-  }, [visible])
+  }
 
   useEffect(() => {
     if (!open) return
@@ -95,7 +98,7 @@ const MailShortcut = ({ visible }: Props) => {
       aria-hidden={!visible}
       inert={!visible}
       className={cn(
-        "fixed z-[55] bottom-[18px] right-[18px] min-[561px]:bottom-[26px] min-[561px]:right-[26px] flex flex-col items-end gap-3 transition-[opacity,transform] duration-300",
+        "fixed z-[55] bottom-[18px] right-[18px] sm:bottom-[26px] sm:right-[26px] flex flex-col items-end gap-3 transition-[opacity,transform] duration-300",
         visible
           ? "opacity-100"
           : "opacity-0 translate-y-3 scale-90 pointer-events-none"

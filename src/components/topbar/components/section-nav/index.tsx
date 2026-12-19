@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef, useState } from "react"
 
 // Hooks
 import useActiveSection from "@/hooks/useActiveSection"
-import { useTranslations } from "@/hooks/useTranslations"
+import { useTranslation } from "next-i18next/pages"
 
 // Utils
 import { NUMBERED_SECTIONS, WebsiteSection } from "@/utils"
@@ -28,7 +28,7 @@ interface Props {
  * link of the section currently in view (scrollspy); none in the hero.
  */
 const SectionNav = ({ label, className }: Props) => {
-  const { t } = useTranslations("home")
+  const { t } = useTranslation("home")
   const active = useActiveSection(NUMBERED_SECTIONS)
   const navRef = useRef<HTMLElement>(null)
   const [pill, setPill] = useState<{ left: number; width: number } | null>(null)

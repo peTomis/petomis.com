@@ -33,26 +33,42 @@ const ParticleField = () => {
     const mouse = { x: -999, y: -999, active: false }
     let width = 0
     let height = 0
-    let squares: Square[] = []
+    const squares: Square[] = []
     let raf = 0
 
+    const createSquare = (): Square => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      size: 2 + Math.random() * 7,
+      vx: (Math.random() - 0.5) * 0.18,
+      vy: (Math.random() - 0.5) * 0.18,
+      alpha: 0.05 + Math.random() * 0.28,
+      twinkle: Math.random() * Math.PI * 2,
+    })
+
+    // Mobile browsers resize the viewport while scrolling (the address bar
+    // slides in and out). Existing squares are scaled to the new size, and
+    // only the difference in count is added or removed, so the field never
+    // jumps to a new random layout.
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const previousWidth = width
+      const previousHeight = height
       width = canvas.clientWidth
       height = canvas.clientHeight
       canvas.width = width * dpr
       canvas.height = height * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+
+      if (previousWidth > 0 && previousHeight > 0) {
+        for (const p of squares) {
+          p.x *= width / previousWidth
+          p.y *= height / previousHeight
+        }
+      }
       const count = Math.max(28, Math.floor((width * height) / 26000))
-      squares = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        size: 2 + Math.random() * 7,
-        vx: (Math.random() - 0.5) * 0.18,
-        vy: (Math.random() - 0.5) * 0.18,
-        alpha: 0.05 + Math.random() * 0.28,
-        twinkle: Math.random() * Math.PI * 2,
-      }))
+      if (squares.length > count) squares.length = count
+      while (squares.length < count) squares.push(createSquare())
     }
 
     const paint = (animate: boolean) => {

@@ -26,6 +26,10 @@ export function useLocalStorage(
   defaultValue: string
 ): [string, Dispatch<SetStateAction<string>>] {
   const [value, setValue] = useState<string>(() => {
+    // Server render: no visitor storage. (Recent Node versions define a
+    // global localStorage of their own, which must not be read here.)
+    if (typeof window === "undefined") return defaultValue
+
     let currentValue: string
 
     try {
@@ -45,7 +49,7 @@ export function useLocalStorage(
       if (typeof currentValue !== "string") {
         currentValue = defaultValue
       }
-    } catch (error) {
+    } catch {
       // If an error occurs (e.g., malformed JSON), use the defaultValue.
       currentValue = defaultValue
     }

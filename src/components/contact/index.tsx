@@ -3,7 +3,7 @@ import React, { useReducer, useState } from "react"
 import { useForm } from "@formspree/react"
 
 // Hooks
-import { useTranslations } from "@/hooks/useTranslations"
+import { useTranslation } from "next-i18next/pages"
 
 // Config
 import { contactEmail, externalLinks } from "@/config/site"
@@ -113,10 +113,9 @@ const reducer = (state: State, action: Action) => {
 const GetInTouch = () => {
   const [state, dispatch] = useReducer(reducer, initialState)
   const { name, email, message, errors } = state
-  const { t } = useTranslations("home")
+  const { t } = useTranslation("home")
   const [formState, submitEmail] = useForm("xbjvjwln")
   const [honeypot, setHoneypot] = useState("")
-  const [submitError, setSubmitError] = useState(false)
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -131,24 +130,22 @@ const GetInTouch = () => {
       return
     }
 
-    setSubmitError(false)
-    try {
-      // Forward the honeypot so Formspree can filter submissions server-side.
-      await submitEmail({
-        email,
-        message: "[" + name + "]" + message,
-        _gotcha: honeypot,
-      })
-    } catch {
-      setSubmitError(true)
-    }
+    // Network and server failures come back in formState.errors: the
+    // Formspree client never throws. The honeypot is forwarded so Formspree
+    // can filter submissions server-side.
+    await submitEmail({
+      name: name.trim(),
+      email,
+      message,
+      _gotcha: honeypot,
+    })
   }
 
   return (
     <section
       id={WebsiteSection.CONTACT}
       aria-labelledby="contact-title"
-      className="relative w-full py-16 min-[561px]:py-[90px] font-manrope scroll-mt-24"
+      className="relative w-full py-16 sm:py-[90px] font-manrope scroll-mt-24"
     >
       <div className={sectionContainer}>
         <SectionHeader
@@ -168,7 +165,7 @@ const GetInTouch = () => {
               {t("contact.subtitle")}
             </p>
             <ul
-              aria-label={t("contact.linksLabel") as string}
+              aria-label={t("contact.linksLabel")}
               className="flex flex-col gap-4"
             >
               {contactLinks.map(({ href, label, icon, external }) => (
@@ -242,20 +239,20 @@ const GetInTouch = () => {
                   <FormInput
                     name="name"
                     error={errors.name}
-                    errorMessage={t("contact.errors.name") as string}
+                    errorMessage={t("contact.errors.name")}
                     label={t("contact.name")}
                     onChange={(s) => dispatch({ type: "setName", payload: s })}
-                    placeholder={t("contact.namePlaceholder") as string}
+                    placeholder={t("contact.namePlaceholder")}
                     autoComplete="name"
                     maxLength={100}
                   />
                   <FormInput
                     name="email"
                     error={errors.email}
-                    errorMessage={t("contact.errors.email") as string}
+                    errorMessage={t("contact.errors.email")}
                     label={t("contact.email")}
                     onChange={(s) => dispatch({ type: "setEmail", payload: s })}
-                    placeholder={t("contact.emailPlaceholder") as string}
+                    placeholder={t("contact.emailPlaceholder")}
                     type="email"
                     autoComplete="email"
                     maxLength={254}
@@ -263,12 +260,12 @@ const GetInTouch = () => {
                   <FormInput
                     name="message"
                     error={errors.message}
-                    errorMessage={t("contact.errors.message") as string}
+                    errorMessage={t("contact.errors.message")}
                     label={t("contact.message")}
                     onChange={(s) =>
                       dispatch({ type: "setMessage", payload: s })
                     }
-                    placeholder={t("contact.messagePlaceholder") as string}
+                    placeholder={t("contact.messagePlaceholder")}
                     type="area"
                     maxLength={2000}
                   />
@@ -287,7 +284,7 @@ const GetInTouch = () => {
                   >
                     {formState.submitting
                       ? t("contact.sending")
-                      : formState.errors.length > 0 || submitError
+                      : formState.errors !== null
                         ? t("contact.submitError")
                         : ""}
                   </p>

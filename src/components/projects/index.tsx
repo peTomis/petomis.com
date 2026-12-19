@@ -5,7 +5,7 @@ import { useState } from "react"
 import ProjectCard from "./components/project-card"
 
 // Hooks
-import { useTranslations } from "@/hooks/useTranslations"
+import { useTranslation } from "next-i18next/pages"
 import { type Project, useProjects } from "@/hooks/useProjects"
 
 // Organisms
@@ -28,7 +28,7 @@ const Projects = () => {
   const projects = useProjects()
   // Resolve from current translations instead of retaining an old snapshot.
   const selectedProject = projects.find(project => project.id === selectedProjectId)
-  const { t } = useTranslations("home")
+  const { t } = useTranslation("home")
 
   return (
     <section
@@ -36,7 +36,7 @@ const Projects = () => {
       aria-labelledby="projects-title"
       className={cn(
         sectionContainer,
-        "relative py-16 min-[561px]:py-[90px] scroll-mt-24"
+        "relative py-16 sm:py-[90px] scroll-mt-24"
       )}
     >
       <SectionHeader

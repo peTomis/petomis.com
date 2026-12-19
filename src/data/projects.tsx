@@ -43,13 +43,13 @@ export interface ProjectTask {
   description: string
 }
 
-export interface ProjectTool {
+interface ProjectTool {
   name: string
   icon: React.ReactNode
   url: string
 }
 
-export interface ProjectCollaborator {
+interface ProjectCollaborator {
   name: string
   url: string
 }
@@ -65,9 +65,9 @@ export interface Project {
   background: StaticImageData
   name: string
   /** Project logo (details modal, and the card unless `logo` is set). */
-  title: JSX.Element
+  title: React.JSX.Element
   /** Card-only logo, when the card background needs a different variant. */
-  logo?: JSX.Element
+  logo?: React.JSX.Element
   description: string
   role?: string
   period?: string
@@ -90,8 +90,8 @@ export interface ProjectStatic {
   id: Project["id"]
   name: string
   background: StaticImageData
-  title: JSX.Element
-  logo?: JSX.Element
+  title: React.JSX.Element
+  logo?: React.JSX.Element
   color: ProjectColor
   website: string
   github?: string

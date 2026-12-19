@@ -2,7 +2,7 @@
 import Image from "next/image"
 
 // Hooks
-import { useTranslations } from "@/hooks/useTranslations"
+import { useTranslation } from "next-i18next/pages"
 import type { Project } from "@/hooks/useProjects"
 
 // Icons
@@ -32,8 +32,8 @@ const mediaLabel =
  * the details modal.
  */
 const ProjectCard = ({ project, onOpenDetails }: Props) => {
-  const { t } = useTranslations("home")
-  const { t: tJobs } = useTranslations("jobs")
+  const { t } = useTranslation("home")
+  const { t: tJobs } = useTranslation("jobs")
   const {
     name,
     title,
@@ -160,7 +160,7 @@ const ProjectCard = ({ project, onOpenDetails }: Props) => {
                   t("projects.detailsLabel", {
                     name,
                     interpolation: { escapeValue: false },
-                  }) as string
+                  })
                 }
                 className="inline-flex items-center gap-[7px] text-[13px] font-semibold text-ink transition-colors duration-[250ms] hover:text-electric"
               >
@@ -200,7 +200,7 @@ const ProjectCard = ({ project, onOpenDetails }: Props) => {
                 t("projects.visitLabel", {
                   name,
                   interpolation: { escapeValue: false },
-                }) as string
+                })
               }
               className="inline-flex items-center gap-[7px] text-[13px] font-semibold text-ink transition-colors duration-[250ms] hover:text-electric"
             >

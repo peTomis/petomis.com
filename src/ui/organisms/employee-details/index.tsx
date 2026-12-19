@@ -4,7 +4,7 @@ import { useId } from "react"
 
 // Hooks
 import type { Project } from "@/hooks/useProjects"
-import { useTranslations } from "@/hooks/useTranslations"
+import { useTranslation } from "next-i18next/pages"
 
 // Utils
 import { cn } from "@/utils/cn"
@@ -29,13 +29,12 @@ const Eyebrow = ({ children }: { children: React.ReactNode }) => (
  * behind doesn't scroll.
  */
 const EmployeeDetails = ({ onClose, experience }: Props) => {
-  const { t } = useTranslations("home")
-  const { t: tJobs } = useTranslations("jobs")
+  const { t } = useTranslation("home")
+  const { t: tJobs } = useTranslation("jobs")
   const titleId = useId()
   const {
     name,
     title,
-    logo,
     color,
     background,
     website,
@@ -51,12 +50,12 @@ const EmployeeDetails = ({ onClose, experience }: Props) => {
       className="flex flex-col w-full max-w-[1100px] max-h-full overflow-hidden rounded-card glass bg-panel/[.85] font-manrope outline-none animate-window-in"
     >
       {/* Title bar */}
-      <div className="flex items-center flex-none gap-2 px-2 py-1 min-[561px]:px-4 min-[561px]:py-[13px] bg-white/[.035] border-b border-white/[.08]">
+      <div className="flex items-center flex-none gap-2 px-2 py-1 sm:px-4 sm:py-[13px] bg-white/[.035] border-b border-white/[.08]">
         <button
           type="button"
           onClick={onClose}
-          aria-label={t("work.close") as string}
-          className="group/close flex h-11 flex-none items-center justify-center gap-2 rounded-lg px-2 active:bg-white/10 focus-visible:outline-offset-2 min-[561px]:hidden"
+          aria-label={t("work.close")}
+          className="group/close flex h-11 flex-none items-center justify-center gap-2 rounded-lg px-2 active:bg-white/10 focus-visible:outline-offset-2 sm:hidden"
         >
           <span className="relative flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#ff5f57]">
             <svg
@@ -81,11 +80,11 @@ const EmployeeDetails = ({ onClose, experience }: Props) => {
             className="h-3.5 w-3.5 rounded-full bg-[#28c840]"
           />
         </button>
-        <div className="hidden items-center gap-2 min-[561px]:flex">
+        <div className="hidden items-center gap-2 sm:flex">
           <button
             type="button"
             onClick={onClose}
-            aria-label={t("work.close") as string}
+            aria-label={t("work.close")}
             className="group/close relative flex h-3 w-3 items-center justify-center rounded-full bg-[#ff5f57] focus-visible:outline-offset-2"
           >
             <svg
@@ -118,12 +117,12 @@ const EmployeeDetails = ({ onClose, experience }: Props) => {
         </span>
         <span
           aria-hidden="true"
-          className="w-[74px] flex-none min-[561px]:w-[52px]"
+          className="w-[74px] flex-none sm:w-[52px]"
         />
       </div>
 
       {/* Content */}
-      <div className="grid flex-1 min-h-0 grid-cols-1 overflow-y-auto gap-8 p-5 min-[561px]:p-8 split:grid-cols-[1fr_1.15fr] split:gap-10">
+      <div className="grid flex-1 min-h-0 grid-cols-1 overflow-y-auto gap-8 p-5 sm:p-8 split:grid-cols-[1fr_1.15fr] split:gap-10">
         <div className="flex flex-col">
           <div
             className={cn(
@@ -138,7 +137,8 @@ const EmployeeDetails = ({ onClose, experience }: Props) => {
               sizes="(max-width: 400px) 100vw, 500px"
               className="object-cover object-top opacity-25"
             />
-            <div className="relative px-8">{logo ?? title}</div>
+            {/* The original logo (`title`): `logo` is the card-only variant. */}
+            <div className="relative px-8">{title}</div>
           </div>
 
           <p className="mb-2 font-mono text-[11px] tracking-[.5px] uppercase text-ink-label">

@@ -26,4 +26,4 @@ export const sectionNumber = (section: WebsiteSection) =>
 
 /** Shared centered column for page sections (matches the hero). */
 export const sectionContainer =
-  "w-full max-w-[1200px] mx-auto px-[22px] min-[561px]:px-6 min-[901px]:px-8"
+  "w-full max-w-[1200px] mx-auto px-[22px] sm:px-6 wide:px-8"

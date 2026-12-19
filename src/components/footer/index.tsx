@@ -1,5 +1,5 @@
 // Hooks
-import { useTranslations } from "@/hooks/useTranslations"
+import { useTranslation } from "next-i18next/pages"
 
 // Organisms
 
@@ -12,7 +12,7 @@ import { sectionContainer } from "@/utils"
 import { cn } from "@/utils/cn"
 
 const Footer = () => {
-  const { t } = useTranslations("common")
+  const { t } = useTranslation("common")
   const currentYear = new Date().getFullYear()
 
   return (
@@ -24,7 +24,7 @@ const Footer = () => {
         <div
           className={cn(
             sectionContainer,
-            "flex flex-col items-center justify-between gap-4 py-4 min-[561px]:flex-row"
+            "flex flex-col items-center justify-between gap-4 py-4 sm:flex-row"
           )}
         >
           <p className="inline-flex flex-wrap items-center justify-center gap-x-2 font-mono text-[12px] text-ink-faint">

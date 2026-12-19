@@ -1,10 +1,8 @@
-"use client"
-
 import { useEffect, useId, useRef, useState } from "react"
 
 // Hooks
 import { SupportedLanguage } from "@/hooks/useLanguage"
-import { useTranslations } from "@/hooks/useTranslations"
+import { useTranslation } from "next-i18next/pages"
 
 // Utils
 import { cn } from "@/utils/cn"
@@ -25,7 +23,7 @@ const LanguageToggle = ({
   language,
   setLanguage,
 }: LanguageToggleProps) => {
-  const { t } = useTranslations("common")
+  const { t } = useTranslation("common")
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -82,7 +80,7 @@ const LanguageToggle = ({
           t("language.current", {
             name: language.name,
             interpolation: { escapeValue: false },
-          }) as string
+          })
         }
         aria-expanded={open}
         aria-controls={listId}
