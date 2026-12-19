@@ -65,12 +65,13 @@ const Letters = ({ children }: { children: string }) => (
 
 /**
  * A job's details: the card's world rises over the lit top edge of a dark
- * window, with macOS lights (the red one closes it) and no title bar. The
- * story and stack stay in view on the left while what I did scrolls on the
- * right; phones stack them. Scrolling feeds the world: it swallows the
- * heading letter by letter (useVortex), and the rest fades before reaching
- * it. Modal: focus is trapped and restored, Escape or a click on the
- * backdrop closes it, the page behind doesn't scroll.
+ * window, with macOS lights (the red one closes it) and no title bar.
+ * Clicking the world opens the project's site. The story and stack stay in
+ * view on the left while what I did scrolls on the right; phones stack
+ * them. Scrolling feeds the world: it swallows the heading letter by letter
+ * (useVortex), and the rest fades before reaching it. Modal: focus is
+ * trapped and restored, Escape or a click on the backdrop closes it, the
+ * page behind doesn't scroll.
  */
 const WorkDetails = ({ onClose, project }: Props) => {
   const { t } = useTranslation("home")
@@ -93,7 +94,7 @@ const WorkDetails = ({ onClose, project }: Props) => {
       className="window w-full max-w-[1080px] h-full max-h-[748px] outline-none animate-window-in [--planet:128px] [--planet-logo:.5] split:[--planet:196px] split:[--planet-logo:.64]"
     >
       <span ref={sphere} aria-hidden="true" className="vortex-ring" />
-      <Planet background={background} logo={logo} sizes="196px" />
+      <Planet background={background} logo={logo} sizes="196px" href={website} />
 
       <div className="absolute z-[3] left-2 top-1 flex items-center gap-2 split:left-6 split:top-[22px]">
         <button

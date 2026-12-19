@@ -15,6 +15,9 @@ interface Props {
   /** Makes the world a mouse shortcut to an action the card already
    * offers as a labelled button (Details). */
   onClick?: () => void
+  /** Makes the world a link to the project's site, in a new tab: a
+   * shortcut to the labelled Visit site link next to it. */
+  href?: string
 }
 
 /**
@@ -22,7 +25,7 @@ interface Props {
  * edge, the logo in white, under a glass rim. The size comes from the
  * `--planet` of its card or window (styles/tailwind.css).
  */
-const Planet = ({ background, logo, sizes, className, onClick }: Props) => {
+const Planet = ({ background, logo, sizes, className, onClick, href }: Props) => {
   const layers = (
     <>
       <Image src={background} alt="" fill sizes={sizes} className="planet-surface" />
@@ -35,7 +38,21 @@ const Planet = ({ background, logo, sizes, className, onClick }: Props) => {
 
   // Clickable worlds stay out of the tab order and the accessibility tree:
   // keyboard and screen reader users get the same action from the card's
-  // labelled Details button, so it isn't announced twice.
+  // labelled Details button or Visit site link, so it isn't announced twice.
+  if (href) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={-1}
+        aria-hidden="true"
+        className={cn("planet", className)}
+      >
+        {layers}
+      </a>
+    )
+  }
   return onClick ? (
     <button
       type="button"

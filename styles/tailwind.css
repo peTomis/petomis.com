@@ -191,8 +191,10 @@ body {
       transform 1s theme("transitionTimingFunction.glow"),
       box-shadow 0.6s;
   }
-  /* A world that opens its project's details. */
-  button.planet {
+  /* A world that opens its project's details, or its site. */
+  button.planet,
+  a.planet {
+    display: block;
     padding: 0;
     border: none;
     cursor: pointer;
