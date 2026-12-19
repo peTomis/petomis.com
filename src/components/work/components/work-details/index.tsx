@@ -65,10 +65,11 @@ const Letters = ({ children }: { children: string }) => (
 
 /**
  * A job's details: the card's world rises over the lit top edge of a dark
- * window, with macOS lights (the red one closes it) and no title bar.
- * Clicking the world opens the project's site. The story and stack stay in
- * view on the left while what I did scrolls on the right; phones stack
- * them. Scrolling feeds the world: it swallows the heading letter by letter
+ * window, with macOS lights (the red one closes it; on phones any of them)
+ * and no title bar. Clicking the world opens the project's site. The story
+ * and stack stay in view on the left while what I did scrolls on the right;
+ * phones stack them, with Visit site fixed at the window's bottom.
+ * Scrolling feeds the world: it swallows the heading letter by letter
  * (useVortex), and the rest fades before reaching it. Modal: focus is
  * trapped and restored, Escape or a click on the backdrop closes it, the
  * page behind doesn't scroll.
@@ -96,35 +97,36 @@ const WorkDetails = ({ onClose, project }: Props) => {
       <span ref={sphere} aria-hidden="true" className="vortex-ring" />
       <Planet background={background} logo={logo} sizes="196px" href={website} />
 
-      <div className="absolute z-[3] left-2 top-1 flex items-center gap-2 split:left-6 split:top-[22px]">
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label={t("work.close")}
-          className="group/close flex items-center min-h-11 px-2.5 rounded-xl split:min-h-0 split:p-2 split:-m-2"
-        >
-          <span className="grid place-items-center w-3.5 h-3.5 rounded-full bg-[#ff5f57] split:w-3 split:h-3">
-            <svg
-              aria-hidden="true"
-              width="7"
-              height="7"
-              viewBox="0 0 10 10"
-              stroke="#4d0000"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              className="opacity-0 transition-opacity duration-200 group-hover/close:opacity-100 group-focus-visible/close:opacity-100"
-            >
-              <path d="M2 2l6 6M8 2 2 8" />
-            </svg>
-          </span>
-        </button>
+      {/* The lights: one Close button. On phones the whole row is its touch
+          target, so a tap on any light closes; on wide screens only the red
+          light (and a little room around it) takes the click. */}
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label={t("work.close")}
+        className="group/close absolute z-[3] left-2 top-1 flex items-center gap-2 min-h-11 px-2.5 rounded-xl split:left-6 split:top-[22px] split:min-h-0 split:p-2 split:-m-2 split:pointer-events-none"
+      >
+        <span className="relative grid place-items-center w-3.5 h-3.5 rounded-full bg-[#ff5f57] pointer-events-auto before:absolute before:-inset-2 before:content-[''] split:w-3 split:h-3">
+          <svg
+            aria-hidden="true"
+            width="7"
+            height="7"
+            viewBox="0 0 10 10"
+            stroke="#4d0000"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            className="opacity-0 transition-opacity duration-200 group-hover/close:opacity-100 group-focus-visible/close:opacity-100"
+          >
+            <path d="M2 2l6 6M8 2 2 8" />
+          </svg>
+        </span>
         <span aria-hidden="true" className="w-3.5 h-3.5 rounded-full bg-[#febc2e] split:w-3 split:h-3" />
         <span aria-hidden="true" className="w-3.5 h-3.5 rounded-full bg-[#28c840] split:w-3 split:h-3" />
-      </div>
+      </button>
 
       <div
         ref={scroller}
-        className="window-body absolute inset-0 overflow-y-auto rounded-[27px] px-[22px] pt-[76px] pb-14 split:px-[72px] split:pt-[124px] split:pb-[72px]"
+        className="window-body absolute inset-0 overflow-y-auto rounded-[27px] px-[22px] pt-[76px] pb-[136px] split:px-[72px] split:pt-[124px] split:pb-[72px]"
       >
         {/* The real heading: read, clicked and selected, never seen. The
             letters over the window are what shows. */}
@@ -172,7 +174,7 @@ const WorkDetails = ({ onClose, project }: Props) => {
                 </ul>
               </>
             )}
-            <div className="mt-6">
+            <div className="hidden mt-6 split:block">
               <a
                 href={website}
                 target="_blank"
@@ -204,6 +206,14 @@ const WorkDetails = ({ onClose, project }: Props) => {
             </section>
           )}
         </div>
+      </div>
+
+      {/* Phones: Visit site stays at the bottom of the window, over the
+          body's fade, instead of ending up in the middle of the text. */}
+      <div className="absolute z-[3] inset-x-0 bottom-0 flex justify-center pt-4 pb-6 split:hidden">
+        <a href={website} target="_blank" rel="noopener noreferrer" className="trail">
+          {t("projects.visit")}
+        </a>
       </div>
 
       <div

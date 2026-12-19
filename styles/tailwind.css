@@ -484,10 +484,20 @@ body {
     pointer-events: none;
   }
   /* The content fades out at the bottom edge, and around the world before
-     it could slide behind it. */
+     it could slide behind it. On phones it also fades out under the lights
+     at the top, and is gone before the Visit site bar at the bottom. */
   .window-body {
+    --fade-top: 0px;
+    --fade-bottom: 64px;
+    --fade-end: 0px;
     --fade:
-      linear-gradient(180deg, #000 calc(100% - 64px), transparent),
+      linear-gradient(
+        180deg,
+        transparent var(--fade-top),
+        #000 calc(var(--fade-top) * 1.6),
+        #000 calc(100% - var(--fade-bottom)),
+        transparent calc(100% - var(--fade-end))
+      ),
       radial-gradient(
         circle at 50% 0,
         transparent calc(var(--planet) / 2 + 2px),
@@ -497,6 +507,16 @@ body {
     mask-image: var(--fade);
     -webkit-mask-composite: source-in;
     mask-composite: intersect;
+  }
+  /* Phones: the stacked layout (not split). The lights' row ends 48px down;
+     the Visit site bar takes the last 72px, and the text fades out over the
+     56px above it. */
+  @media not all and (min-width: 901px) and (orientation: landscape) {
+    .window-body {
+      --fade-top: 48px;
+      --fade-bottom: 128px;
+      --fade-end: 72px;
+    }
   }
   .window .planet {
     top: calc(var(--planet) / -2);

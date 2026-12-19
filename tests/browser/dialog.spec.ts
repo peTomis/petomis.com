@@ -35,7 +35,8 @@ test("content clicks stay open; close button and backdrop dismiss", async ({ pag
   const { trigger, dialog } = await openDetails(page)
   await dialog.getByRole("heading", { level: 2 }).click()
   await expect(dialog).toBeVisible()
-  await dialog.getByRole("button", { name: "Close", exact: true }).click()
+  // The red light: on wide screens the only part of Close that takes a click.
+  await dialog.getByRole("button", { name: "Close", exact: true }).locator("span").first().click()
   await expect(dialog).toHaveCount(0)
   await expect(trigger).toBeFocused()
   await trigger.press("Enter")
