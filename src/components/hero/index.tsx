@@ -10,11 +10,6 @@ import Plankton from "@/ui/animations/plankton"
 // Utils
 import { WebsiteSection } from "@/utils"
 
-interface Props {
-  /** The header, drawn on the hero's water. */
-  header: React.ReactNode
-}
-
 /**
  * The dark water: plankton drifting behind the header and the hero. Phones
  * and portrait screens stack the copy over the mobile app; the two-column
@@ -22,7 +17,7 @@ interface Props {
  * name's cap height level with the stage's top and the bio's last line with
  * its bottom, centred in the screen under the header, over a scroll cue.
  */
-const Hero = ({ header }: Props) => {
+const Hero = () => {
   const { t } = useTranslation("home")
   const [firstName, ...rest] = t("welcome.name").split(" ")
   const lastName = rest.join(" ")
@@ -44,7 +39,8 @@ const Hero = ({ header }: Props) => {
       className="relative pb-16 split:flex split:flex-col split:pb-0 split:min-h-screen"
     >
       <Plankton />
-      {header}
+      {/* Room for the fixed header at its roomy, top-of-page height. */}
+      <div aria-hidden="true" className="flex-none h-20 split:h-[100px]" />
 
       <div className="relative z-[2] grid gap-16 w-full max-w-[1200px] mx-auto px-[22px] pt-12 split:grid-cols-[minmax(0,592fr)_minmax(0,488fr)] split:gap-x-14 split:gap-y-0 split:px-8 split:my-auto split:pt-12 split:pb-[136px]">
         <div className="flex flex-col text-center split:justify-between split:text-left split:col-start-2 split:row-start-1">

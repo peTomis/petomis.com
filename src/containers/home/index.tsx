@@ -20,7 +20,8 @@ const HomeContainer = () => {
 
   return (
     <HomePageContainer>
-      <Hero header={<Header language={languageState} />} />
+      <Header language={languageState} />
+      <Hero />
       <About />
       <Work />
       <Contact />
