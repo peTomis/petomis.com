@@ -33,8 +33,8 @@ body {
   /* Light that a word gives off: the accent in statements, figures. */
   .glow-text {
     text-shadow:
-      0 0 18px rgb(63 184 255 / 55%),
-      0 0 60px rgb(63 184 255 / 25%);
+      0 0 12px rgb(63 184 255 / 35%),
+      0 0 36px rgb(63 184 255 / 12%);
   }
 
   /* Statement: the large thin sentence that opens About and Contact. The
@@ -52,8 +52,8 @@ body {
     font-weight: 400;
     color: theme("colors.glow.DEFAULT");
     text-shadow:
-      0 0 18px rgb(63 184 255 / 55%),
-      0 0 60px rgb(63 184 255 / 25%);
+      0 0 12px rgb(63 184 255 / 35%),
+      0 0 36px rgb(63 184 255 / 12%);
   }
   @media (min-width: theme("screens.wide")) and (orientation: landscape) {
     .statement {
@@ -337,14 +337,14 @@ body {
     background: radial-gradient(circle at 36% 30%, rgb(63 184 255 / 28%), rgb(4 16 28 / 95%) 70%);
     box-shadow:
       0 0 0 1px rgb(191 246 255 / 35%),
-      0 0 30px -6px rgb(63 184 255 / 70%),
+      0 0 18px -6px rgb(63 184 255 / 40%),
       inset -6px -8px 16px rgb(30 167 255 / 25%);
     transition: box-shadow 0.4s;
   }
   a:hover > .reach-orb {
     box-shadow:
       0 0 0 1px theme("colors.foam"),
-      0 0 36px -4px rgb(63 184 255 / 95%),
+      0 0 24px -4px rgb(63 184 255 / 60%),
       inset -6px -8px 16px rgb(30 167 255 / 25%);
   }
 
