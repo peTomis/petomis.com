@@ -20,7 +20,7 @@ interface Props {
  * and portrait screens stack the copy over the mobile app; the two-column
  * layout puts the dashboard on the left and the name on the right, the
  * name's cap height level with the stage's top and the bio's last line with
- * its bottom.
+ * its bottom, centred in the screen under the header, over a scroll cue.
  */
 const Hero = ({ header }: Props) => {
   const { t } = useTranslation("home")
@@ -41,12 +41,12 @@ const Hero = ({ header }: Props) => {
   return (
     <section
       id={WebsiteSection.TOP}
-      className="relative pb-16 split:pb-0 split:min-h-[max(100vh,860px)]"
+      className="relative pb-16 split:flex split:flex-col split:pb-0 split:min-h-screen"
     >
       <Plankton />
       {header}
 
-      <div className="relative z-[2] grid gap-16 w-full max-w-[1200px] mx-auto px-[22px] pt-12 split:grid-cols-[minmax(0,592fr)_minmax(0,488fr)] split:gap-x-14 split:gap-y-0 split:px-8 split:pt-[140px]">
+      <div className="relative z-[2] grid gap-16 w-full max-w-[1200px] mx-auto px-[22px] pt-12 split:grid-cols-[minmax(0,592fr)_minmax(0,488fr)] split:gap-x-14 split:gap-y-0 split:px-8 split:my-auto split:pt-12 split:pb-[136px]">
         <div className="flex flex-col text-center split:justify-between split:text-left split:col-start-2 split:row-start-1">
           <h1 className="glow-text m-0 [font-weight:150] text-[60px] leading-[.98] tracking-[-.035em] text-ink split:text-[clamp(60px,calc(9.6vw-12px),104px)] split:leading-[.95] split:[text-box:trim-both_cap_alphabetic]">
             <span className="text-glow">{firstName}</span>
@@ -82,12 +82,19 @@ const Hero = ({ header }: Props) => {
         </div>
       </div>
 
-      <p
+      {/* Scroll cue: a mouse with its wheel rolling down. Only where the
+          two-column hero fills the screen and there is a mouse to scroll. */}
+      <div
         aria-hidden="true"
-        className="hidden split:block absolute z-[2] left-1/2 bottom-10 -translate-x-1/2 m-0 font-mono text-[11px] tracking-[.3em] text-ink-placeholder"
+        className="hidden split:[@media(pointer:fine)]:flex absolute z-[2] left-1/2 bottom-10 -translate-x-1/2 flex-col items-center gap-2.5"
       >
-        {t("welcome.scroll")}
-      </p>
+        <span className="font-mono text-[11px] tracking-[.3em] text-ink-placeholder">
+          {t("welcome.scroll")}
+        </span>
+        <span className="flex justify-center w-[22px] h-9 pt-[7px] box-border rounded-xl border-[1.5px] border-cyan/40 shadow-[0_0_14px_-4px_rgba(63,184,255,.6)]">
+          <span className="w-[3px] h-[7px] rounded-sm bg-cyan shadow-[0_0_8px_#3fb8ff] animate-scroll-cue motion-reduce:animate-none" />
+        </span>
+      </div>
     </section>
   )
 }

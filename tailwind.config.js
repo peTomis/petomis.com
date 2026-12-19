@@ -23,6 +23,7 @@ module.exports = {
       animation: {
         "fade-in": "fade-in 0.25s ease-out both",
         "window-in": "window-in 0.45s cubic-bezier(.16,1,.3,1) both",
+        "scroll-cue": "scroll-cue 1.8s infinite",
       },
       keyframes: {
         "fade-in": {
@@ -32,6 +33,12 @@ module.exports = {
         "window-in": {
           "0%": { opacity: 0, transform: "translateY(16px) scale(.98)" },
           "100%": { opacity: 1, transform: "translateY(0) scale(1)" },
+        },
+        // The hero's scroll cue: the wheel rolls down and fades.
+        "scroll-cue": {
+          "0%": { transform: "translateY(0)", opacity: 0 },
+          "30%, 60%": { opacity: 1 },
+          "100%": { transform: "translateY(10px)", opacity: 0 },
         },
       },
       transitionTimingFunction: {
