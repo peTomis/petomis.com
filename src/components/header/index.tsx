@@ -51,7 +51,7 @@ const Header = ({ language }: Props) => {
         href={`#${WebsiteSection.TOP}`}
         className="inline-flex items-center gap-3 font-semibold tracking-[.02em] text-ink-body transition-colors duration-300 hover:text-white"
       >
-        <span className="flex-none drop-shadow-[0_0_10px_rgba(63,184,255,.55)]">
+        <span className="flex-none">
           <LogoIcon width={26} height={26} />
         </span>
         Giuseppe Tomis
