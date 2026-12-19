@@ -23,5 +23,5 @@ export const projectWebsites = {
   anubidigital: "https://www.anubidigital.com",
   metch: "https://app.metch.gg",
   binderly: "https://binderly.petomis.com",
-  pienissimo: "https://pienissimo.com",
+  pienissimo: "https://www.pienissimo.pro/it/home/",
 } as const
