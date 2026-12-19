@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react"
 import { useTranslation } from "next-i18next/pages"
 import useActiveSection from "@/hooks/useActiveSection"
+import useScrolled from "@/hooks/useScrolled"
 
 // Config
 import { externalLinks } from "@/config/site"
@@ -81,13 +82,7 @@ const Header = ({ language }: Props) => {
   }, [activeIndex, t])
 
   // Clear and roomy at the top of the page, compact and dark once it scrolls.
-  const [scrolled, setScrolled] = useState(false)
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 8)
-    update()
-    window.addEventListener("scroll", update, { passive: true })
-    return () => window.removeEventListener("scroll", update)
-  }, [])
+  const scrolled = useScrolled()
 
   const socials = [
     { href: externalLinks.github, label: tCommon("social.github"), icon: <GitHub />, size: "w-[17px] h-[17px]" },

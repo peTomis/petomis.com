@@ -1,11 +1,9 @@
-// External libraries
-import { useEffect, useState } from "react"
-
 // Components
 import LensStage from "./components/lens-stage"
 
 // Hooks
 import { useTranslation } from "next-i18next/pages"
+import useScrolled from "@/hooks/useScrolled"
 
 // Utils
 import { WebsiteSection } from "@/utils"
@@ -22,15 +20,9 @@ const Hero = () => {
   const { t } = useTranslation("home")
   const [firstName, ...rest] = t("welcome.name").split(" ")
   const lastName = rest.join(" ")
-  // The scroll cue has done its job once the page moves (the same 8px the
-  // header uses); it comes back at the very top.
-  const [scrolled, setScrolled] = useState(false)
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 8)
-    update()
-    window.addEventListener("scroll", update, { passive: true })
-    return () => window.removeEventListener("scroll", update)
-  }, [])
+  // The scroll cue has done its job once the page moves; it comes back at
+  // the very top.
+  const scrolled = useScrolled()
 
   const links = (
     <>
