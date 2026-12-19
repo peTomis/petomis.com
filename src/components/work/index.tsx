@@ -20,10 +20,11 @@ import { cn } from "@/utils/cn"
 const ORDER = ["order-1", "order-2", "order-3", "order-4"]
 
 /**
- * Work: worlds in two columns. The right column sinks, and the title fills
- * the space it leaves. The first row's worlds are larger, and each column
- * keeps its planets on its outer side. Phones stack them in one column,
- * alternating sides.
+ * Work: worlds in two columns. The right column sinks by the room the title
+ * takes on phones; on wide screens the title is for screen readers only, so
+ * the worlds speak for themselves. The first row's worlds are larger, and
+ * each column keeps its planets on its outer side. Phones stack them in one
+ * column, alternating sides, under the title.
  */
 const Work = () => {
   const [selectedProjectId, setSelectedProjectId] = useState<
@@ -58,10 +59,12 @@ const Work = () => {
     >
       <SectionDivider />
       <div className="grid gap-y-14 w-full max-w-[1200px] mx-auto px-[22px] split:grid-cols-2 split:grid-rows-[auto_1fr] split:gap-x-14 split:gap-y-0 split:px-8">
-        <div className="text-center split:col-start-2 split:row-start-1 split:pt-[30px] split:pb-[118px]">
+        {/* On wide screens the cell keeps the height it had with the title
+            shown (30 + 50 + 118px), so the right column still sinks. */}
+        <div className="text-center split:col-start-2 split:row-start-1 split:h-[198px]">
           <h2
             id="work-title"
-            className="m-0 font-extralight text-[46px] leading-[1.05] tracking-[-.03em] text-ink split:text-[48px]"
+            className="m-0 font-extralight text-[46px] leading-[1.05] tracking-[-.03em] text-ink split:sr-only"
           >
             {t("projects.title")}
           </h2>
