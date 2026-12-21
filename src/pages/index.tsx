@@ -8,7 +8,9 @@ import { contactEmail, externalLinks, siteUrl } from "@/config/site"
 
 // Absolute URLs of the two localized pages.
 const pageUrl = { en: `${siteUrl}/`, it: `${siteUrl}/it-IT` }
-const ogImageUrl = `${siteUrl}/images/og-image.jpg`
+// Versioned name: crawlers cache the image by URL, so a redrawn image needs a
+// new name (bump it on every redraw) or the old one keeps showing.
+const ogImageUrl = `${siteUrl}/images/og-image-v4.jpg`
 
 const Home: NextPage = () => {
   const { t } = useTranslation("home")
