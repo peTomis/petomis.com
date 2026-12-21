@@ -31,8 +31,10 @@ const Home: NextPage = () => {
         jobTitle: t("welcome.job"),
         description,
         url: pageUrl.en,
-        // The square logo, as in the app icons: the site has no photo.
-        image: `${siteUrl}/web-app-manifest-512x512.png`,
+        // The photo, so search engines put this face, and not a namesake's,
+        // with the name. The page itself shows no photo: the result's
+        // thumbnail comes from the WebPage below, which points at the logo.
+        image: `${siteUrl}/images/profile_picture.png`,
         email: `mailto:${contactEmail}`,
         sameAs: Object.values(externalLinks),
       },
@@ -43,6 +45,19 @@ const Home: NextPage = () => {
         url: pageUrl.en,
         inLanguage: locale ?? "en-US",
         publisher: { "@id": `${pageUrl.en}#person` },
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: title,
+        inLanguage: locale ?? "en-US",
+        isPartOf: { "@id": `${pageUrl.en}#website` },
+        about: { "@id": `${pageUrl.en}#person` },
+        // The share image (the "pe" logo): the picture meant for the
+        // result's thumbnail, rather than the photo above.
+        primaryImageOfPage: { "@type": "ImageObject", url: ogImageUrl, width: 1200, height: 630 },
+        thumbnailUrl: ogImageUrl,
       },
     ],
   }
