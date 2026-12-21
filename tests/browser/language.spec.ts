@@ -25,7 +25,7 @@ async function expectLanguage(page: Page, code: "en-US" | "it-IT") {
   // The header always has a switch (the footer's too from md up): the
   // header's comes first.
   const name = code === "it-IT" ? /^Lingua: italiano\./ : /^Language: English\./
-  await expect(page.getByRole("button", { name }).first()).toBeVisible()
+  await expect(page.getByRole("link", { name }).first()).toBeVisible()
 }
 
 test("an unprefixed visit restores the saved language, keeping query and hash", async ({ page }) => {
@@ -48,7 +48,7 @@ test("choosing a language switches the page and survives a reload", async ({ pag
   await page.goto("/it-IT")
   await expectLanguage(page, "it-IT")
 
-  await page.getByRole("button", { name: /^Lingua: italiano\./ }).first().click()
+  await page.getByRole("link", { name: /^Lingua: italiano\./ }).first().click()
   await expect(page).toHaveURL(/\/$/)
   await expectLanguage(page, "en-US")
   await expect.poll(() => savedLanguage(page)).toBe("en-US")
