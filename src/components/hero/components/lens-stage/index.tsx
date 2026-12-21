@@ -294,6 +294,8 @@ interface Props {
  * hero is stacked (phones, any portrait viewport) it shows the mobile app in
  * a phone frame; the two-column layout gets the desktop dashboard. The
  * switch is pure CSS so the server-rendered markup is right on first paint.
+ * `data-nosnippet` keeps the mock amounts out of search results: Google read
+ * "€ 2,480.15" as a price and showed it under the site's result.
  */
 const LensStage = ({ label, mobileLabel }: Props) => (
   <>
@@ -304,7 +306,7 @@ const LensStage = ({ label, mobileLabel }: Props) => (
       className="split:hidden"
       frameClassName="p-[10px] rounded-[48px] bg-[#1A2540] shadow-[0_0_0_1px_rgba(255,255,255,0.12),0_50px_100px_-30px_rgba(30,167,255,0.5)]"
     >
-      <div aria-hidden="true" className="relative w-[300px] h-[600px] rounded-[38px] overflow-hidden">
+      <div aria-hidden="true" data-nosnippet className="relative w-[300px] h-[600px] rounded-[38px] overflow-hidden">
         <MobileSurface />
         <MobileUnderneath />
         <Lens
@@ -321,7 +323,7 @@ const LensStage = ({ label, mobileLabel }: Props) => (
       className="hidden split:block"
       frameClassName="rounded-[26px] overflow-hidden shadow-[0_0_0_1px_rgba(255,255,255,0.14),0_60px_120px_-40px_rgba(30,167,255,0.45)]"
     >
-      <div aria-hidden="true">
+      <div aria-hidden="true" data-nosnippet>
         <DesktopSurface />
         <DesktopUnderneath />
         <Lens
