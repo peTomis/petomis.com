@@ -135,6 +135,27 @@ const WorkCard = ({ project, size, side, onOpenDetails }: Props) => {
           </a>
         </div>
       </div>
+      {employee && (
+        // The details dialog is rendered only once opened, and crawlers
+        // never open it: this copy of its text puts it in the server-rendered
+        // page. `hidden` keeps it out of view and of the accessibility tree;
+        // people read it in the dialog.
+        <div hidden>
+          {project.sentences.map((sentence, index) => (
+            <p key={index}>{sentence}</p>
+          ))}
+          {project.tasks && project.tasks.length > 0 && (
+            <ul>
+              {project.tasks.map((task) => (
+                <li key={task.title}>
+                  <p>{task.title}</p>
+                  <p>{task.description}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
     </article>
   )
 }
